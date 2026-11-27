@@ -1,0 +1,37 @@
+{
+  "cases": [
+    {
+      "id": "floodgate",
+      "domain": "fiction",
+      "prompt": "Write a short story from the perspective of a night-shift floodgate operator. A warning bell sounds exactly once, and the operator realizes the water gauge is reading backward. Let the physical details reveal the stakes. Include the words 'brass key'. Finish the story in 450 to 650 words.",
+      "required": ["brass key"],
+      "min_words": 450,
+      "max_words": 650
+    },
+    {
+      "id": "heat",
+      "domain": "explanation",
+      "prompt": "Write a 350 to 500 word explainer for a middle-school reader about why a metal bench feels colder than a wooden bench on the same winter morning. Explain thermal conductivity, use an everyday analogy, and finish with a safe observation the reader can make.",
+      "required": ["thermal conductivity"],
+      "min_words": 350,
+      "max_words": 500
+    },
+    {
+      "id": "library",
+      "domain": "grounded",
+      "prompt": "Write a 250 to 350 word local-news article based on these notes. A library tool-lending pilot starts April 3 at the Birch Street branch, operates on Saturdays, and allows one tool per cardholder for seven days. The stock includes stud finders and hand drills, and the pilot's duration is unannounced. Keep the facts accurate, avoid quotes, and identify what remains unknown.",
+      "required": ["April 3", "Birch Street"],
+      "min_words": 250,
+      "max_words": 350
+    },
+    {
+      "id": "walk",
+      "domain": "instruction",
+      "prompt": "Write a 350 to 500 word personal essay about noticing seasonal changes on one city block. Use three section headings named Early, Middle, and Late. Give each section a different sense as its focus. Avoid the phrase 'a tapestry'.",
+      "required": ["Early", "Middle", "Late"],
+      "forbidden": ["a tapestry"],
+      "min_words": 350,
+      "max_words": 500
+    }
+  ]
+}

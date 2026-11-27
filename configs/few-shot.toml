@@ -1,0 +1,39 @@
+name = "few-shot"
+stages = ["compile", "generate", "assemble", "evaluate"]
+
+[provider]
+base_url = "http://127.0.0.1:8080/v1"
+mode = "completion"
+model = "local-base"
+
+[prompt]
+template = """$example
+
+Editorial assignment
+
+$brief
+
+Manuscript
+
+$opening"""
+example = """Editorial assignment
+
+Write a brief scene in first person about getting home to find a neighbor has left a bowl of plums. Give it a clear ending.
+
+Manuscript
+
+The bowl was on the bottom stair, where I usually set my boots. All six plums had split in the heat, and their juice had reached the knot in the wood. I carried the bowl upstairs and found I still had a clean jar. By dusk the kitchen smelled of jam. I took the jar down and left it on the same stair, on her side of the hall.
+
+Editorial assignment
+
+Write a brief explanation of why soap helps remove grease from a plate. Explain it for a young reader.
+
+Manuscript
+
+Water beads up when it hits a greasy plate. The grease sticks to itself, and the water slides past it. Each soap molecule has one end that attaches to grease and another that stays in the water. As you scrub, the soap surrounds tiny drops of grease and holds them apart. The rinse water can then carry the drops off the plate."""
+
+[sampling]
+seed = 41
+max_tokens = 1200
+temperature = 0.8
+top_p = 0.95

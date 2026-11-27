@@ -1,0 +1,122 @@
+:root {
+  color-scheme: dark;
+  --canvas: #151714;
+  --surface: #1d201c;
+  --text: #e9e8e1;
+  --muted: #b0b4a9;
+  --stroke: #666d60;
+  --divider: #343a31;
+  --accent: #bbcea8;
+  --accent-hover: #d0dfc2;
+  --accent-ink: #1e2819;
+  --error: #f2aaa2;
+  background: var(--canvas);
+  color: var(--text);
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: clamp(1rem, 5vw, 3.5rem) 1rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 7rem;
+  resize: vertical;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--stroke);
+  border-radius: 0.5rem;
+  background: var(--surface);
+  color: var(--text);
+  caret-color: var(--accent);
+  font: inherit;
+}
+
+.actions {
+  margin-top: 0.75rem;
+}
+
+button {
+  min-height: 2.75rem;
+  padding: 0.4rem 1rem;
+  border: 1px solid var(--stroke);
+  border-radius: 0.4rem;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button[type="submit"]:enabled {
+  border-color: transparent;
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+button[type="submit"]:enabled:hover {
+  background: var(--accent-hover);
+}
+
+button[type="button"]:hover {
+  background: var(--divider);
+}
+
+button:disabled {
+  border-color: var(--divider);
+  color: var(--muted);
+  cursor: default;
+}
+
+:is(textarea, button):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.status, .disclosure {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.status[role="alert"] {
+  color: var(--error);
+}
+
+.status:empty {
+  margin: 0;
+}
+
+section {
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--divider);
+}
+
+.disclosure {
+  margin-top: 0;
+}
+
+.output {
+  font: 1.125rem/1.75 Georgia, serif;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

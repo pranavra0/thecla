@@ -1,0 +1,16 @@
+name = "raw"
+stages = ["compile", "generate", "assemble", "evaluate"]
+
+[provider]
+base_url = "http://127.0.0.1:8080/v1"
+mode = "completion"
+model = "local-base"
+
+[prompt]
+template = "$brief"
+
+[sampling]
+seed = 41
+max_tokens = 1200
+temperature = 0.8
+top_p = 0.95

@@ -1,0 +1,104 @@
+import os
+import tomllib
+from pathlib import Path
+from string import Template
+from typing import Literal, Self
+
+from pydantic import BaseModel, ConfigDict, Field, HttpUrl, model_validator
+
+Stage = Literal["compile", "generate", "continue", "assemble", "evaluate"]
+DEFAULT_STAGES: tuple[Stage, ...] = ("compile", "generate", "assemble", "evaluate")
+
+DOCUMENT_TEMPLATE = """Editorial assignment
+
+$brief
+
+Manuscript
+
+$opening"""
+
+
+class Settings(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True, allow_inf_nan=False)
+
+
+class Provider(Settings):
+    mode: Literal["completion", "chat"] = "completion"
+    base_url: HttpUrl = HttpUrl("http://127.0.0.1:8080/v1")
+    model: str = Field(default="local-base", min_length=1)
+    revision: str | None = None
+    api_key_env: str | None = None
+    stream_usage: bool = True
+    timeout_s: float = Field(default=180, gt=0)
+    input_usd_per_million: float | None = Field(default=None, ge=0)
+    output_usd_per_million: float | None = Field(default=None, ge=0)
+
+    def api_key(self) -> str:
+        if self.api_key_env is None:
+            return "local"
+        if key := os.environ.get(self.api_key_env):
+            return key
+        raise ValueError(f"Set {self.api_key_env} before using this provider.")
+
+
+class Prompt(Settings):
+    template: str = DOCUMENT_TEMPLATE
+    opening: str = ""
+    example: str = ""
+
+    @model_validator(mode="after")
+    def valid_template(self) -> Self:
+        template = Template(self.template)
+        if not template.is_valid() or not set(template.get_identifiers()) <= {
+            "brief",
+            "opening",
+            "example",
+        }:
+            raise ValueError(
+                "Template supports only $brief, $opening and $example. Escape $ as $$."
+            )
+        if "brief" not in template.get_identifiers():
+            raise ValueError("Template must include $brief.")
+        return self
+
+
+class Sampling(Settings):
+    max_tokens: int = Field(default=1200, ge=1, le=32768)
+    chunk_tokens: int = Field(default=400, ge=1, le=32768)
+    temperature: float = Field(default=0.8, ge=0, le=2)
+    top_p: float = Field(default=0.95, gt=0, le=1)
+    seed: int | None = Field(default=None, ge=0, le=2**31 - 1)
+    stop: tuple[str, ...] = Field(default=(), max_length=4)
+
+    @model_validator(mode="after")
+    def nonempty_stops(self) -> Self:
+        if any(not value for value in self.stop):
+            raise ValueError("Stop sequences must be nonempty.")
+        return self
+
+
+class PipelineConfig(Settings):
+    name: str = Field(default="single", min_length=1)
+    stages: tuple[Stage, ...] = DEFAULT_STAGES
+    provider: Provider = Field(default_factory=Provider)
+    prompt: Prompt = Field(default_factory=Prompt)
+    sampling: Sampling = Field(default_factory=Sampling)
+    tail_chars: int = Field(default=3000, ge=1, le=100000)
+    assembly: Literal["verbatim", "strip"] = "verbatim"
+    max_prompt_bytes: int = Field(default=16000, ge=1)
+
+    @model_validator(mode="after")
+    def valid_order(self) -> Self:
+        if self.stages[:2] != ("compile", "generate"):
+            raise ValueError("Stages must begin with compile, generate.")
+        if len(set(self.stages)) != len(self.stages) or "assemble" not in self.stages:
+            raise ValueError("Stages must be unique and include assemble.")
+        if "continue" in self.stages:
+            if self.stages[2] != "continue" or self.provider.mode != "completion":
+                raise ValueError("Continue requires native completion and must follow generate.")
+        return self
+
+
+def load_config(path: Path) -> PipelineConfig:
+    with path.open("rb") as file:
+        return PipelineConfig.model_validate(tomllib.load(file))
