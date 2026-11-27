@@ -22,6 +22,18 @@ class Settings(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True, allow_inf_nan=False)
 
 
+class Context(Settings):
+    tokenizer_file: str = Field(min_length=1)
+    window_tokens: int = Field(gt=0)
+    reserved_tokens: int = Field(default=0, ge=0)
+
+    @model_validator(mode="after")
+    def valid_reserve(self) -> Self:
+        if self.reserved_tokens >= self.window_tokens:
+            raise ValueError("Context reserve must be smaller than the context window.")
+        return self
+
+
 class Provider(Settings):
     mode: Literal["completion", "chat"] = "completion"
     base_url: HttpUrl = HttpUrl("http://127.0.0.1:8080/v1")
@@ -32,6 +44,7 @@ class Provider(Settings):
     timeout_s: float = Field(default=180, gt=0)
     input_usd_per_million: float | None = Field(default=None, ge=0)
     output_usd_per_million: float | None = Field(default=None, ge=0)
+    context: Context | None = None
 
     def api_key(self) -> str:
         if self.api_key_env is None:
@@ -77,12 +90,28 @@ class Sampling(Settings):
         return self
 
 
+class InstructionStage(Settings):
+    provider: Provider
+    sampling: Sampling = Field(default_factory=lambda: Sampling(max_tokens=768, temperature=0))
+    json_mode: bool | Literal["schema"] = True
+
+    @model_validator(mode="after")
+    def requires_chat(self) -> Self:
+        if self.provider.mode != "chat":
+            raise ValueError("Instruction stages require a chat provider.")
+        return self
+
+
 class PipelineConfig(Settings):
     name: str = Field(default="single", min_length=1)
     stages: tuple[Stage, ...] = DEFAULT_STAGES
     provider: Provider = Field(default_factory=Provider)
     prompt: Prompt = Field(default_factory=Prompt)
     sampling: Sampling = Field(default_factory=Sampling)
+    compiler: InstructionStage | None = None
+    continuation_provider: Provider | None = None
+    assembler: InstructionStage | None = None
+    evaluator: InstructionStage | None = None
     tail_chars: int = Field(default=3000, ge=1, le=100000)
     assembly: Literal["verbatim", "strip"] = "verbatim"
     max_prompt_bytes: int = Field(default=16000, ge=1)
@@ -94,8 +123,17 @@ class PipelineConfig(Settings):
         if len(set(self.stages)) != len(self.stages) or "assemble" not in self.stages:
             raise ValueError("Stages must be unique and include assemble.")
         if "continue" in self.stages:
-            if self.stages[2] != "continue" or self.provider.mode != "completion":
+            continuation = self.continuation_provider or self.provider
+            if self.stages[2] != "continue" or any(
+                provider.mode != "completion" for provider in (self.provider, continuation)
+            ):
                 raise ValueError("Continue requires native completion and must follow generate.")
+        if self.compiler is not None and self.provider.mode != "completion":
+            raise ValueError("The instruction compiler requires a native completion writer.")
+        if self.continuation_provider is not None and "continue" not in self.stages:
+            raise ValueError("A continuation provider requires the continue stage.")
+        if self.evaluator is not None and "evaluate" not in self.stages:
+            raise ValueError("An evaluator requires the evaluate stage.")
         return self
 
 

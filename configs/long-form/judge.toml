@@ -1,0 +1,12 @@
+json_mode = "schema"
+
+[provider]
+base_url = "http://127.0.0.1:8080/v1"
+model = "gemma-3-4b-it"
+revision = "d0976223747697cb51e056d85c532013931fe52e"
+mode = "chat"
+
+[sampling]
+max_tokens = 1100
+temperature = 0
+seed = 41

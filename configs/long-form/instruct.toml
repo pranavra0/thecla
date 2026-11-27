@@ -1,0 +1,20 @@
+name = "instruct"
+
+[provider]
+base_url = "http://127.0.0.1:8080/v1"
+model = "qwen3-8b-instruct"
+revision = "7c41481f57cb95916b40956ab2f0b139b296d974"
+mode = "chat"
+
+[provider.context]
+tokenizer_file = "${THECLA_QWEN_TOKENIZER}"
+window_tokens = 8192
+reserved_tokens = 64
+
+[prompt]
+template = "$brief"
+
+[sampling]
+max_tokens = 3000
+temperature = 0.8
+top_p = 0.95

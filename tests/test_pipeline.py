@@ -1,13 +1,23 @@
 import asyncio
 from collections.abc import AsyncGenerator
 from contextlib import aclosing
+from pathlib import Path
 
 import pytest
 from pydantic import ValidationError
+from tokenizers import Tokenizer, models, pre_tokenizers
 
-from thecla.config import PipelineConfig, Prompt, Provider, Sampling
+from thecla.config import Context, InstructionStage, PipelineConfig, Prompt, Provider, Sampling
 from thecla.inference import CompletionDelta, CompletionRequest, Usage
-from thecla.pipeline import Completed, Text, WritingRequest, build_pipeline
+from thecla.pipeline import (
+    Assembled,
+    Completed,
+    PipelineInference,
+    Text,
+    WritingRequest,
+    build_pipeline,
+)
+from thecla.stages import Assessment, Criterion, Instruction
 
 
 def test_rolling_preserves_text_and_measures_every_call() -> None:
@@ -84,3 +94,140 @@ def test_continuation_order_does_not_accept_chat() -> None:
             stages=("compile", "generate", "continue", "assemble"),
             provider=Provider(mode="chat"),
         )
+
+
+def test_rolling_fits_next_model_and_preserves_full_unicode_draft(tmp_path: Path) -> None:
+    tokenizer = Tokenizer(models.WordLevel({"[UNK]": 0}, unk_token="[UNK]"))
+    tokenizer.pre_tokenizer = pre_tokenizers.Split("", behavior="isolated")
+    path = tmp_path / "tokenizer.json"
+    tokenizer.save(str(path))
+    continuation_provider = Provider(
+        model="next",
+        context=Context(tokenizer_file=str(path), window_tokens=10, reserved_tokens=1),
+    )
+
+    async def generate(request: CompletionRequest) -> AsyncGenerator[CompletionDelta, None]:
+        assert request.prompt == "Brief"
+        yield CompletionDelta("語字á🎼")
+        yield CompletionDelta(finish="length", usage=Usage(5, 4))
+
+    async def continuation(request: CompletionRequest) -> AsyncGenerator[CompletionDelta, None]:
+        assert request.prompt == "Briefá🎼"
+        assert request.max_tokens == 2
+        yield CompletionDelta("末.")
+        yield CompletionDelta(finish="stop", usage=Usage(7, 2))
+
+    config = PipelineConfig(
+        stages=("compile", "generate", "continue", "assemble"),
+        provider=Provider(model="first"),
+        continuation_provider=continuation_provider,
+        prompt=Prompt(template="$brief"),
+        sampling=Sampling(max_tokens=6, chunk_tokens=4),
+    )
+
+    async def run() -> None:
+        pipeline = build_pipeline(
+            config, generate, PipelineInference(continue_generate=continuation)
+        )
+        events = [event async for event in pipeline.run(WritingRequest(prompt="Brief"))]
+        assert "".join(event.text for event in events if isinstance(event, Text)) == "語字á🎼末."
+        done = events[-1]
+        assert isinstance(done, Completed)
+        assert [call.model for stage in done.metrics.stages for call in stage.inference] == [
+            "first",
+            "next",
+        ]
+        assert done.metrics.stages[2].inference[0].prompt_tokens_counted == 7
+
+    asyncio.run(run())
+
+
+def test_instruction_compiler_preserves_opening_and_records_its_inference() -> None:
+    compiler = InstructionStage(
+        provider=Provider(
+            mode="chat", model="editor", input_usd_per_million=1, output_usd_per_million=2
+        )
+    )
+    provider = Provider(model="writer", input_usd_per_million=3, output_usd_per_million=4)
+
+    async def compile_model(request: CompletionRequest) -> AsyncGenerator[CompletionDelta, None]:
+        assert request.system and request.json_mode and request.prompt == "Use only these facts."
+        yield CompletionDelta(
+            '{"form":"Letter","requirements":["Use the facts"],"outline":[],"opening":"Dear Jo,"}'
+        )
+        yield CompletionDelta(finish="stop", usage=Usage(100, 50))
+
+    async def generate(request: CompletionRequest) -> AsyncGenerator[CompletionDelta, None]:
+        assert "Use only these facts." in request.prompt
+        assert request.prompt.endswith("Dear Jo,\n\n")
+        yield CompletionDelta("We found it.")
+        yield CompletionDelta(finish="stop", usage=Usage(20, 5))
+
+    async def run() -> None:
+        config = PipelineConfig(provider=provider, compiler=compiler)
+        pipeline = build_pipeline(
+            config, generate, PipelineInference(compiler=Instruction(compiler, compile_model, None))
+        )
+        request = WritingRequest(prompt="Use only these facts.")
+        events = [event async for event in pipeline.run(request)]
+        assert "".join(event.text for event in events if isinstance(event, Text)) == (
+            "Dear Jo,\n\nWe found it."
+        )
+        done = events[-1]
+        assert isinstance(done, Completed)
+        assert done.document_context and done.document_context.opening == "Dear Jo,"
+        assert done.metrics.calls == 2
+        assert done.metrics.estimated_usd == pytest.approx(0.00028)
+
+    asyncio.run(run())
+
+
+def test_editor_and_evaluator_have_independent_calls() -> None:
+    editor = InstructionStage(provider=Provider(mode="chat", model="editor"))
+    judge = InstructionStage(provider=Provider(mode="chat", model="judge"), json_mode="schema")
+
+    async def generate(_request: CompletionRequest) -> AsyncGenerator[CompletionDelta, None]:
+        yield CompletionDelta("The the bill is $45.")
+        yield CompletionDelta(finish="stop", usage=Usage(13, 7))
+
+    async def edit(request: CompletionRequest) -> AsyncGenerator[CompletionDelta, None]:
+        assert "The the bill is $45." in request.prompt
+        yield CompletionDelta('{"draft":"The bill is $45."}')
+        yield CompletionDelta(finish="stop", usage=Usage(38, 14))
+
+    async def evaluate(request: CompletionRequest) -> AsyncGenerator[CompletionDelta, None]:
+        assert "The bill is $45." in request.prompt
+        assert "The the bill" not in request.prompt
+        assert request.response_schema
+        yield CompletionDelta(
+            '{"quality":4,"judgments":{"cost":{"passed":true,"block":1,'
+            '"reason":"The amount is correct."}}}'
+        )
+        yield CompletionDelta(finish="stop", usage=Usage(45, 35))
+
+    async def run() -> None:
+        pipeline = build_pipeline(
+            PipelineConfig(assembler=editor, evaluator=judge),
+            generate,
+            PipelineInference(
+                assembler=Instruction(editor, edit, None),
+                evaluator=Instruction(judge, evaluate, None),
+            ),
+        )
+        request = WritingRequest(
+            prompt="Write the notice with the $45 amount.",
+            criteria=(Criterion(id="cost", instruction="Use $45.", dimension="factual"),),
+        )
+        events = [event async for event in pipeline.run(request)]
+        assert events[-2] == Assembled(text="The bill is $45.")
+        done = events[-1]
+        assert isinstance(done, Completed)
+        assert isinstance(done.evaluation, Assessment) and done.evaluation.judgments[0].passed
+        assert done.evaluation.judgments[0].evidence == "The bill is $45."
+        assert [call.model for stage in done.metrics.stages for call in stage.inference] == [
+            "local-base",
+            "editor",
+            "judge",
+        ]
+
+    asyncio.run(run())

@@ -1,6 +1,6 @@
 # Thecla
 
-Thecla streams long-form drafts from a base language model. The Python backend formats each brief as the start of a manuscript and sends it to an OpenAI-compatible completion endpoint. The Effect UI frontend renders the stream as it arrives. The default pipeline makes one completion call.
+Thecla streams long-form drafts from a base language model. The Python backend formats each brief as the start of a manuscript and sends it to an OpenAI-compatible completion endpoint. The Effect UI frontend renders the stream as it arrives. The default pipeline makes one completion call. Optional instruction-model stages can prepare a document context and evaluate the draft.
 
 ## Local development
 

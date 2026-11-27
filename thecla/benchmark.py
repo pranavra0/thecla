@@ -3,28 +3,35 @@
 import argparse
 import asyncio
 import json
+import os
+import re
+import tomllib
 from collections.abc import Iterable, Sequence
 from contextlib import AsyncExitStack, aclosing
+from dataclasses import replace
 from pathlib import Path
 from random import Random
 from statistics import mean
+from time import time
 from typing import Annotated, Literal, TypeVar
 
-from openai import APIError, AsyncOpenAI
-from pydantic import Field, TypeAdapter
+from openai import APIError
+from pydantic import Field, TypeAdapter, model_validator
 
-from .config import PipelineConfig, Settings, load_config
-from .inference import open_client, openai_generator
+from .config import InstructionStage, PipelineConfig, Settings, Stage, load_config
+from .inference import CallMetrics, load_budget, open_client, openai_generator
 from .pipeline import (
     DISCLOSURE,
     Assembled,
     Brief,
     Completed,
     Metrics,
+    Pipeline,
     Text,
     WritingRequest,
-    build_pipeline,
+    open_pipeline,
 )
+from .stages import Assessment, Criterion, DocumentContext, Instruction, Judgment
 
 T = TypeVar("T")
 
@@ -40,6 +47,21 @@ class Case(Settings):
     forbidden: tuple[NonEmpty, ...] = ()
     min_words: int | None = Field(default=None, ge=1)
     max_words: int | None = Field(default=None, ge=1)
+    headings: tuple[NonEmpty, ...] = ()
+    exact_counts: dict[NonEmpty, Annotated[int, Field(ge=0)]] = Field(default_factory=dict)
+    criteria: tuple[Criterion, ...] = Field(default=(), max_length=24)
+
+    @model_validator(mode="after")
+    def valid_rubric(self) -> "Case":
+        if (
+            self.min_words is not None
+            and self.max_words is not None
+            and self.min_words > self.max_words
+        ):
+            raise ValueError("Minimum word count cannot exceed the maximum.")
+        if len({criterion.id for criterion in self.criteria}) != len(self.criteria):
+            raise ValueError("Case criteria must have unique IDs.")
+        return self
 
 
 class Control(Settings):
@@ -50,6 +72,7 @@ class Control(Settings):
     source: NonEmpty
     text: NonEmpty
     metrics: Metrics | None = None
+    review: bool = True
 
 
 class Dataset(Settings):
@@ -70,20 +93,48 @@ class Result(Settings):
     words: int = 0
     checks: dict[str, bool] = Field(default_factory=dict)
     metrics: Metrics | None = None
+    document_context: DocumentContext | None = None
+    assessment: Assessment | None = None
+    started_unix_s: float | None = None
+    finished_unix_s: float | None = None
     error: str | None = None
 
 
 class Review(Settings):
     id: str
     quality: Rating
-    adherence: Rating
+    adherence: Rating | None = None
+    adherence_fraction: float | None = Field(default=None, ge=0, le=1)
+    factual_fraction: float | None = Field(default=None, ge=0, le=1)
+    judgments: tuple[Judgment, ...] = ()
+    inference: CallMetrics | None = None
+    reviewer: str | None = None
 
 
 class Prediction(Settings):
     id: str
     detector: NonEmpty
     version: NonEmpty
-    flagged: bool
+    flagged: bool | None
+    score: float | None = Field(default=None, ge=0, le=1)
+
+
+class DetectorProtocol(Settings):
+    detector: NonEmpty
+    version: NonEmpty
+    rule: NonEmpty
+    min_words: int = Field(ge=1)
+
+
+class StageSummary(Settings):
+    observed_documents: int
+    calls: int
+    mean_ms: float | None
+    mean_inference_ms: float | None
+    mean_first_text_ms: float | None
+    mean_input_tokens: float | None
+    mean_output_tokens: float | None
+    mean_estimated_usd: float | None
 
 
 class VariantSummary(Settings):
@@ -92,6 +143,8 @@ class VariantSummary(Settings):
     reviewed: int
     quality_1_to_5: float | None
     adherence_1_to_5: float | None
+    semantic_adherence_fraction: float | None
+    factual_accuracy_fraction: float | None
     checked: int
     all_checks_pass_rate: float | None
     mean_words: float | None
@@ -104,6 +157,7 @@ class VariantSummary(Settings):
     mean_output_tokens: float | None
     cost_measured: int
     mean_estimated_usd: float | None
+    stages: dict[Stage, StageSummary]
 
 
 class DetectorCohort(Settings):
@@ -116,12 +170,13 @@ class DetectorCohort(Settings):
     eligible: int
     flagged: int
     metric: Literal["false_negative_rate", "false_positive_rate"]
-    error_rate: float
+    error_rate: float | None
 
 
 class Summary(Settings):
     variants: dict[str, VariantSummary]
     detector_audit: list[DetectorCohort]
+    detector_protocols: Sequence[DetectorProtocol]
 
 
 def read_jsonl(path: Path, schema: TypeAdapter[T]) -> list[T]:
@@ -129,7 +184,7 @@ def read_jsonl(path: Path, schema: TypeAdapter[T]) -> list[T]:
         return [schema.validate_json(line) for line in file if line.strip()]
 
 
-def write_jsonl(path: Path, rows: Iterable[Settings | dict[str, str]]) -> None:
+def write_jsonl(path: Path, rows: Iterable[Settings | dict[str, object]]) -> None:
     with path.open("x", encoding="utf-8") as file:
         for row in rows:
             line = row.model_dump_json() if isinstance(row, Settings) else json.dumps(row)
@@ -143,17 +198,31 @@ def check_case(case: Case, draft: str, words: int) -> dict[str, bool]:
         checks["min_words"] = words >= case.min_words
     if case.max_words is not None:
         checks["max_words"] = words <= case.max_words
+    for phrase, count in case.exact_counts.items():
+        pattern = rf"(?<!\w){re.escape(phrase)}(?!\w)"
+        checks[f"{phrase!r} occurs {count} times"] = (
+            len(re.findall(pattern, draft, re.IGNORECASE)) == count
+        )
+    if case.headings:
+        headings = set(case.headings)
+        lines = [
+            line.strip().lstrip("#").strip().strip("*_").strip() for line in draft.splitlines()
+        ]
+        checks["headings appear once in order"] = (
+            tuple(line for line in lines if line in headings) == case.headings
+        )
     return checks
 
 
-async def trial(
-    case: Case, config: PipelineConfig, pipeline_id: str, client: AsyncOpenAI
-) -> Result:
-    pipeline = build_pipeline(config, openai_generator(client, config.provider))
-    request = WritingRequest(prompt=case.prompt)
+async def trial(case: Case, pipeline: Pipeline, pipeline_id: str) -> Result:
+    config = pipeline.config
+    request = WritingRequest(prompt=case.prompt, criteria=case.criteria)
     text_parts: list[str] = []
     metrics = None
+    document_context = None
+    assessment = None
     error = None
+    started = time()
     async with aclosing(pipeline.run(request)) as stream:
         try:
             async for event in stream:
@@ -163,8 +232,15 @@ async def trial(
                     text_parts = [event.text]
                 elif isinstance(event, Completed):
                     metrics = event.metrics
+                    document_context = event.document_context
+                    assessment = (
+                        event.evaluation if isinstance(event.evaluation, Assessment) else None
+                    )
         except APIError as failure:
-            error = type(failure).__name__
+            status = getattr(failure, "status_code", None)
+            error = (
+                f"{type(failure).__name__} (HTTP {status})" if status else type(failure).__name__
+            )
         except ValueError as failure:
             error = str(failure)
     draft = "".join(text_parts)
@@ -174,11 +250,16 @@ async def trial(
         case_id=case.id,
         domain=case.domain,
         group=config.name,
+        source=config.provider.model,
         seed=config.sampling.seed,
         text=draft,
         words=words,
         checks=check_case(case, draft, words) if error is None else {},
         metrics=metrics,
+        document_context=document_context,
+        assessment=assessment,
+        started_unix_s=started,
+        finished_unix_s=time(),
         error=error,
     )
 
@@ -230,16 +311,18 @@ async def run(
     )
     results: list[Result] = []
     async with AsyncExitStack() as stack:
-        clients = {
-            config.name: await stack.enter_async_context(open_client(config.provider))
+        pipelines = {
+            config.name: await stack.enter_async_context(open_pipeline(config))
             for config in configs
         }
         with (out / "results.jsonl").open("x", encoding="utf-8") as file:
             for index, (case, config) in enumerate(plans):
-                row = await trial(case, config, f"trial-{index:04d}", clients[config.name])
+                pipeline = replace(pipelines[config.name], config=config)
+                row = await trial(case, pipeline, f"trial-{index:04d}")
                 results.append(row)
                 file.write(row.model_dump_json() + "\n")
                 file.flush()
+                os.fsync(file.fileno())
             for control in dataset.controls:
                 case = cases[control.case_id]
                 words = len(control.text.split())
@@ -253,16 +336,22 @@ async def run(
                     source=control.source,
                     text=control.text,
                     words=words,
-                    checks=check_case(case, control.text, words),
+                    checks=check_case(case, control.text, words) if control.review else {},
                     metrics=control.metrics,
                 )
                 results.append(row)
                 file.write(row.model_dump_json() + "\n")
 
-    review_rows = [
-        {"id": row.id, "prompt": cases[row.case_id].prompt, "text": row.text}
+    audit_only = {control.id for control in dataset.controls if not control.review}
+    review_rows: list[dict[str, object]] = [
+        {
+            "id": row.id,
+            "prompt": cases[row.case_id].prompt,
+            "text": row.text,
+            "criteria": [criterion.model_dump() for criterion in cases[row.case_id].criteria],
+        }
         for row in results
-        if row.error is None
+        if row.error is None and row.id not in audit_only
     ]
     Random(1).shuffle(review_rows)
     write_jsonl(out / "review.jsonl", review_rows)
@@ -272,7 +361,10 @@ async def run(
 
 
 def report(
-    results: Sequence[Result], reviews: Sequence[Review], predictions: Sequence[Prediction]
+    results: Sequence[Result],
+    reviews: Sequence[Review],
+    predictions: Sequence[Prediction],
+    protocols: Sequence[DetectorProtocol] = (),
 ) -> Summary:
     if len({row.id for row in results}) != len(results):
         raise ValueError("Result IDs must be unique.")
@@ -293,12 +385,28 @@ def report(
         scored = [ratings[row.id] for row in good if row.id in ratings]
         measured = [row.metrics for row in good if row.metrics is not None]
         checked = [all(row.checks.values()) for row in good if row.checks]
+        stages: dict[Stage, StageSummary] = {}
+        for stage in dict.fromkeys(stage.stage for row in measured for stage in row.stages):
+            observations = [item for row in measured for item in row.stages if item.stage == stage]
+            calls = [call for item in observations for call in item.inference]
+            stages[stage] = StageSummary(
+                observed_documents=len(observations),
+                calls=len(calls),
+                mean_ms=average(item.elapsed_ms for item in observations),
+                mean_inference_ms=average(call.elapsed_ms for call in calls),
+                mean_first_text_ms=average(call.first_text_ms for call in calls),
+                mean_input_tokens=average(call.input_tokens for call in calls),
+                mean_output_tokens=average(call.output_tokens for call in calls),
+                mean_estimated_usd=average(call.estimated_usd for call in calls),
+            )
         variants[group] = VariantSummary(
             runs=len(rows),
             failed=len(rows) - len(good),
             reviewed=len(scored),
             quality_1_to_5=average(row.quality for row in scored),
             adherence_1_to_5=average(row.adherence for row in scored),
+            semantic_adherence_fraction=average(row.adherence_fraction for row in scored),
+            factual_accuracy_fraction=average(row.factual_fraction for row in scored),
             checked=len(checked),
             all_checks_pass_rate=average(checked),
             mean_words=average(row.words for row in good),
@@ -311,32 +419,94 @@ def report(
             mean_output_tokens=average(row.output_tokens for row in measured),
             cost_measured=sum(row.estimated_usd is not None for row in measured),
             mean_estimated_usd=average(row.estimated_usd for row in measured),
+            stages=stages,
         )
 
-    cohorts: dict[tuple[str, str, str, str, Literal["human", "ai"]], list[bool]] = {}
+    rules = {(item.detector, item.version): item.min_words for item in protocols}
+    if len(rules) != len(protocols):
+        raise ValueError("Declare each detector protocol once per version.")
+    versions = sorted(set(rules) | {(p.detector, p.version) for p in predictions})
+    flags_by_id = {(p.detector, p.version, p.id): p.flagged for p in predictions}
+    cohorts: list[DetectorCohort] = []
     for prediction in predictions:
-        row = successful[prediction.id]
-        key = (prediction.detector, prediction.version, row.domain, row.group, row.authorship)
-        cohorts.setdefault(key, []).append(prediction.flagged)
-    detector_audit = [
-        DetectorCohort(
-            detector=detector,
-            version=version,
-            domain=domain,
-            group=group,
-            authorship=authorship,
-            tested=len(flags),
-            eligible=sum(
-                (row.domain, row.group, row.authorship) == (domain, group, authorship)
-                for row in successful.values()
-            ),
-            flagged=sum(flags),
-            metric="false_negative_rate" if authorship == "ai" else "false_positive_rate",
-            error_rate=mean(not flag if authorship == "ai" else flag for flag in flags),
+        if prediction.flagged is not None and successful[prediction.id].words < rules.get(
+            (prediction.detector, prediction.version), 0
+        ):
+            raise ValueError("A detector prediction is below its declared minimum word length.")
+    for detector, version in versions:
+        groups: dict[tuple[str, str, Literal["human", "ai"]], list[Result]] = {}
+        for row in successful.values():
+            if row.words >= rules.get((detector, version), 0):
+                groups.setdefault((row.domain, row.group, row.authorship), []).append(row)
+        for (domain, group, authorship), rows in sorted(groups.items()):
+            flags = [
+                flag
+                for row in rows
+                if (flag := flags_by_id.get((detector, version, row.id))) is not None
+            ]
+            if not flags and (detector, version) not in rules:
+                continue
+            cohorts.append(
+                DetectorCohort(
+                    detector=detector,
+                    version=version,
+                    domain=domain,
+                    group=group,
+                    authorship=authorship,
+                    tested=len(flags),
+                    eligible=len(rows),
+                    flagged=sum(flags),
+                    metric="false_negative_rate" if authorship == "ai" else "false_positive_rate",
+                    error_rate=average(not flag if authorship == "ai" else flag for flag in flags),
+                )
+            )
+    return Summary(variants=variants, detector_audit=cohorts, detector_protocols=protocols)
+
+
+class ReviewDraft(Settings):
+    id: str
+    prompt: str
+    text: str
+    criteria: tuple[Criterion, ...] = ()
+
+
+async def judge(drafts: Sequence[ReviewDraft], config: InstructionStage, out: Path) -> None:
+    async with open_client(config.provider) as client:
+        instruction = Instruction(
+            config, openai_generator(client, config.provider), load_budget(config.provider)
         )
-        for (detector, version, domain, group, authorship), flags in sorted(cohorts.items())
-    ]
-    return Summary(variants=variants, detector_audit=detector_audit)
+        with out.open("x", encoding="utf-8") as file:
+            for row in drafts:
+                criteria = row.criteria or (
+                    Criterion(id="brief", instruction="Satisfy all material requirements."),
+                )
+                try:
+                    assessment, metric = await instruction.assess(row.prompt, row.text, criteria)
+                except (APIError, ValueError) as error:
+                    failure = str(error) if isinstance(error, ValueError) else type(error).__name__
+                    print(f"{row.id}: {failure}")
+                    continue
+                dimensions = {criterion.id: criterion.dimension for criterion in criteria}
+                review = Review(
+                    id=row.id,
+                    quality=assessment.quality,
+                    adherence_fraction=average(
+                        item.passed
+                        for item in assessment.judgments
+                        if dimensions[item.id] == "adherence"
+                    ),
+                    factual_fraction=average(
+                        item.passed
+                        for item in assessment.judgments
+                        if dimensions[item.id] == "factual"
+                    ),
+                    judgments=assessment.judgments,
+                    inference=metric,
+                    reviewer=config.provider.model,
+                )
+                file.write(review.model_dump_json() + "\n")
+                file.flush()
+                os.fsync(file.fileno())
 
 
 def seed_arg(value: str) -> int:
@@ -354,24 +524,40 @@ def main() -> None:
     execute.add_argument("configs", type=Path, nargs="+")
     execute.add_argument("--seeds", type=seed_arg, nargs="+", default=[41])
     execute.add_argument("--out", type=Path, required=True)
+    execute.add_argument("--controls", type=Path)
+    evaluate = commands.add_parser("judge")
+    evaluate.add_argument("drafts", type=Path)
+    evaluate.add_argument("config", type=Path)
+    evaluate.add_argument("--out", type=Path, required=True)
     summarize = commands.add_parser("report")
     summarize.add_argument("results", type=Path)
     summarize.add_argument("--reviews", type=Path)
     summarize.add_argument("--predictions", type=Path)
+    summarize.add_argument("--detectors", type=Path)
     args = parser.parse_args()
     if args.command == "run":
         dataset = Dataset.model_validate_json(args.dataset.read_bytes())
+        if args.controls:
+            controls = TypeAdapter(tuple[Control, ...]).validate_json(args.controls.read_bytes())
+            dataset = dataset.model_copy(update={"controls": dataset.controls + controls})
         asyncio.run(
             run(dataset, [load_config(path) for path in args.configs], args.seeds, args.out)
         )
         print((args.out / "summary.json").read_text(encoding="utf-8"), end="")
+    elif args.command == "judge":
+        drafts = read_jsonl(args.drafts, TypeAdapter(ReviewDraft))
+        config = InstructionStage.model_validate(tomllib.loads(args.config.read_text("utf-8")))
+        asyncio.run(judge(drafts, config, args.out))
     else:
         rows = read_jsonl(args.results, TypeAdapter(Result))
         reviews = read_jsonl(args.reviews, TypeAdapter(Review)) if args.reviews else []
         predictions = (
             read_jsonl(args.predictions, TypeAdapter(Prediction)) if args.predictions else []
         )
-        print(report(rows, reviews, predictions).model_dump_json(indent=2))
+        protocols = (
+            read_jsonl(args.detectors, TypeAdapter(DetectorProtocol)) if args.detectors else []
+        )
+        print(report(rows, reviews, predictions, protocols).model_dump_json(indent=2))
 
 
 if __name__ == "__main__":

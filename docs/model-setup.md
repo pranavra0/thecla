@@ -40,3 +40,55 @@ curl -fsS http://127.0.0.1:8080/v1/completions \
 ```
 
 Inspect the inference server's logs if startup or generation fails. Verify that its model alias matches the config and that the model's context window fits the prompt and generation budget.
+
+## Qwen3-8B long-form benchmark
+
+The matched profiles use the Qwen3-8B base and post-trained checkpoints, both quantized to Q4_K_M. For the optional blind review, use Gemma 3 4B IT Q4_K_M. The shipped profiles use a tokenizer from the base checkpoint and reserve 16 tokens for native completion and 64 tokens for chat framing. Download the pinned model artifacts and tokenizer.
+
+```sh
+mkdir -p benchmark-runs/models
+curl -fL 'https://huggingface.co/mradermacher/Qwen3-8B-Base-GGUF/resolve/11c0eaa7581c2cedab123814f676ff44da1bc7b0/Qwen3-8B-Base.Q4_K_M.gguf' \
+  -o benchmark-runs/models/qwen3-8b-base.gguf
+curl -fL 'https://huggingface.co/Qwen/Qwen3-8B-GGUF/resolve/7c41481f57cb95916b40956ab2f0b139b296d974/Qwen3-8B-Q4_K_M.gguf' \
+  -o benchmark-runs/models/qwen3-8b-instruct.gguf
+curl -fL 'https://huggingface.co/Qwen/Qwen3-8B-Base/resolve/49e3418fbbbca6ecbdf9608b4d22e5a407081db4/tokenizer.json' \
+  -o benchmark-runs/models/qwen3-tokenizer.json
+curl -fL 'https://huggingface.co/ggml-org/gemma-3-4b-it-GGUF/resolve/d0976223747697cb51e056d85c532013931fe52e/gemma-3-4b-it-Q4_K_M.gguf' \
+  -o benchmark-runs/models/gemma-3-4b-it.gguf
+export THECLA_QWEN_TOKENIZER="$PWD/benchmark-runs/models/qwen3-tokenizer.json"
+```
+
+The llama.cpp b12816 CUDA build can run these models on an 8 GiB RTX 3070 Ti Laptop GPU, one model resident at a time. Create a llama.cpp preset using absolute model paths and the model aliases from the profiles. A single slot gives each request the full configured context. The router loads and unloads checkpoints during a run, so record model swaps when comparing latency.
+
+```ini
+version = 1
+
+[qwen3-8b-base]
+model = /absolute/path/benchmark-runs/models/qwen3-8b-base.gguf
+
+[qwen3-8b-instruct]
+model = /absolute/path/benchmark-runs/models/qwen3-8b-instruct.gguf
+
+[gemma-3-4b-it]
+model = /absolute/path/benchmark-runs/models/gemma-3-4b-it.gguf
+```
+
+```sh
+llama-server --models-preset benchmark-runs/models/router.ini --models-max 1 \
+  --host 127.0.0.1 --port 8080 -c 8192 -np 1 -ngl 999 -fa on \
+  --no-cache-prompt --cache-ram 0 --reasoning off
+```
+
+Match the llama.cpp binary to the host's glibc, C++ runtime and CUDA driver. The benchmark used the b12816 CUDA 12.8 release with an isolated Ubuntu 24.04 userspace runtime on an Ubuntu 22.04 WSL host. [llama.cpp release](https://github.com/ggml-org/llama.cpp/releases/tag/b12816), [router and server options](https://github.com/ggml-org/llama.cpp/blob/b12816/tools/server/README.md)
+
+## Larger checkpoints and remote serving
+
+| Candidate | Practical test |
+| --- | --- |
+| Qwen3-14B-Base | Same-family scale-up. A Q4 checkpoint needs more than 8 GiB after context and runtime overhead. Try it with the same briefs and tokenizer configuration on a larger GPU. |
+| OLMo 2 13B | Cross-family base-model check at a size that can run quantized on a mid-range GPU. Match the tokenizer and draw a separate quality comparison. |
+| OLMo 2 32B | The base family and size in HALO’s main experiment. BF16 weights alone take about 64 GB. Use a larger GPU, tensor parallelism or quantization, and record how the deployment differs from HALO's. |
+
+[Qwen3-14B-Base](https://huggingface.co/Qwen/Qwen3-14B-Base), [OLMo 2 13B](https://huggingface.co/allenai/OLMo-2-1124-13B), [OLMo 2 32B](https://huggingface.co/allenai/OLMo-2-0325-32B), [HALO](https://arxiv.org/html/2609.31876v1)
+
+For more memory or higher precision, a provisioned GPU can run the same vLLM OpenAI-compatible server. A Runpod Pod gives control of the model, precision, context and cache settings. Hugging Face Inference Endpoints offers vLLM and custom containers on dedicated instances. Together exposes a text-completion API and dedicated deployments. Verify the exact base checkpoint, native completion, seeds and streamed usage before using a managed endpoint for comparisons. These hosted paths were investigated through provider documentation. The measured experiment used local inference. [vLLM API](https://docs.vllm.ai/en/latest/serving/online_serving/openai_compatible_server/), [Runpod Pods](https://docs.runpod.io/pods/overview), [Hugging Face vLLM endpoints](https://huggingface.co/docs/inference-endpoints/en/engines/vllm), [Together completions](https://docs.together.ai/reference/completions), [Together dedicated endpoints](https://docs.together.ai/docs/dedicated-endpoints/overview)

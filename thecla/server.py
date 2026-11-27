@@ -11,8 +11,7 @@ from fastapi.staticfiles import StaticFiles
 from openai import APIError
 
 from .config import load_config
-from .inference import open_client, openai_generator
-from .pipeline import Failed, Pipeline, WritingRequest, build_pipeline
+from .pipeline import Failed, Pipeline, WritingRequest, open_pipeline
 
 logger = logging.getLogger(__name__)
 ROOT = Path(__file__).resolve().parents[1]
@@ -22,8 +21,8 @@ ROOT = Path(__file__).resolve().parents[1]
 async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
     path = Path(os.environ.get("THECLA_CONFIG", ROOT / "configs" / "single.toml"))
     config = load_config(path)
-    async with open_client(config.provider) as client:
-        app.state.pipeline = build_pipeline(config, openai_generator(client, config.provider))
+    async with open_pipeline(config) as pipeline:
+        app.state.pipeline = pipeline
         yield
 
 
@@ -45,11 +44,11 @@ async def generate(
                 async for event in stream:
                     yield event.model_dump_json() + "\n"
             except APIError as error:
-                logger.warning("Completion provider failed: %s", type(error).__name__)
+                logger.warning("Inference provider failed: %s", type(error).__name__)
                 status = getattr(error, "status_code", None)
                 detail = f" (HTTP {status})" if isinstance(status, int) else ""
                 yield (
-                    Failed(message=f"Completion provider request failed{detail}.").model_dump_json()
+                    Failed(message=f"Inference provider request failed{detail}.").model_dump_json()
                     + "\n"
                 )
             except ValueError as error:
