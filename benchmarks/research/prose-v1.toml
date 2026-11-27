@@ -1,0 +1,9 @@
+version = "prose-v1"
+development_sha256 = "2b12064baabd0da8c8030b0c45db8d8ce687944284647520b8c6f3c9f7f5ff81"
+holdout_sha256 = "d5706a1370714d7b186e882c325bf94d4598affa0e71d5bb9bb61dae51ccba07"
+development_seeds = [41]
+holdout_seeds = [73, 137]
+minimum_cases_per_task = 2
+minimum_quality_gain = 0.05
+max_latency_ratio = 1.35
+max_cost_ratio = 1.25

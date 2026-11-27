@@ -58,6 +58,7 @@ class Prompt(Settings):
     template: str = DOCUMENT_TEMPLATE
     opening: str = ""
     example: str = ""
+    system: str | None = Field(default=None, min_length=1)
 
     @model_validator(mode="after")
     def valid_template(self) -> Self:
@@ -130,6 +131,8 @@ class PipelineConfig(Settings):
                 raise ValueError("Continue requires native completion and must follow generate.")
         if self.compiler is not None and self.provider.mode != "completion":
             raise ValueError("The instruction compiler requires a native completion writer.")
+        if self.prompt.system is not None and self.provider.mode != "chat":
+            raise ValueError("A system prompt requires a chat writer.")
         if self.continuation_provider is not None and "continue" not in self.stages:
             raise ValueError("A continuation provider requires the continue stage.")
         if self.evaluator is not None and "evaluate" not in self.stages:

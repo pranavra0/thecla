@@ -1,0 +1,13 @@
+name = "prose"
+stages = ["compile", "generate", "assemble"]
+max_prompt_bytes = 48000
+
+[provider]
+mode = "chat"
+model = "local-instruct"
+
+[prompt]
+template = "$brief"
+
+[sampling]
+max_tokens = 3200

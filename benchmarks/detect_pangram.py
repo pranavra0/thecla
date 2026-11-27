@@ -2,6 +2,7 @@
 
 import argparse
 import json
+from hashlib import sha256
 from pathlib import Path
 
 import torch  # ty: ignore[import-not-found]
@@ -14,6 +15,7 @@ from transformers import (  # ty: ignore[import-not-found]
 
 DETECTOR = "pangram/editlens_roberta-large"
 REVISION = "f93e1ace74528cfb48f337ab2fe946fb71a728cb"
+VERSION = f"{REVISION}+document-v1"
 MIN_WORDS = 50
 WINDOW_TOKENS = 512
 THRESHOLD = 0.5
@@ -60,7 +62,7 @@ def main() -> None:
     window_size = WINDOW_TOKENS - 2
 
     args.output.mkdir(parents=True, exist_ok=False)
-    protocol = dict(detector=DETECTOR, version=REVISION, min_words=MIN_WORDS, rule=RULE)
+    protocol = dict(detector=DETECTOR, version=VERSION, min_words=MIN_WORDS, rule=RULE)
     (args.output / "protocols.jsonl").write_text(json.dumps(protocol) + "\n", encoding="utf-8")
     with (
         args.results.open(encoding="utf-8") as source,
@@ -86,7 +88,12 @@ def main() -> None:
                     score = weighted / len(tokens)
                     flagged = score >= THRESHOLD
             prediction = dict(
-                id=row["id"], detector=DETECTOR, version=REVISION, flagged=flagged, score=score
+                id=row["id"],
+                detector=DETECTOR,
+                version=VERSION,
+                flagged=flagged,
+                score=score,
+                text_sha256=sha256(row["text"].encode()).hexdigest(),
             )
             predictions.write(json.dumps(prediction) + "\n")
             predictions.flush()

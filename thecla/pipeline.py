@@ -276,7 +276,9 @@ class Pipeline:
                 raise ValueError("The prompt exceeds this pipeline's byte limit.")
             budget = min(max_per_call, draft_budget - requested_tokens)
             seed = None if sampling.seed is None else (sampling.seed + calls) % (2**31)
-            completion = CompletionRequest(next_prompt, budget, seed, sampling)
+            completion = CompletionRequest(
+                next_prompt, budget, seed, sampling, config.prompt.system
+            )
             stage: Stage = "generate" if calls == 0 else "continue"
             call = (
                 InferenceCall(config.provider, self.generate, self.generation_budget)

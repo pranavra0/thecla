@@ -1,6 +1,6 @@
 # Inference setup
 
-Thecla uses the OpenAI-compatible `/v1/completions` endpoint for native base-model continuation. Its default inference server is vLLM. Any compatible server can serve the same pipeline by exposing the configured URL and model alias.
+Thecla uses OpenAI-compatible `/v1/chat/completions` for instruct models and `/v1/completions` for native base-model continuation. vLLM and llama.cpp can expose either endpoint with the model alias configured in the profile.
 
 ## vLLM on Linux with NVIDIA CUDA
 
@@ -11,32 +11,32 @@ uv venv --python 3.12 .venv-vllm
 uv pip install --python .venv-vllm/bin/python 'vllm==0.34.0' --torch-backend=cu130
 ```
 
-Run the vLLM command in the [quick start](../README.md). A cold start downloads the base checkpoint from Hugging Face and compiles GPU kernels. Wait for the server to report startup complete before sending requests. Add `--revision 060db6499f32faf8b98477b0a26969ef7d8b9987` to pin the example checkpoint. Use `--gpu-memory-utilization` to bound the fraction of GPU memory vLLM reserves. [vLLM GPU installation](https://docs.vllm.ai/en/latest/getting_started/installation/gpu/)
+Run the vLLM command in the quick start on a GPU with room for the instruct checkpoint and its context cache. A cold start downloads the checkpoint and compiles GPU kernels. Wait for the server to report startup complete before sending requests. For a smaller GPU, use a quantized instruct checkpoint with llama.cpp. [Quick start](../README.md), [vLLM GPU installation](https://docs.vllm.ai/en/latest/getting_started/installation/gpu/)
 
 For other hardware, install the appropriate vLLM backend in the same environment. On CPU, select a wheel that supports the host's glibc version and set the serve command's dtype to match its supported instructions. [vLLM CPU installation](https://docs.vllm.ai/en/stable/getting_started/installation/cpu/)
 
 ## llama.cpp
 
-Start `llama-server` with a base GGUF. This command exposes the same endpoint and alias as the vLLM quick start.
+Start `llama-server` with a chat-capable GGUF under the default alias.
 
 ```sh
-llama-server --model /path/to/base.gguf --alias local-base \
+llama-server --model /path/to/instruct.gguf --alias local-instruct \
   --host 127.0.0.1 --port 8080 -c 8192
 ```
 
-The quantized Qwen checkpoint used in the original experiment is about 400 MB. [Example base GGUF](https://huggingface.co/tinyopsec/Qwen2.5-0.5B-GGUF/resolve/90fa7cf635e8c7d17456ccb2a5399620af2edda4/model-Q4_K_M.gguf?download=true), [llama.cpp server docs](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md)
+For native completion profiles, serve a base GGUF and use the profile's model alias. The quantized Qwen checkpoint used in the original smoke experiment is about 400 MB. [Example base GGUF](https://huggingface.co/tinyopsec/Qwen2.5-0.5B-GGUF/resolve/90fa7cf635e8c7d17456ccb2a5399620af2edda4/model-Q4_K_M.gguf?download=true), [llama.cpp server docs](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md)
 
 ## Existing inference server
 
 Set `provider.base_url`, `provider.model`, and optionally `provider.api_key_env`, then pass that profile as `THECLA_CONFIG` when starting the application. Programs that need another inference protocol can supply their own implementation of the typed `Generator` interface. [Provider configuration](configuration.md#provider), [Generator interface](../thecla/inference.py)
 
-For the default local server, check readiness and send a short native completion:
+Check readiness and send a short chat request.
 
 ```sh
 curl -fsS http://127.0.0.1:8080/health
-curl -fsS http://127.0.0.1:8080/v1/completions \
+curl -fsS http://127.0.0.1:8080/v1/chat/completions \
   -H 'Content-Type: application/json' \
-  -d '{"model":"local-base","prompt":"The lights flickered","max_tokens":16}'
+  -d '{"model":"local-instruct","messages":[{"role":"user","content":"Continue: The lights flickered."}],"max_completion_tokens":32}'
 ```
 
 Inspect the inference server's logs if startup or generation fails. Verify that its model alias matches the config and that the model's context window fits the prompt and generation budget.

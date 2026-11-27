@@ -9,6 +9,7 @@ import tomllib
 from collections.abc import Iterable, Sequence
 from contextlib import AsyncExitStack, aclosing
 from dataclasses import replace
+from hashlib import sha256
 from pathlib import Path
 from random import Random
 from statistics import mean
@@ -42,6 +43,8 @@ Rating = Annotated[int, Field(ge=1, le=5)]
 class Case(Settings):
     id: NonEmpty
     domain: NonEmpty
+    task: Literal["original", "humanize", "rewrite", "edit", "style", "continue"] | None = None
+    length_band: Literal["short", "long"] | None = None
     prompt: Brief
     required: tuple[NonEmpty, ...] = ()
     forbidden: tuple[NonEmpty, ...] = ()
@@ -64,11 +67,14 @@ class Case(Settings):
         return self
 
 
+Authorship = Literal["human", "ai", "mixed"]
+
+
 class Control(Settings):
     id: NonEmpty
     case_id: NonEmpty
     group: NonEmpty
-    authorship: Literal["human", "ai"]
+    authorship: Authorship
     source: NonEmpty
     text: NonEmpty
     metrics: Metrics | None = None
@@ -85,7 +91,7 @@ class Result(Settings):
     case_id: str
     domain: str
     group: str
-    authorship: Literal["human", "ai"] = "ai"
+    authorship: Authorship = "ai"
     disclosure: str = DISCLOSURE
     source: str | None = None
     seed: int | None = None
@@ -117,6 +123,7 @@ class Prediction(Settings):
     version: NonEmpty
     flagged: bool | None
     score: float | None = Field(default=None, ge=0, le=1)
+    text_sha256: str | None = Field(default=None, pattern=r"^[0-9a-f]{64}$")
 
 
 class DetectorProtocol(Settings):
@@ -165,11 +172,11 @@ class DetectorCohort(Settings):
     version: str
     domain: str
     group: str
-    authorship: Literal["human", "ai"]
+    authorship: Authorship
     tested: int
     eligible: int
     flagged: int
-    metric: Literal["false_negative_rate", "false_positive_rate"]
+    metric: Literal["false_negative_rate", "false_positive_rate", "flag_rate"]
     error_rate: float | None
 
 
@@ -214,9 +221,11 @@ def check_case(case: Case, draft: str, words: int) -> dict[str, bool]:
     return checks
 
 
-async def trial(case: Case, pipeline: Pipeline, pipeline_id: str) -> Result:
+async def trial(
+    case: Case, pipeline: Pipeline, pipeline_id: str, *, include_criteria: bool = True
+) -> Result:
     config = pipeline.config
-    request = WritingRequest(prompt=case.prompt, criteria=case.criteria)
+    request = WritingRequest(prompt=case.prompt, criteria=case.criteria if include_criteria else ())
     text_parts: list[str] = []
     metrics = None
     document_context = None
@@ -244,6 +253,8 @@ async def trial(case: Case, pipeline: Pipeline, pipeline_id: str) -> Result:
         except ValueError as failure:
             error = str(failure)
     draft = "".join(text_parts)
+    if error is None and (metrics is None or not draft.strip()):
+        error = "The pipeline did not complete with a nonempty draft."
     words = len(draft.split())
     return Result(
         id=pipeline_id,
@@ -270,7 +281,13 @@ def average(values: Iterable[float | int | None]) -> float | None:
 
 
 async def run(
-    dataset: Dataset, configs: Sequence[PipelineConfig], seeds: Sequence[int], out: Path
+    dataset: Dataset,
+    configs: Sequence[PipelineConfig],
+    seeds: Sequence[int],
+    out: Path,
+    *,
+    include_criteria: bool = True,
+    pause_s: float = 0,
 ) -> None:
     cases = {case.id: case for case in dataset.cases}
     groups = {config.name for config in configs}
@@ -317,8 +334,12 @@ async def run(
         }
         with (out / "results.jsonl").open("x", encoding="utf-8") as file:
             for index, (case, config) in enumerate(plans):
+                if index and pause_s:
+                    await asyncio.sleep(pause_s)
                 pipeline = replace(pipelines[config.name], config=config)
-                row = await trial(case, pipeline, f"trial-{index:04d}")
+                row = await trial(
+                    case, pipeline, f"trial-{index:04d}", include_criteria=include_criteria
+                )
                 results.append(row)
                 file.write(row.model_dump_json() + "\n")
                 file.flush()
@@ -332,7 +353,11 @@ async def run(
                     domain=case.domain,
                     group=control.group,
                     authorship=control.authorship,
-                    disclosure=DISCLOSURE if control.authorship == "ai" else "Human-written text",
+                    disclosure={
+                        "ai": DISCLOSURE,
+                        "human": "Human-written text",
+                        "mixed": "Human and AI-written text",
+                    }[control.authorship],
                     source=control.source,
                     text=control.text,
                     words=words,
@@ -429,12 +454,18 @@ def report(
     flags_by_id = {(p.detector, p.version, p.id): p.flagged for p in predictions}
     cohorts: list[DetectorCohort] = []
     for prediction in predictions:
+        if (
+            prediction.text_sha256 is not None
+            and prediction.text_sha256
+            != sha256(successful[prediction.id].text.encode()).hexdigest()
+        ):
+            raise ValueError("A detector prediction references different document text.")
         if prediction.flagged is not None and successful[prediction.id].words < rules.get(
             (prediction.detector, prediction.version), 0
         ):
             raise ValueError("A detector prediction is below its declared minimum word length.")
     for detector, version in versions:
-        groups: dict[tuple[str, str, Literal["human", "ai"]], list[Result]] = {}
+        groups: dict[tuple[str, str, Authorship], list[Result]] = {}
         for row in successful.values():
             if row.words >= rules.get((detector, version), 0):
                 groups.setdefault((row.domain, row.group, row.authorship), []).append(row)
@@ -456,7 +487,11 @@ def report(
                     tested=len(flags),
                     eligible=len(rows),
                     flagged=sum(flags),
-                    metric="false_negative_rate" if authorship == "ai" else "false_positive_rate",
+                    metric={
+                        "ai": "false_negative_rate",
+                        "human": "false_positive_rate",
+                        "mixed": "flag_rate",
+                    }[authorship],
                     error_rate=average(not flag if authorship == "ai" else flag for flag in flags),
                 )
             )

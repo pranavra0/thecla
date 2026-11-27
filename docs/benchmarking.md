@@ -1,5 +1,7 @@
 # Benchmark Thecla
 
+The [prose research harness](experiments.md) uses the same trial runner with frozen development and holdout sets, blinded pairwise review, and task-level regression gates. The commands below reproduce the historical long-form benchmark and run independent detector audits on compatible results.
+
 The [long-form suite](../benchmarks/long-form.json) asks for complete 1,200–1,600-word pieces across fiction, science explanation, reported features, and policy memos. The briefs are shared across five profiles. Raw, template, intelligent compilation, and rolling use the same base checkpoint. The instruction baseline uses the corresponding post-trained checkpoint in chat mode.
 
 Start the [matched model server](model-setup.md#qwen3-8b-long-form-benchmark) and run the suite from the project root.
@@ -47,7 +49,7 @@ The audit uses recorded authorship as ground truth and runs on completed documen
 
 The Open Pangram audit uses the pinned `pangram/editlens_roberta-large` checkpoint on CPU with PyTorch and Transformers from the separate vLLM environment. Sign in to Hugging Face, accept the checkpoint's access terms, and run `uv run hf auth login`. The weights are licensed CC BY-NC-SA 4.0. [Open Pangram release](https://www.pangram.com/blog/introducing-open-pangram), [checkpoint](https://huggingface.co/pangram/editlens_roberta-large)
 
-EditLens assigns scores to text windows. The audit covers the whole draft in nonoverlapping windows of at most 512 tokens, including the tokens for framing each window. It averages the normalized expected bucket scores, weighted by content-token count. This benchmark uses a fixed 0.5 cutoff and a 50-word minimum. The prediction export records the protocol and the exact checkpoint revision. [EditLens inference](https://github.com/pangramlabs/EditLens)
+EditLens assigns scores to text windows. The audit covers the whole draft in nonoverlapping windows of at most 512 tokens, including the tokens for framing each window. It averages the normalized expected bucket scores, weighted by content-token count. This benchmark uses a fixed 0.5 cutoff and a 50-word minimum. The prediction export records the checkpoint revision and document protocol version and binds each classification to a SHA-256 hash of the draft text. [EditLens inference](https://github.com/pangramlabs/EditLens)
 
 ```sh
 .venv-vllm/bin/python benchmarks/detect_pangram.py \
@@ -58,6 +60,6 @@ uv run --locked python -m thecla.benchmark report benchmark-runs/matched/results
   --detectors benchmark-runs/matched/open-pangram/protocols.jsonl
 ```
 
-A custom detector produces `{"id":"trial-0000","detector":"example","version":"version-used","flagged":true}`. Use null for an abstention. A protocol row records the detector, version, rule for ambiguous and mixed labels, and minimum document length. The report gives tested and eligible counts and error rates separately for human and AI cohorts by domain and profile. The detector has no connection to the generation pipeline.
+A custom detector produces `{"id":"trial-0000","detector":"example","version":"version-used","flagged":true}`. Use null for an abstention. A protocol row records the detector, version, rule for ambiguous and mixed labels, and minimum document length. The report gives tested and eligible counts and error rates for human and AI cohorts and the flag rate for mixed-authorship cohorts by domain and profile. The detector has no connection to the generation pipeline.
 
 The [original short suite](../benchmarks/writing.json) and earlier profiles remain available for compatibility checks. See the [research notes](../RESEARCH.md) for run results and limitations.

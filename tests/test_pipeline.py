@@ -231,3 +231,26 @@ def test_editor_and_evaluator_have_independent_calls() -> None:
         ]
 
     asyncio.run(run())
+
+
+def test_chat_writer_receives_a_separate_system_message() -> None:
+    async def generate(request: CompletionRequest) -> AsyncGenerator[CompletionDelta, None]:
+        assert request.system == "Return only the edited passage."
+        assert request.prompt == "Copyedit this.\n\nThe lights was on."
+        yield CompletionDelta("The lights were on.", finish="stop")
+
+    config = PipelineConfig(
+        provider=Provider(mode="chat"),
+        prompt=Prompt(template="$brief", system="Return only the edited passage."),
+    )
+
+    async def run() -> None:
+        pipeline = build_pipeline(config, generate)
+        request = WritingRequest(prompt="Copyedit this.\n\nThe lights was on.")
+        events = [event async for event in pipeline.run(request)]
+        assert isinstance(events[-1], Completed)
+        assert "".join(event.text for event in events if isinstance(event, Text)) == (
+            "The lights were on."
+        )
+
+    asyncio.run(run())

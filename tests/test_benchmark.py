@@ -65,3 +65,30 @@ def test_semantic_assessment_rejects_invented_evidence() -> None:
     assert validate_assessment(assessment, criteria, "A separate item costs $350.") == assessment
     with pytest.raises(ValueError, match="quoted from the draft"):
         validate_assessment(assessment, criteria, "A separate item costs $35.")
+
+
+def test_detector_binds_its_classification_to_text_and_reports_mixed_flag_rate() -> None:
+    from hashlib import sha256
+
+    document = Result(
+        id="mixed",
+        case_id="1",
+        domain="memo",
+        group="control",
+        authorship="mixed",
+        text="A human draft with recorded model edits.",
+        words=8,
+        source="Recorded human first draft and model edit.",
+    )
+    prediction = Prediction(
+        id="mixed",
+        detector="example",
+        version="1+document-v1",
+        flagged=True,
+        text_sha256=sha256(document.text.encode()).hexdigest(),
+    )
+    result = report([document], [], [prediction]).detector_audit[0]
+    assert result.metric == "flag_rate"
+    assert result.error_rate == 1
+    with pytest.raises(ValueError, match="different document text"):
+        report([document.model_copy(update={"text": "Replacement text"})], [], [prediction])

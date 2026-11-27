@@ -76,6 +76,7 @@ const Writing = Html.component({ name: "Writing", model, message }).make({
     h.form.on("submit", message.Submitted(), { preventDefault: true }).children(
       h.label.attr("for", "prompt").children("Prompt"),
       h.textarea.attr("id", "prompt").attr("rows", "5").attr("maxlength", "12000")
+        .attr("placeholder", "Describe what to write or change. Paste any source text here.")
         .value(state.prompt).on("input", ({ value }) => message.Edited({ value })),
       h.div.class("actions").children(
         state.activePrompt === null

@@ -1,0 +1,19 @@
+name = "gpt-5.2-direct"
+stages = ["compile", "generate", "assemble"]
+
+[provider]
+mode = "chat"
+base_url = "https://api.openai.com/v1"
+api_key_env = "OPENAI_API_KEY"
+model = "gpt-5.2-2025-12-11"
+revision = "2025-12-11"
+input_usd_per_million = 1.75
+output_usd_per_million = 14.0
+
+[prompt]
+template = "$brief"
+
+[sampling]
+max_tokens = 2300
+temperature = 0.8
+top_p = 0.95

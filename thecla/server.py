@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
-    path = Path(os.environ.get("THECLA_CONFIG", ROOT / "configs" / "single.toml"))
+    path = Path(os.environ.get("THECLA_CONFIG", ROOT / "configs" / "prose.toml"))
     config = load_config(path)
     async with open_pipeline(config) as pipeline:
         app.state.pipeline = pipeline

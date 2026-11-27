@@ -37,3 +37,95 @@ The [long-form suite](benchmarks/long-form.json) asks for 1,200–1,600 words ac
 Inference used a single 8 GiB RTX 3070 Ti Laptop GPU with llama.cpp b12816 CUDA 12.8, one slot, an 8,192-token context, and prompt caching disabled. The first batch shuffled two seeds before the host crashed. The primary comparison uses seed 41. The five completed seed-42 drafts are retained as partial replication data. After recovery, each writing trial started at or below 66 °C. Timings include model swaps and exclude the cooldown between trials. GPU power samples from before the crash were lost. The two thermal regimes and the one-model router limit the latency comparison.
 
 Gemma 3 4B IT Q4_K_M scored the shuffled prose and criterion judgments. An initial quotation-based pilot rejected four of seven reviews. The scored run uses constrained JSON with numbered references to draft passages and the same rubric for all profiles. Factual criteria cover the supplied notes and reference facts in the three nonfiction briefs. Length, phrase counts, and heading checks are deterministic and appear separately from semantic adherence.
+
+### Results
+
+All 20 matched drafts completed. **One draft met the requested word range, and none passed every deterministic check.** The intelligent memo met the word range and missed the required headings. All four instruction-model drafts stopped below 1,200 words.
+
+| Profile | Mean words | In range | Mean time to first text | Mean total time | Mean input tokens | Mean GPU Wh (drafts sampled) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Raw | 1,176 | 0/4 | 1.29 s | 83.2 s | 182 | 0.663 (1) |
+| Template | 1,050 | 0/4 | 1.18 s | 40.5 s | 190 | 1.167 (3) |
+| Intelligent | 550 | 1/4 | 21.31 s | 54.6 s | 811 | 0.446 (2) |
+| Rolling | 1,035 | 0/4 | 0.30 s | 38.0 s | 1,721 | 0.961 (4) |
+| Instruction-tuned | 1,070 | 0/4 | 4.74 s | 46.2 s | 194 | 0.856 (3) |
+
+Intelligent compilation averaged 15.3 seconds for its own stage and used about 296 compiler output tokens. Template and rolling produced byte-for-byte identical drafts on three briefs. On the memo, rolling used four calls and 5,408 input tokens versus one call and 227 input tokens. Both drafts repeated the same unrelated university transcript. Thermal conditions and varying output lengths affect wall time, so the call and token counts offer a clearer measure of rolling overhead.
+
+GPU board energy is a trapezoidal estimate from roughly 500 ms power samples. Across the 13 sampled drafts, the profile averages correspond to about $0.00009–$0.00023 per draft at an assumed $0.20/kWh. These figures cover the sampled GPU during generation, including checkpoint loads. Cooling, CPU, and other system costs fall outside this figure. API charges were unmeasured.
+
+| Profile | Blind Gemma prose score / 5 | Blind Gemma semantic adherence | Focused source checks |
+| --- | ---: | ---: | ---: |
+| Raw | 3.50 | 100% | 1/3 |
+| Template | 3.00 | 25% | 0/3 |
+| Intelligent | 4.00 | 100% | 3/3 |
+| Rolling | 3.00 | 25% | 0/3 |
+| Instruction-tuned | 3.75 | 100% | 2/3 |
+
+The blind judge returned all 20 reviews, but it marked every factual criterion as passed, even for the unrelated transcript. It also rated the intelligent memo 5/5 despite a second draft and editorial commentary in the output. Treat the prose and adherence scores as model observations with limited validity. A separate Codex inspection with profile labels visible checked one source-sensitive criterion per nonfiction brief: the core heat-transfer explanation, invented sources or quotes in the library feature, and correct, consistent cost comparisons in the memo. The intelligent library draft kept its examples hypothetical. The instruction-tuned, raw, template, and rolling versions invented attributed sources or quotations. These focused checks measure specific errors across profiles, with broader factual accuracy still open.
+
+**Open Pangram** scored all 24 eligible documents using the pinned EditLens checkpoint and fixed window aggregation protocol. It flagged 9/20 known AI drafts and 0/4 verified historical human excerpts, yielding 11/20 false negatives and 0/4 observed false positives. The audit measures this checkpoint and cutoff on a small set. The control excerpts are similar in length to the brief targets and differ in date and topic. [Audit protocol](docs/benchmarking.md#independent-detector-audit), [per-trial results and judgments](benchmarks/results/qwen3-8b-2026-11-27.json)
+
+Keep both compilation strategies available and leave rolling optional. This run shows a cost for repeated context and gives a reason to test length control and source checks before adding a candidate-selection layer. The same briefs on a larger base checkpoint with independent human review would help distinguish model limitations from prompt design. A matched HALO comparison remains open.
+
+## General-purpose prose benchmark
+
+- WritingBench motivates testing multiple domains with task-specific criteria. Thecla freezes
+  authored checks before running candidates. IFEval motivates checking verifiable instructions
+  such as length, counts, and required headings directly. [WritingBench](https://arxiv.org/html/2503.05244v4#S3), [IFEval](https://arxiv.org/abs/2311.07911)
+- Style-transfer evaluation distinguishes how strongly the style changes, how naturally the
+  result reads, and how much content survives. Thecla scores these through task adherence,
+  prose preference, and fidelity. Factual checks compare specific claims against frozen notes
+  and reference facts, following the premise in FActScore that supported and unsupported
+  claims can coexist in a draft. [Mir et al.](https://aclanthology.org/N19-1049/), [FActScore](https://aclanthology.org/2023.emnlp-main.741/)
+- MT-Bench documents position, verbosity, and self-preference biases in model judges.
+  Thecla records both orders, keeps word counts visible in the score report, and reserves
+  holdout decisions for human readers. Length-Controlled AlpacaEval quantifies the effect of
+  response length on preferences. Thecla's small suite reports length by task and enforces
+  the requested word ranges, with no fitted length correction. [MT-Bench](https://arxiv.org/html/2306.05685#S3), [Length-Controlled AlpacaEval](https://arxiv.org/html/2404.04475#S3)
+- RAID reports comparable detectors varying across domains, checkpoints, and decoding
+  conditions. Provenance is the reference label in Thecla's audit. Model revision and
+  document aggregation identify a detector result. [RAID](https://aclanthology.org/2024.acl-long.674/)
+
+The local baseline uses Qwen3-8B Instruct Q4_K_M with the original brief sent directly in
+one chat call. It isolates changes to the application on a checkpoint that fits the available
+accelerator. A pinned GPT-5.2 snapshot is available as a hosted reference configuration.
+Its rates are standard uncached token prices. The hosted configuration requires a separate
+API credential and has no results in this run. [Local baseline](configs/research/qwen-direct.toml), [Hosted reference](configs/research/gpt-5.2-direct.toml), [GPT-5.2 model and pricing](https://developers.openai.com/api/docs/models/gpt-5.2)
+
+### Editorial system message pilot, November 27, 2026
+
+A preregistered comparison tested whether one editorial system message could improve the direct
+chat baseline without changing the checkpoint, sampling, or 2,300-token output ceiling.
+Both profiles used Qwen3-8B Instruct Q4_K_M with thinking and prompt caching off, seed 41,
+and the same warm single-slot server. A cold-start attempt was stopped and archived before
+the timed run. Trials ran in shuffled order with eight seconds between requests. [Proposal](configs/research/qwen-pilot.toml), [suite and thresholds](benchmarks/research/prose-v1.toml), [recorded results](benchmarks/results/prose-v1-qwen-pilot-2026-11-27.json)
+
+Gemma 3 4B IT judged all 14 pairs in both orders. The editorial candidate earned **41.7%
+task-balanced preference** with a descriptive case-clustered interval of 34.4%–50.0%.
+Its preference was highest in copyediting (75%) and lowest in continuation (12.5%).
+Eight of 14 pairs received different decisions after the two drafts changed positions,
+including changes between a preference and a tie. Semantic adherence fell for original
+writing and continuation. Direct chat remains the benchmark reference.
+
+| Measure | Direct chat | Editorial message |
+| --- | ---: | ---: |
+| Drafts within requested word range | 7 / 14 | 7 / 14 |
+| Drafts passing every deterministic check | 5 / 14 | 5 / 14 |
+| Mean time to first text | 302 ms | 365 ms |
+| Mean total latency | 5.85 s | 5.51 s |
+| Mean input plus output tokens | 448 | 560 |
+
+The model judge passed all fidelity and factual criteria for both profiles. Its factual scores
+overstated accuracy in the puddle explainer. One draft said that a floating layer of ice helps
+the puddle cool further. The other said that water loses heat faster because there is less
+of it, after stating that similar exposed areas lose heat at about the same rate. The supplied
+notes support a shorter cooling time for a smaller volume under comparable conditions.
+This pilot used one seed and a model judge. It failed the development gates and did not advance
+to independent human holdout review. Dollar cost was unmeasured for local inference.
+
+The independent EditLens audit flagged 21 of 27 eligible AI drafts and none of five human
+controls. One AI draft fell below the detector's 50-word minimum. That gives six observed
+false negatives and zero observed false positives in this sample. The controls are historical
+and small, so the observed rates describe this particular checkpoint, protocol and collection.
+[Versioned detector classifications](benchmarks/results/prose-v1-qwen-pilot-2026-11-27.json)

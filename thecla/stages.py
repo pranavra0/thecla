@@ -60,7 +60,7 @@ class DocumentContext(Settings):
 class Criterion(Settings):
     id: ShortText
     instruction: ShortText
-    dimension: Literal["adherence", "factual"] = "adherence"
+    dimension: Literal["adherence", "fidelity", "factual"] = "adherence"
 
 
 class Judgment(Settings):
