@@ -401,6 +401,9 @@ def main() -> None:
     judge.add_argument("config", type=Path)
     judge.add_argument("--out", type=Path, required=True)
     judge.add_argument("--serving", required=True)
+    judge.add_argument(
+        "--evidence", nargs="?", choices=("quotes", "passages", "bounded-passages"), const="quotes"
+    )
     scoring = commands.add_parser("score")
     scoring.add_argument("directory", type=Path)
     scoring.add_argument("reviews", type=Path)
@@ -425,15 +428,17 @@ def main() -> None:
             config = load_toml(args.config, InstructionStage)
             if config.provider.revision is None:
                 raise ValueError("Declare the judge checkpoint revision.")
+            if args.evidence == "bounded-passages" and config.json_mode != "schema":
+                raise ValueError("Bounded passage references require constrained JSON schema mode.")
             review_info = args.out.with_suffix(".reviewer.json")
             if review_info.exists():
                 raise FileExistsError(review_info)
             pairs_sha = digest(args.pairs)
-            asyncio.run(judge_pairs(pairs, config, args.out))
+            asyncio.run(judge_pairs(pairs, config, args.out, evidence=args.evidence))
             put_json(
                 review_info,
                 {
-                    **json.loads(reviewer_manifest(config)),
+                    **json.loads(reviewer_manifest(config, evidence=args.evidence)),
                     "serving": args.serving,
                     "pairs_sha256": pairs_sha,
                     "votes_sha256": digest(args.out),

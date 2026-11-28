@@ -5,10 +5,68 @@ import pytest
 
 from thecla.benchmark import Case, Result
 from thecla.experiment import artifacts, verify
-from thecla.pairwise import Vote, make_pairs
+from thecla.pairwise import (
+    CriterionEvidence,
+    EvidenceVerdict,
+    Pair,
+    Vote,
+    bind_evidence,
+    make_pairs,
+    numbered_passages,
+    resolve_passages,
+    review_schema,
+)
 from thecla.pipeline import Metrics
 from thecla.research_report import score_experiment
 from thecla.stages import Criterion
+
+
+def test_pairwise_evidence_must_come_from_the_assigned_draft_and_brief() -> None:
+    pair = Pair(
+        id="pair",
+        prompt="The pickup starts at nine.",
+        left="Pickup starts at\n nine.",
+        right="See you at the pickup.",
+        criteria=(Criterion(id="time", dimension="factual", instruction="Give the pickup time."),),
+    )
+    found = CriterionEvidence(
+        excerpt="starts at nine",
+        reference="starts at nine",
+        reason="Preserves the start time.",
+        passed=True,
+    )
+    missing = CriterionEvidence(
+        excerpt=None,
+        reference="starts at nine",
+        reason="Omits the start time.",
+        passed=False,
+    )
+    review = EvidenceVerdict(
+        left={"time": found}, right={"time": missing}, winner="left", reason="States the time."
+    )
+    assert bind_evidence(pair, review).right == {"time": False}
+    with pytest.raises(ValueError, match="absent from the draft"):
+        bind_evidence(pair, review.model_copy(update={"right": {"time": found}}))
+    with pytest.raises(ValueError, match="absent from the brief"):
+        bad_reference = found.model_copy(update={"reference": "starts at ten"})
+        bind_evidence(pair, review.model_copy(update={"left": {"time": bad_reference}}))
+    with pytest.raises(ValueError, match="passed without draft evidence"):
+        unsupported = missing.model_copy(update={"passed": True})
+        bind_evidence(pair, review.model_copy(update={"right": {"time": unsupported}}))
+    refs = {"prompt": numbered_passages(pair.prompt), "left": {"1": pair.left}, "right": {}}
+    indexed = review.model_copy(
+        update={
+            "left": {"time": found.model_copy(update={"excerpt": "1", "reference": "1"})},
+            "right": {"time": missing.model_copy(update={"reference": "1"})},
+        }
+    )
+    assert bind_evidence(pair, resolve_passages(indexed, refs)).left == {"time": True}
+    with pytest.raises(ValueError, match="missing passage"):
+        resolve_passages(indexed, {"prompt": {}, "left": refs["left"], "right": {}})
+    schema: dict = review_schema(pair, "bounded-passages", refs)
+    properties = schema["properties"]["left"]["properties"]["time"]["properties"]
+    assert properties["excerpt"]["enum"] == [None, "1"]
+    assert properties["reference"]["enum"] == ["1"]
 
 
 def test_blind_reviews_keep_order_effects_and_task_regressions() -> None:

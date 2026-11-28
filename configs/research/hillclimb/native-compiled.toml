@@ -1,0 +1,35 @@
+name = "native-compiled"
+
+stages = ["compile", "generate", "assemble"]
+
+[provider]
+base_url = "http://127.0.0.1:8080/v1"
+model = "qwen3-8b-base"
+revision = "11c0eaa7581c2cedab123814f676ff44da1bc7b0"
+mode = "completion"
+
+[provider.context]
+tokenizer_file = "${THECLA_QWEN_TOKENIZER}"
+window_tokens = 8192
+reserved_tokens = 16
+
+[sampling]
+max_tokens = 2300
+temperature = 0.8
+top_p = 0.95
+
+[compiler.provider]
+base_url = "http://127.0.0.1:8080/v1"
+model = "qwen3-8b-instruct"
+revision = "7c41481f57cb95916b40956ab2f0b139b296d974"
+mode = "chat"
+
+[compiler.provider.context]
+tokenizer_file = "${THECLA_QWEN_TOKENIZER}"
+window_tokens = 8192
+reserved_tokens = 64
+
+[compiler.sampling]
+max_tokens = 768
+temperature = 0
+seed = 41

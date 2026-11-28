@@ -1,0 +1,11 @@
+json_mode = "schema"
+
+[provider]
+mode = "chat"
+model = "llama-3.1-8b-instruct"
+revision = "bf5b95e96dac0462e2a09145ec66cae9a3f12067"
+
+[sampling]
+max_tokens = 1100
+temperature = 0
+seed = 41

@@ -54,6 +54,9 @@ The template remains the default compiler. Add `[compiler.provider]` with `mode 
 
 Optional `[assembler.provider]` and `[evaluator.provider]` sections can select independent chat models. Assembly can return an edited full draft. Evaluation reviews the supplied criteria (or the overall brief) and returns a quality score and per-criterion judgments with passages from the draft. Use `[compiler.sampling]`, `[assembler.sampling]`, or `[evaluator.sampling]` for their independent sampling limits. Instruction stages default to JSON object mode. Set `json_mode = "schema"` when the provider supports constrained JSON schemas or `json_mode = false` for plain chat. Thecla validates the response in each mode. By default, assembly is local and evaluation counts words.
 
+An instruction assembler can set the top-level `assembler_system` message to test a specific
+editorial brief. Its response must contain the full draft under the JSON key `draft`.
+
 Use `open_pipeline` to bind configured providers on the server or CLI. For a programmatic integration, pass a typed generator and optional inference-stage bindings to `build_pipeline`. Its compiler, continuation, assembly and evaluation functions are independently replaceable for custom implementations.
 
 ## Context windows

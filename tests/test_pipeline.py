@@ -182,7 +182,8 @@ def test_instruction_compiler_preserves_opening_and_records_its_inference() -> N
     asyncio.run(run())
 
 
-def test_editor_and_evaluator_have_independent_calls() -> None:
+@pytest.mark.parametrize("editor_system", [None, "Verify the bill against the brief."])
+def test_editor_and_evaluator_have_independent_calls(editor_system: str | None) -> None:
     editor = InstructionStage(provider=Provider(mode="chat", model="editor"))
     judge = InstructionStage(provider=Provider(mode="chat", model="judge"), json_mode="schema")
 
@@ -192,6 +193,8 @@ def test_editor_and_evaluator_have_independent_calls() -> None:
 
     async def edit(request: CompletionRequest) -> AsyncGenerator[CompletionDelta, None]:
         assert "The the bill is $45." in request.prompt
+        if editor_system is not None:
+            assert request.system == editor_system
         yield CompletionDelta('{"draft":"The bill is $45."}')
         yield CompletionDelta(finish="stop", usage=Usage(38, 14))
 
@@ -207,7 +210,7 @@ def test_editor_and_evaluator_have_independent_calls() -> None:
 
     async def run() -> None:
         pipeline = build_pipeline(
-            PipelineConfig(assembler=editor, evaluator=judge),
+            PipelineConfig(assembler=editor, assembler_system=editor_system, evaluator=judge),
             generate,
             PipelineInference(
                 assembler=Instruction(editor, edit, None),

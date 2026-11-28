@@ -73,6 +73,32 @@ Model judging makes two independent calls per matched pair and records reviewer 
 rubric, usage, and latency. Use a judge from a different model family where possible. Model
 reviews are provisional evidence for development.
 
+### Calibrate a model reviewer
+
+The [calibration pairs](../benchmarks/research/judge-calibration-pairs.jsonl) include
+mirrored orders, close factual errors, omissions, and weak prose with intact facts. Keep
+the [answer key](../benchmarks/research/judge-calibration-key.jsonl) away from the reviewer.
+Measure coverage, preference accuracy, false passes on planted errors, false failures
+on correct passages, and mirrored-order disagreement before reviewing candidates.
+
+```sh
+uv run --locked python -m thecla.experiment judge \
+  benchmarks/research/judge-calibration-pairs.jsonl configs/long-form/judge.toml \
+  --evidence passages --serving 'llama.cpp b12816, Gemma 3 4B IT Q4_K_M' \
+  --out benchmark-runs/calibration-evidence.jsonl
+uv run --locked python benchmarks/research/score_calibration.py \
+  benchmark-runs/calibration-evidence.jsonl
+```
+
+The evidence protocol records a short excerpt and explanation for each criterion on each
+draft. Factual and fidelity judgments also cite the brief. Passage numbers resolve against
+the cited document. With a schema-capable provider, `bounded-passages` constrains the
+reviewer to the available passage numbers. The `quotes` option verifies literal excerpts
+after whitespace normalization. A missing excerpt can support an omission.
+Rejected reviews reduce coverage. Audit whether the cited passage actually supports the
+verdict and retain disagreements for an independent reader. The prose rubric and score
+thresholds for the frozen suite still govern promotion.
+
 The score report shows prose preference, mirrored-order disagreement, deterministic pass rates,
 semantic adherence, source fidelity, factual accuracy, first-text and total latency, usage, and
 estimated API cost. Task, length, and genre slices expose uneven results. Factual criteria check

@@ -129,3 +129,6 @@ controls. One AI draft fell below the detector's 50-word minimum. That gives six
 false negatives and zero observed false positives in this sample. The controls are historical
 and small, so the observed rates describe this particular checkpoint, protocol and collection.
 [Versioned detector classifications](benchmarks/results/prose-v1-qwen-pilot-2026-11-27.json)
+
+The subsequent [writing hillclimb ledger](docs/hillclimb-2026-11-27.md) records the public screens,
+reviewer calibration, direct comparisons, and independent detector audit.

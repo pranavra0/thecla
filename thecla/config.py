@@ -112,6 +112,7 @@ class PipelineConfig(Settings):
     compiler: InstructionStage | None = None
     continuation_provider: Provider | None = None
     assembler: InstructionStage | None = None
+    assembler_system: str | None = Field(default=None, min_length=1)
     evaluator: InstructionStage | None = None
     tail_chars: int = Field(default=3000, ge=1, le=100000)
     assembly: Literal["verbatim", "strip"] = "verbatim"
@@ -135,6 +136,8 @@ class PipelineConfig(Settings):
             raise ValueError("A system prompt requires a chat writer.")
         if self.continuation_provider is not None and "continue" not in self.stages:
             raise ValueError("A continuation provider requires the continue stage.")
+        if self.assembler_system is not None and self.assembler is None:
+            raise ValueError("An assembly system message requires an instruction assembler.")
         if self.evaluator is not None and "evaluate" not in self.stages:
             raise ValueError("An evaluator requires the evaluate stage.")
         return self

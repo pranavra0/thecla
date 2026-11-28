@@ -152,10 +152,10 @@ def compile_with_instruction(instruction: Instruction) -> Compiler:
     return compile_prompt
 
 
-def edit_with_instruction(instruction: Instruction) -> Editor:
+def edit_with_instruction(instruction: Instruction, system: str = ASSEMBLY_SYSTEM) -> Editor:
     async def edit(request: WritingRequest, draft: str) -> tuple[str, CallMetrics]:
         value, metric = await instruction.ask(
-            ASSEMBLY_SYSTEM,
+            system,
             f"Brief\n\n{request.prompt}\n\nDraft\n\n{draft}",
             AssembledDraft,
             "assemble",
@@ -435,7 +435,9 @@ def build_pipeline(
         continue_generate=bindings.continue_generate,
         generation_budget=generation_budget,
         continuation_budget=continuation_budget,
-        edit=edit_with_instruction(bindings.assembler) if bindings.assembler else None,
+        edit=edit_with_instruction(bindings.assembler, config.assembler_system or ASSEMBLY_SYSTEM)
+        if bindings.assembler
+        else None,
     )
 
 
