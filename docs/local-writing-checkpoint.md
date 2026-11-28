@@ -238,6 +238,32 @@ does not supply an independently judged prose pass.
 [EditLens](../benchmarks/results/local-writing-v1/native-editlens.jsonl),
 [GPT-2 detector](../benchmarks/results/local-writing-v1/native-gpt2.jsonl)
 
+## Section-wise fiction realization
+
+The laundromat brief asks for three scenes and a practical decision with the button
+that changes who may collect the uniforms. One bounded outline fed both the
+one-call writer and the stage-by-stage writer. The latter reserves the same total
+decoding budget, divides it among remaining sections, and carries forward the
+finalized prose. Application assembly supplies the requested scene breaks.
+
+| Method | Words | Writer calls | Decoded tokens including outline | Wall time including outline |
+| --- | ---: | ---: | ---: | ---: |
+| Direct composition | 1,193 | 1 | 1,424 | 36 s |
+| Shared outline, one call | 1,128 | 1 | 2,014 | 108 s |
+| Shared outline, three calls | 2,121 | 3 | 3,293 | 215 s |
+
+The three-call output reached the requested length and structure, and stayed
+closer to Edda's viewpoint. It repeated the shop's routine, and the ending still
+left the decision about the uniforms unresolved. The shared outline had itself
+made the button a clue to a missing customer, leaving no transferable right to
+collect the uniforms. Several constrained outline strings also ended mid-sentence.
+Distributing the decode improved external structure and length on this draw.
+The longer output carried the same planning defect at higher cost. The pilot's
+direct result ran earlier under cooler conditions. The hot follow-up's two arms
+shared their outline and are more informative about the added token cost than a
+direct wall-time comparison.
+[Outline, full outputs, and metrics](../benchmarks/results/local-writing-v1/fiction-sections.json)
+
 ## Reproduce and resume
 
 Serve the pinned model and tokenizer using the [local setup](model-setup.md#local-long-context-on-8-gib).

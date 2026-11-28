@@ -1,0 +1,290 @@
+{
+  "model": "Qwen3-8B Instruct Q4_K_M",
+  "authorship": "ai",
+  "outline": {
+    "sections": [
+      {
+        "move": "Edda notices the bag of clean uniforms reappearing every morning, and the lint trap in the fourth dryer holds a brass button with a number. She begins to suspect something strange is happening in the laundromat.",
+        "material": "Edda has run the laundromat for over a decade. The town is small, the kind where everyone knows everyone else’s business. The laundromat is in the old train station, a place that once bustled with passengers but now only",
+        "ending": "Edda feels a chill as she looks at the number on the button. The same number appears on the receipt for the uniforms. She realizes the uniforms are being collected by someone else, and the button is the key."
+      },
+      {
+        "move": "The night cleaner, who has been signing the receipt for the debtor, reveals an interest in the button and the uniforms, hinting at a deeper connection to the strange events.",
+        "material": "The night cleaner is a woman named Marla. She has been working at the laundromat for years, cleaning the machines and the floors. She never speaks much, but she has a quiet intensity. One night, she signs the receipt for",
+        "ending": "Marla reveals that she has been collecting the uniforms for someone else. She believes the button is a message, a way to find the person who has been taking them. She wants Edda to help her find out who it is."
+      },
+      {
+        "move": "Edda decides to help Marla, and the button becomes a key to unlocking a hidden truth about the laundromat and the people who use it. The uniforms are no longer a mystery, but a connection between Edda and Marla.",
+        "material": "Edda agrees to help Marla. She starts looking for the number on the button. She finds it on a list of names in the back of the laundromat. The names are not familiar, but she recognizes one of them from the town’s gossip",
+        "ending": "Edda helps Marla find the person who has been taking the uniforms. They realize the button was a way to track the person, and the uniforms were a message. The laundromat remains as it is, but Edda and Marla have formed a"
+      }
+    ]
+  },
+  "fixture": "fiction in benchmarks/research/long_sections.json",
+  "reading_key": {
+    "A": "shared-outline",
+    "B": "sections"
+  },
+  "runs": [
+    {
+      "case": "fiction",
+      "arm": "shared-outline",
+      "words": 1128,
+      "calls": [
+        {
+          "calls": 1,
+          "input_tokens": 671,
+          "output_tokens": 1396,
+          "first_text_ms": 459.749005996855,
+          "generation_ms": 89626.54011599807,
+          "total_ms": 89627.18484299694,
+          "estimated_usd": null,
+          "finish": "stop",
+          "stages": [
+            {
+              "stage": "compile",
+              "elapsed_ms": 0.1328229991486296,
+              "inference": []
+            },
+            {
+              "stage": "generate",
+              "elapsed_ms": 89626.49525100278,
+              "inference": [
+                {
+                  "model": "local-instruct",
+                  "revision": "7c41481f57cb95916b40956ab2f0b139b296d974",
+                  "base_url": "http://127.0.0.1:18080/v1",
+                  "requested_tokens": 6000,
+                  "prompt_tokens_counted": 659,
+                  "input_tokens": 671,
+                  "output_tokens": 1396,
+                  "first_text_ms": 449.6241199958604,
+                  "elapsed_ms": 89616.80731699744,
+                  "estimated_usd": null,
+                  "finish": "stop",
+                  "timings": {
+                    "prompt_n": 670,
+                    "cache_n": 1,
+                    "prompt_ms": 437.447,
+                    "predicted_n": 1396,
+                    "predicted_ms": 89165.965
+                  }
+                }
+              ]
+            },
+            {
+              "stage": "assemble",
+              "elapsed_ms": 0.0018229984561912715,
+              "inference": []
+            }
+          ],
+          "opening_words": 0,
+          "opening_tokens": null,
+          "rolling_omitted_chars": 0
+        }
+      ],
+      "planner": {
+        "model": "local-instruct",
+        "revision": null,
+        "base_url": "http://127.0.0.1:18080/v1",
+        "requested_tokens": 750,
+        "prompt_tokens_counted": null,
+        "input_tokens": 259,
+        "output_tokens": 618,
+        "first_text_ms": 704.1127529955702,
+        "elapsed_ms": 18039.06906300108,
+        "estimated_usd": null,
+        "finish": "stop",
+        "timings": {
+          "prompt_n": 259,
+          "cache_n": 0,
+          "prompt_ms": 413.303,
+          "predicted_n": 618,
+          "predicted_ms": 17559.289
+        }
+      },
+      "text": "Edda opened the first dryer every morning, her hands steady even though the air smelled faintly of something metallic. The laundromat was quiet, the only sound the hum of the machines and the occasional creak of the old wooden floorboards. She had run this place for over a decade, and the town—small, tight-lipped, and full of rumors—had come to know her name. It was a life of routine, of folding, sorting, and drying, but today, something felt off.\n\nShe checked the lint trap in the fourth dryer, as she always did. The trap was full, a fine layer of gray dust that never seemed to clump. She reached in, careful not to touch anything, and pulled out a small brass button. It was cold to the touch, and when she looked at it, the number on the back was already etched into her memory. She had seen that number before—on the receipt for the uniforms.\n\nThe bag of clean uniforms always appeared at the same time, every morning, untouched by the machines. They were neatly folded, the fabric crisp as if they had never been used. Edda never questioned it. She had seen the town’s regulars come and go, their laundry disappearing into the machines, only to reappear hours later, clean and waiting. But the number on the button was different. It was a message, she thought, or a warning. And it was the same number as the one on the receipt.\n\nShe stared at the button, her fingers curling around it. A chill ran through her, not from the cold, but from the realization that someone else was collecting those uniforms. She had always believed the laundromat was hers, but now, the machines seemed to have a will of their own. The thought unsettled her, but she pushed it aside. She had a life here, a job, a routine. She couldn’t let herself get lost in the strange.\n\nShe returned the button to the lint trap and went about her work, but the thought lingered. The next morning, the same thing happened. The bag of uniforms was there, and the lint trap held the same button, the same number. Edda didn’t say anything to the other employees, but she made a note to check the receipts more carefully. She didn’t want to believe it, but something about the way the uniforms appeared, the way the button stayed in the same place, made her uneasy.\n\nThe night cleaner had been signing the receipt for the debtor for months. She never came in, but the receipt was always there, waiting to be filled out. Marla was the name she used, though Edda had never spoken to her. She was a quiet presence, always in the late hours, her movements slow and deliberate. She never said much, but Edda had noticed the way she looked at the receipts, the way she sometimes lingered near the machines.\n\nOne night, after Edda had left, Marla stood in the empty laundromat, the button clutched in her hand. She had found it in the lint trap again, and this time, she didn’t put it back. She looked at the number, then at the receipt for the debtor, and something clicked in her mind. She had seen that number before, in the back of a drawer, in the files of a man who had once worked at the train station. The man had vanished years ago, and the laundromat had been abandoned, but now, the button and the receipts felt like a connection, a thread she had been following for a long time.\n\nShe didn’t know what the button meant, but she knew it was important. She had been collecting the uniforms for someone else, someone who had never come in, but who had left a trail. The laundromat had been a place of secrets, and she had always felt that the machines knew more than they should. Now, she was certain that the button was part of that mystery. She didn’t tell anyone, not even Edda, but she knew that she needed help. She needed to find out who the uniforms were for, and she needed Edda to help her.\n\nThe next morning, Edda found the receipt again, but this time, the button was missing. She looked around the laundromat, her eyes scanning the machines and the floor. She didn’t see it, but she felt something shift in the air, like the room had changed in the night. She didn’t say anything to the other employees, but she knew that something was happening here. The uniforms, the button, the receipts—they were all part of a larger picture, and she was beginning to see it.\n\nShe didn’t know why Marla had taken the button, but she knew she had to find out. She went to the back of the laundromat, where the files were kept, and she looked through the records. She found the number on the button listed next to a name she recognized from town gossip. It was a name that had been whispered about for years, a name that had once been associated with the train station and the old stories of what happened there. She didn’t know what it meant, but she knew it was important.\n\nShe returned to the laundromat, her mind racing. The button was a key, and the uniforms were a message. The laundromat was more than it seemed, and the people who used it were more than they appeared. She had always believed in the routine, in the small, predictable life she had built, but now, she was beginning to see that the laundromat had a life of its own. And she wasn’t sure if that life was something she wanted to understand.\n\nMarla found her in the back room, the button in her hand. She didn’t say much, but she looked at Edda with a quiet intensity. She knew the truth now, and she wanted to share it. She wanted to find out who the uniforms were for, and she wanted Edda to help her. Edda didn’t say anything, but she knew that she had to. The laundromat was changing, and she wasn’t sure if that change was good or bad. But she knew that she had to go forward, to help Marla find the answer, and to find out what the button meant.\n\nThe next morning, the bag of uniforms was still there. The button was missing, but the number was still on the receipt. Edda looked at the number, then at Marla, and she knew that something was about to change. The laundromat would remain the same, but the people in it would no longer be the same. And for the first time, Edda felt like she was part of something bigger than herself."
+    },
+    {
+      "case": "fiction",
+      "arm": "sections",
+      "words": 2121,
+      "calls": [
+        {
+          "calls": 1,
+          "input_tokens": 687,
+          "output_tokens": 924,
+          "first_text_ms": 1006.7745000051218,
+          "generation_ms": 64185.55574800121,
+          "total_ms": 64185.885150000104,
+          "estimated_usd": null,
+          "finish": "stop",
+          "stages": [
+            {
+              "stage": "compile",
+              "elapsed_ms": 0.03365400334587321,
+              "inference": []
+            },
+            {
+              "stage": "generate",
+              "elapsed_ms": 64185.543435,
+              "inference": [
+                {
+                  "model": "local-instruct",
+                  "revision": "7c41481f57cb95916b40956ab2f0b139b296d974",
+                  "base_url": "http://127.0.0.1:18080/v1",
+                  "requested_tokens": 2000,
+                  "prompt_tokens_counted": 675,
+                  "input_tokens": 687,
+                  "output_tokens": 924,
+                  "first_text_ms": 1001.6824080012157,
+                  "elapsed_ms": 64180.68233799568,
+                  "estimated_usd": null,
+                  "finish": "stop",
+                  "timings": {
+                    "prompt_n": 682,
+                    "cache_n": 5,
+                    "prompt_ms": 993.053,
+                    "predicted_n": 924,
+                    "predicted_ms": 63177.421
+                  }
+                }
+              ]
+            },
+            {
+              "stage": "assemble",
+              "elapsed_ms": 0.001382002665195614,
+              "inference": []
+            }
+          ],
+          "opening_words": 0,
+          "opening_tokens": null,
+          "rolling_omitted_chars": 0
+        },
+        {
+          "calls": 1,
+          "input_tokens": 1615,
+          "output_tokens": 1083,
+          "first_text_ms": 1668.6796900030458,
+          "generation_ms": 80212.0952960031,
+          "total_ms": 80212.25396799855,
+          "estimated_usd": null,
+          "finish": "stop",
+          "stages": [
+            {
+              "stage": "compile",
+              "elapsed_ms": 0.019888000679202378,
+              "inference": []
+            },
+            {
+              "stage": "generate",
+              "elapsed_ms": 80212.08566800487,
+              "inference": [
+                {
+                  "model": "local-instruct",
+                  "revision": "7c41481f57cb95916b40956ab2f0b139b296d974",
+                  "base_url": "http://127.0.0.1:18080/v1",
+                  "requested_tokens": 2538,
+                  "prompt_tokens_counted": 1603,
+                  "input_tokens": 1615,
+                  "output_tokens": 1083,
+                  "first_text_ms": 1655.8944110001903,
+                  "elapsed_ms": 80199.37866800319,
+                  "estimated_usd": null,
+                  "finish": "stop",
+                  "timings": {
+                    "prompt_n": 997,
+                    "cache_n": 618,
+                    "prompt_ms": 1647.062,
+                    "predicted_n": 1083,
+                    "predicted_ms": 78542.137
+                  }
+                }
+              ]
+            },
+            {
+              "stage": "assemble",
+              "elapsed_ms": 0.0013229946489445865,
+              "inference": []
+            }
+          ],
+          "opening_words": 0,
+          "opening_tokens": null,
+          "rolling_omitted_chars": 0
+        },
+        {
+          "calls": 1,
+          "input_tokens": 2707,
+          "output_tokens": 668,
+          "first_text_ms": 1952.1694310024031,
+          "generation_ms": 52595.452330002445,
+          "total_ms": 52595.6027160064,
+          "estimated_usd": null,
+          "finish": "stop",
+          "stages": [
+            {
+              "stage": "compile",
+              "elapsed_ms": 0.021150000975467265,
+              "inference": []
+            },
+            {
+              "stage": "generate",
+              "elapsed_ms": 52595.441940000455,
+              "inference": [
+                {
+                  "model": "local-instruct",
+                  "revision": "7c41481f57cb95916b40956ab2f0b139b296d974",
+                  "base_url": "http://127.0.0.1:18080/v1",
+                  "requested_tokens": 3993,
+                  "prompt_tokens_counted": 2695,
+                  "input_tokens": 2707,
+                  "output_tokens": 668,
+                  "first_text_ms": 1936.4454809983727,
+                  "elapsed_ms": 52579.79828200041,
+                  "estimated_usd": null,
+                  "finish": "stop",
+                  "timings": {
+                    "prompt_n": 1161,
+                    "cache_n": 1546,
+                    "prompt_ms": 1924.719,
+                    "predicted_n": 668,
+                    "predicted_ms": 50642.728
+                  }
+                }
+              ]
+            },
+            {
+              "stage": "assemble",
+              "elapsed_ms": 0.0013120006769895554,
+              "inference": []
+            }
+          ],
+          "opening_words": 0,
+          "opening_tokens": null,
+          "rolling_omitted_chars": 0
+        }
+      ],
+      "planner": {
+        "model": "local-instruct",
+        "revision": null,
+        "base_url": "http://127.0.0.1:18080/v1",
+        "requested_tokens": 750,
+        "prompt_tokens_counted": null,
+        "input_tokens": 259,
+        "output_tokens": 618,
+        "first_text_ms": 704.1127529955702,
+        "elapsed_ms": 18039.06906300108,
+        "estimated_usd": null,
+        "finish": "stop",
+        "timings": {
+          "prompt_n": 259,
+          "cache_n": 0,
+          "prompt_ms": 413.303,
+          "predicted_n": 618,
+          "predicted_ms": 17559.289
+        }
+      },
+      "text": "Edda had run the laundromat for over a decade. The town was small, the kind where everyone knew everyone else’s business, and the laundromat had become more of a social hub than a place for washing clothes. It was in the old train station, a place that once bustled with passengers but now only echoed with the hum of machines and the clatter of coins. The front desk was a worn-out counter, the walls were lined with shelves of soap and fabric softener, and the machines were old, but they worked. The dryer in the corner—number four—was always the noisiest, the one that seemed to hum with a life of its own.\n\nEvery morning, Edda would arrive early, before the first customers, and start the machines. She’d check the lint traps, empty the washers, and make sure everything was in order. It was a routine she’d followed for years, and it had kept her grounded in a life that was, in many ways, predictable. But lately, something had changed. The first time she noticed the bag of clean uniforms, it was on the counter, neatly folded, with no sign of anyone having used them. She had assumed it was a mistake, a misplaced load, but the next morning, the bag was there again, and the one after that. She’d checked the machines, the washers, the dryers, but there was no sign of the uniforms ever having been in the system. It was as if they had appeared out of nowhere, clean and ready to be taken.\n\nThe dryer in the corner—number four—had always been the loudest, the one that seemed to vibrate with a life of its own. She had never paid much attention to it until one evening, when she was cleaning the lint trap. It was a small, metal basket, and when she opened it, she found something strange inside. A brass button, small and shiny, with a number etched into it. She hadn’t noticed it before, but now that it was out, it seemed significant. The number on the button was the same as the one on the receipt for the uniforms. She looked at it again, the chill creeping up her spine. She had always thought the laundromat was just a place for washing clothes, but now she wasn’t sure.\n\nThe town was small, and the laundromat was in the center of it, a place where people came to do their laundry, but also to gossip, to wait for someone, to pass the time. The people who came in were a mix of locals and travelers, some regulars, others who only came once. Edda had known them all, or at least their names, and she had always been able to tell when something was off. But this—this was different. The uniforms were disappearing, the button was appearing, and the numbers were matching. It was as if someone was using the laundromat in a way she didn’t understand. She wasn’t sure what it meant, but she knew she wasn’t the only one who had noticed. The townspeople had their own suspicions, and the way they looked at her now was different. There was a sense of unease in the air, a feeling that something was going on, and she was being watched.\n\nEdda had always prided herself on being observant, on being able to see the subtle things that others missed. She had spent years running the laundromat, and she had learned to trust her instincts. But this—this was something she couldn’t explain, something that felt like it was beyond the reach of normal understanding. She had always believed that the laundromat was a place of routine, of predictability, and now that was changing. The button was a mystery, and the uniforms were a mystery too, but she had a feeling that they were connected. The number on the button was the same as the one on the receipt, and the uniforms were disappearing, but not in the way she expected. Someone was collecting them, and the button was the key.\n\nShe looked at the number again, the chill still lingering, and felt a sense of dread. The laundromat had always been her sanctuary, her place of stability, but now it felt like something was watching her, like something was waiting for her to notice. She wasn’t sure what it was, but she knew she couldn’t ignore it. Something was happening, and she was going to find out what.\n\n*\n\nMarla had been coming in for years, the night cleaner, the one who always arrived just after the last customer left, when the machines had settled into their quiet hum. She never spoke much, never asked questions, just moved through the laundromat with a quiet intensity, her hands steady, her eyes sharp. Edda had always noticed her, the way she seemed to know the machines better than anyone, the way she never missed a single detail. But it wasn’t until the button appeared in the lint trap that Edda started to wonder what Marla was really doing here, why she had been signing the receipt for a debtor who never came in.\n\nIt was one of those nights when the town was quiet, when the only sounds were the hum of the machines and the occasional creak of the old building. Edda had stayed late, cleaning the last of the washers, when she heard a soft click, like a door closing. She turned to see Marla standing near the front counter, holding a clipboard, her fingers stained with the same blue dye that stained the uniforms. She looked up, their eyes meeting for a moment, and then she moved toward the dryer, her steps sure, her purpose clear.\n\nEdda watched as Marla reached into the lint trap, her fingers deft, her movements practiced. She pulled out the brass button, the same one Edda had found earlier, and held it up to the light. For a moment, the two women stood in silence, the weight of the moment pressing between them.\n\n“You found it too,” Marla said, her voice quiet but firm.\n\nEdda nodded, unsure what to say. She had always known Marla was different, but now she could see it more clearly. Marla wasn’t just a cleaner. She was watching, she was searching, and she had been doing it for a long time.\n\n“I’ve been collecting the uniforms,” Marla said, her voice steady. “They’ve been appearing every morning, the same bag, the same number. I’ve been keeping track of them, and I think they’re not just disappearing. They’re being taken.”\n\nEdda frowned, unsure what to make of it. “But how?”\n\nMarla looked at her, and for the first time, there was something in her eyes that wasn’t just quiet intensity. There was something deeper, something that made Edda feel like she was standing on the edge of something she wasn’t ready to face.\n\n“I think the button is a message,” Marla said. “A way to find out who’s taking them. The number is a key, and I think the uniforms are a message too. I’ve been trying to figure it out, and I think I know who it is.”\n\nEdda felt a chill run through her. “Who?”\n\nMarla hesitated, then looked away, as if searching for the right words. “I think it’s someone who used to come here,” she said. “Someone who left, but they never left the laundromat behind. I’ve been looking, and I think the button is a way to find them again.”\n\nEdda didn’t know what to say. She had always thought of the laundromat as a place of routine, of predictability, but now it felt like something else was happening. The uniforms, the button, the receipts, all of it was connected, and she wasn’t sure how. She had always believed that the laundromat was a place of stability, but now it felt like it was shifting, like something was waiting for her to notice.\n\n“I can help you,” Edda said finally, her voice quieter than she expected. “I’ve been wondering about this too. I think the button is connected to the uniforms. If you can find the number, maybe we can find out who’s taking them.”\n\nMarla looked at her, and for the first time, there was something in her eyes that Edda recognized. It was the same look she had seen in herself, the one that came when she was trying to make sense of something she didn’t understand. It was the look of someone who had been searching for something, and now, for the first time, she had someone to help her find it.\n\n“I think the number is on a list,” Marla said. “Somewhere in the back of the laundromat, in the files. I’ve been looking, but I haven’t found it yet. If you help me, maybe we can find it together.”\n\nEdda nodded. “I’ll help you. I’ve been wondering about this for a while, and I think it’s time I stopped looking and started acting.”\n\nMarla smiled, a small, almost imperceptible smile, and then she turned and walked toward the back of the laundromat, her steps sure, her purpose clear. Edda watched her go, the weight of the moment settling over her like a heavy blanket. She wasn’t sure what she had just agreed to, but she knew it was something she couldn’t ignore. The laundromat had always been her sanctuary, but now it felt like it was changing, like something was waiting for her to notice. And for the first time in a long time, she was ready to find out what it was.\n\n*\n\nEdda found the list in the back, tucked behind a stack of old receipts and faded invoices. It was a thin, yellowed paper, the ink faded but legible, and on it were a series of names, each with a number beside them. The numbers matched the ones on the button and the receipts, and as Edda traced her finger over the names, she recognized one from the town’s gossip: a woman who had left years ago, a woman who had once been a regular at the laundromat, and who had never come back. The number on the button was her name, the one she had left behind.\n\nMarla stood beside her, watching as Edda ran her fingers over the names. She didn’t say anything, but Edda could feel the weight of the moment pressing between them. They had both been searching for something, and now it was clear—this wasn’t just about the uniforms or the button. It was about someone who had been left behind, someone who had been forgotten, and someone who had been trying to find their way back.\n\n“I think she’s the one who’s been taking the uniforms,” Edda said, her voice quiet. “The numbers, the button, the receipts—it all points to her.”\n\nMarla nodded, her expression unreadable. “She was here, Edda. She was always here. She just stopped coming. I think she was waiting for someone to find her.”\n\nEdda looked at her, the weight of the moment settling over them. She had always been the one who ran the laundromat, the one who kept things running, but now she felt like she was standing on the edge of something bigger, something she hadn’t realized was missing until now. She had spent years trying to keep the laundromat stable, but now she saw that it had always been a place of waiting, of unspoken connections, of things left behind.\n\n“I think she’s still here,” Edda said, her voice steady. “She’s just not coming in anymore. She’s been waiting for someone to find her.”\n\nMarla looked at her, and for the first time, Edda saw something in her eyes—something she hadn’t seen before. It wasn’t just quiet intensity. It was something deeper, something that made Edda feel like she was part of something that had been waiting for her all along.\n\n“We can find her,” Marla said, her voice softer now. “We can help her come back.”\n\nEdda nodded, and for the first time in a long time, she felt something shift in her chest. The laundromat had always been her place of stability, but now she saw that it had also been a place of waiting, of unspoken connections, of things left behind. And now, for the first time, she was ready to find them.\n\nThey left the list behind, the weight of the moment settling over them like a quiet promise. The laundromat would remain as it was, but Edda and Marla had found something new in it—a connection, a truth, a way to bring back what had been lost. And for the first time, she wasn’t just running the laundromat. She was helping someone find their way home."
+    }
+  ]
+}
