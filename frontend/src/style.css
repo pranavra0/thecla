@@ -51,8 +51,29 @@ textarea {
   font: inherit;
 }
 
-.actions {
+.actions, details {
   margin-top: 0.75rem;
+}
+
+summary {
+  cursor: pointer;
+}
+
+details label {
+  margin-top: 0.8rem;
+}
+
+select, input[type="number"] {
+  padding: 0.45rem;
+  border: 1px solid var(--stroke);
+  border-radius: 0.4rem;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+#target {
+  min-height: 3.5rem;
 }
 
 button {
@@ -87,7 +108,7 @@ button:disabled {
   cursor: default;
 }
 
-:is(textarea, button):focus-visible {
+:is(textarea, button, select, input, summary):focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }

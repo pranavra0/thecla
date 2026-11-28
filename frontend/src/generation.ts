@@ -1,12 +1,38 @@
 import { Effect, Schema, Stream } from "effect"
 
+export const tasks = [
+  ["compose", "Compose"],
+  ["continue", "Continue"],
+  ["rewrite", "Rewrite"],
+  ["naturalize", "Make prose more natural"],
+  ["copyedit", "Copyedit"],
+  ["adapt", "Adapt to a voice"],
+] as const
+
+export const writingInput = Schema.Struct({
+  prompt: Schema.String,
+  source: Schema.NullOr(Schema.String),
+  target: Schema.NullOr(Schema.String),
+  task: Schema.NullOr(Schema.String),
+  context_mode: Schema.Literals(["full", "selective"]),
+  max_output_tokens: Schema.NullOr(Schema.Number),
+})
+
 export const generationEvent = Schema.Union([
   Schema.Struct({ type: Schema.Literal("start"), disclosure: Schema.String }),
   Schema.Struct({ type: Schema.Literal("text"), text: Schema.String }),
   Schema.Struct({ type: Schema.Literal("replace"), text: Schema.String }),
   Schema.Struct({
     type: Schema.Literal("done"),
-    metrics: Schema.Struct({ finish: Schema.NullOr(Schema.String) }),
+    metrics: Schema.Struct({
+      finish: Schema.NullOr(Schema.String),
+      rolling_omitted_chars: Schema.optionalKey(Schema.Number),
+    }),
+    source_use: Schema.NullOr(Schema.Struct({
+      mode: Schema.Literals(["full", "selective"]),
+      source_chars: Schema.Number,
+      spans: Schema.Array(Schema.Struct({ start: Schema.Number, end: Schema.Number })),
+    })),
   }),
   Schema.Struct({ type: Schema.Literal("error"), message: Schema.String }),
 ])
@@ -14,20 +40,25 @@ export const generationEvent = Schema.Union([
 type GenerationEvent = typeof generationEvent.Type
 const decode = Schema.decodeEffect(Schema.fromJsonString(generationEvent))
 
-export function generate(prompt: string): Stream.Stream<GenerationEvent, unknown> {
+export function generate(input: typeof writingInput.Type): Stream.Stream<GenerationEvent, unknown> {
   return Stream.unwrap(Effect.gen(function* () {
     const response = yield* Effect.tryPromise({
       try: (signal) => fetch("/api/generate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ prompt }),
+        body: JSON.stringify(input),
         signal,
       }),
       catch: () => new Error("Could not reach the generation server."),
     })
 
     if (response.status === 422) {
-      return yield* Effect.fail(new Error("Enter a prompt of 1 to 12,000 characters."))
+      const errorInfo = yield* Effect.tryPromise({
+        try: () => response.json() as Promise<{ detail?: { msg: string }[] }>,
+        catch: () => new Error("Check the assignment, source, and excerpt."),
+      })
+      const detail = errorInfo.detail?.[0]?.msg?.replace(/^Value error, /, "")
+      return yield* Effect.fail(new Error(detail || "Check the assignment, source, and excerpt."))
     }
     if (!response.ok || !response.body) {
       return yield* Effect.fail(new Error(`Generation request failed (HTTP ${response.status}).`))

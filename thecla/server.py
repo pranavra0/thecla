@@ -11,7 +11,8 @@ from fastapi.staticfiles import StaticFiles
 from openai import APIError
 
 from .config import load_config
-from .pipeline import Failed, Pipeline, WritingRequest, open_pipeline
+from .document import WritingRequest
+from .pipeline import Failed, Pipeline, open_pipeline
 
 logger = logging.getLogger(__name__)
 ROOT = Path(__file__).resolve().parents[1]
@@ -48,7 +49,10 @@ async def generate(
                 status = getattr(error, "status_code", None)
                 detail = f" (HTTP {status})" if isinstance(status, int) else ""
                 yield (
-                    Failed(message=f"Inference provider request failed{detail}.").model_dump_json()
+                    Failed(
+                        message=f"Inference provider request failed{detail}. "
+                        "Check the local server and submit again."
+                    ).model_dump_json()
                     + "\n"
                 )
             except ValueError as error:

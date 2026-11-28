@@ -1,6 +1,6 @@
 name = "prose"
 stages = ["compile", "generate", "assemble"]
-max_prompt_bytes = 48000
+max_prompt_bytes = 400000
 
 [provider]
 mode = "chat"

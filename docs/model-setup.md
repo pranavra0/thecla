@@ -41,6 +41,26 @@ curl -fsS http://127.0.0.1:8080/v1/chat/completions \
 
 Inspect the inference server's logs if startup or generation fails. Verify that its model alias matches the config and that the model's context window fits the prompt and generation budget.
 
+## Local long context on 8 GiB
+
+Use the CUDA build of llama.cpp b12816 for the tested profile. Download the instruct weights
+and tokenizer used by the profile. [llama.cpp release](https://github.com/ggml-org/llama.cpp/releases/tag/b12816)
+
+```sh
+mkdir -p benchmark-runs/models
+curl -fL 'https://huggingface.co/Qwen/Qwen3-8B-GGUF/resolve/7c41481f57cb95916b40956ab2f0b139b296d974/Qwen3-8B-Q4_K_M.gguf' \
+  -o benchmark-runs/models/qwen3-8b-instruct.gguf
+curl -fL 'https://huggingface.co/Qwen/Qwen3-8B-Base/resolve/49e3418fbbbca6ecbdf9608b4d22e5a407081db4/tokenizer.json' \
+  -o benchmark-runs/models/qwen3-tokenizer.json
+```
+
+Use the launch command in the quick start. It allocates one 40,960-token slot with
+4-bit key and value caches and disables the inference server's context shifting. Input,
+output, and chat framing share that slot. The profile reserves 64 framing tokens and defaults
+to an 8,192-token output allowance. For a source around 32K tokens, set an output allowance of
+4,096 tokens or less to leave room for the assignment. Keep the provider bound to localhost.
+[Quick start](../README.md), [llama.cpp server flags](https://github.com/ggml-org/llama.cpp/blob/b12816/tools/server/README.md)
+
 ## Qwen3-8B long-form benchmark
 
 The matched profiles use the Qwen3-8B base and post-trained checkpoints, both quantized to Q4_K_M. For the optional blind review, use Gemma 3 4B IT Q4_K_M. The shipped profiles use a tokenizer from the base checkpoint and reserve 16 tokens for native completion and 64 tokens for chat framing. Download the pinned model artifacts and tokenizer.

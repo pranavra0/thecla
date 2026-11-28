@@ -5,6 +5,7 @@ The API defaults to `configs/prose.toml`. Set `THECLA_CONFIG=configs/rolling.tom
 | Profile | Prefix | Generation |
 | --- | --- | --- |
 | [Prose](../configs/prose.toml) | Prompt as entered | One chat completion |
+| [Local long context](../configs/local-long.toml) | Optional source followed by the assignment | One chat completion with a measured context limit |
 | [Single](../configs/single.toml) | Brief formatted as a manuscript assignment | One completion |
 | [Rolling](../configs/rolling.toml) | Same manuscript prefix | Up to three completions at the supplied budget |
 | [Raw](../configs/raw.toml) | Brief as entered | One completion |
@@ -24,6 +25,18 @@ For an instruction-tuned chat baseline, use `provider.mode = "chat"`, a single-c
 ## Prompt templates
 
 The prompt template accepts `$brief`, `$example`, and `$opening`. The latter two are profile settings. A sample can establish a format and an opening can establish the next-text pattern. Use `$$` for a literal dollar sign in the template. A chat writer can also set `prompt.system`. The adapter passes this text in the system message and counts it toward the context budget when a tokenizer is configured.
+
+The streaming `POST /api/generate` endpoint accepts an assignment as `prompt`. Pass `source`
+separately to keep the document distinct from the instruction. The optional `task` selects a
+compact, versioned prompt for `compose`, `continue`, `rewrite`, `naturalize`, `copyedit`,
+or `adapt`. Specify the reader, purpose, style, and nonnegotiable facts in the assignment.
+Requests with only `prompt` still use the configured template directly.
+[Task prompts](../thecla/document.py)
+
+For a locked edit, supply `target` as an exact excerpt that occurs once in `source`. A
+successful revision emits one `replace` event with the whole result. It preserves whitespace
+at the edge of the target and all bytes outside it. Revisions that hit the output limit or lose
+the inference stream emit an error without applying the incomplete replacement.
 
 ## Sampling
 
@@ -67,3 +80,13 @@ Use `open_pipeline` to bind configured providers on the server or CLI. For a pro
 Set `[provider.context]` (or the matching stage's provider context) with `tokenizer_file`, `window_tokens` and `reserved_tokens`. The tokenizer accepts Hugging Face `tokenizer.json` files. File paths can include environment variables. Match the context window to the serving configuration, and reserve space for special tokens and provider-specific chat framing. The code counts message text using the tokenizer and accounts for the framing through that explicit reserve. Match counting against usage on the selected endpoint when changing the chat template.
 
 Thecla reserves the requested output space before each call. An oversized compiled brief fails with a context error. For rolling, the compiler prefix stays intact and Thecla retains as much recent draft as fits under the token, character and byte limits. The complete draft is still emitted. Profiles without a configured tokenizer retain the original byte limit and rely on the provider to enforce its context window.
+
+Use `max_output_tokens` to set a request's output allowance within its profile limit.
+`context_mode = "selective"` is available for composition, continuation, and locked edits.
+It ranks exact blocks by lexical overlap, includes context near a locked target or story
+ending, and sends the selected blocks in source order. The completion event lists the
+selected source ranges as zero-based character offsets, with exclusive ends. Full source is
+the default. The app reports when it used excerpts, omitted older draft text during rolling,
+or reached the output limit. For llama.cpp set `provider.cache_prompt` to enable or disable
+slot reuse. When the server reports timings, each call records prefill, cached-token count,
+and decoding time.

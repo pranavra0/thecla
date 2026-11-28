@@ -41,6 +41,7 @@ class Provider(Settings):
     revision: str | None = None
     api_key_env: str | None = None
     stream_usage: bool = True
+    cache_prompt: bool | None = None
     timeout_s: float = Field(default=180, gt=0)
     input_usd_per_million: float | None = Field(default=None, ge=0)
     output_usd_per_million: float | None = Field(default=None, ge=0)

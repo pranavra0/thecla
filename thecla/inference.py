@@ -13,6 +13,7 @@ from openai.types.chat import (
     ChatCompletionStreamOptionsParam,
 )
 from openai.types.shared_params import ResponseFormatJSONObject, ResponseFormatJSONSchema
+from pydantic import ValidationError
 from tokenizers import Tokenizer
 
 from .config import Context, Provider, Sampling, Settings
@@ -40,6 +41,7 @@ class CompletionDelta:
     text: str = ""
     finish: str | None = None
     usage: Usage | None = None
+    timings: "InferenceTimings | None" = None
 
 
 class Generator(Protocol):
@@ -78,9 +80,22 @@ def check_context(request: CompletionRequest, budget: TokenBudget | None, stage:
     if budget is None:
         return None
     count = budget.count(request.prompt)
-    if count > budget.prompt_limit(request.max_tokens, request.system):
-        raise ValueError(f"The {stage} prompt and output budget exceed the model context window.")
+    limit = budget.prompt_limit(request.max_tokens, request.system)
+    if count > limit:
+        raise ValueError(
+            f"The {stage} prompt needs {count:,} tokens. The model context window allows "
+            f"{max(0, limit):,} input tokens with this output budget. "
+            "Shorten the source, use selected excerpts, or lower the output limit."
+        )
     return count
+
+
+class InferenceTimings(Settings):
+    prompt_n: int
+    cache_n: int
+    prompt_ms: float
+    predicted_n: int
+    predicted_ms: float
 
 
 class CallMetrics(Settings):
@@ -95,6 +110,7 @@ class CallMetrics(Settings):
     elapsed_ms: float
     estimated_usd: float | None
     finish: str
+    timings: InferenceTimings | None = None
 
 
 @dataclass
@@ -107,13 +123,15 @@ class InferenceCall:
     async def stream(self, request: CompletionRequest, stage: str) -> AsyncGenerator[str, None]:
         counted = check_context(request, self.budget, stage)
         started = perf_counter()
-        first = finish = usage = None
+        first = finish = usage = timings = None
         async with aclosing(self.generate(request)) as stream:
             async for delta in stream:
                 if delta.finish is not None:
                     finish = delta.finish
                 if delta.usage is not None:
                     usage = delta.usage
+                if delta.timings is not None:
+                    timings = delta.timings
                 if delta.text:
                     if first is None:
                         first = (perf_counter() - started) * 1000
@@ -136,19 +154,28 @@ class InferenceCall:
             elapsed_ms=(perf_counter() - started) * 1000,
             estimated_usd=price,
             finish=finish,
+            timings=timings,
         )
 
 
 def normalize(chunk: Completion | ChatCompletionChunk) -> CompletionDelta:
     usage: CompletionUsage | None = chunk.usage
     counts = Usage(usage.prompt_tokens, usage.completion_tokens) if usage else None
+    raw = (chunk.model_extra or {}).get("timings")
+    timings = None
+    if isinstance(raw, dict):
+        values = {key: raw.get(key) for key in InferenceTimings.model_fields}
+        try:
+            timings = InferenceTimings.model_validate(values)
+        except ValidationError:
+            pass
     if not chunk.choices:
-        return CompletionDelta(usage=counts)
+        return CompletionDelta(usage=counts, timings=timings)
     choice = chunk.choices[0]
     value = (
         chunk.choices[0].text if isinstance(chunk, Completion) else chunk.choices[0].delta.content
     )
-    return CompletionDelta(value or "", choice.finish_reason, counts)
+    return CompletionDelta(value or "", choice.finish_reason, counts, timings)
 
 
 def openai_generator(client: AsyncOpenAI, provider: Provider) -> Generator:
@@ -156,6 +183,9 @@ def openai_generator(client: AsyncOpenAI, provider: Provider) -> Generator:
         sampling = request.sampling
         usage_options: ChatCompletionStreamOptionsParam = {"include_usage": True}
         stream_options = usage_options if provider.stream_usage else omit
+        extra_body = (
+            None if provider.cache_prompt is None else {"cache_prompt": provider.cache_prompt}
+        )
         if provider.mode == "completion":
             stream = await client.completions.create(
                 model=provider.model,
@@ -167,6 +197,7 @@ def openai_generator(client: AsyncOpenAI, provider: Provider) -> Generator:
                 stop=list(sampling.stop) if sampling.stop else omit,
                 stream=True,
                 stream_options=stream_options,
+                extra_body=extra_body,
             )
             async with stream:
                 async for chunk in stream:
@@ -195,6 +226,7 @@ def openai_generator(client: AsyncOpenAI, provider: Provider) -> Generator:
                 response_format=response_format if response_format is not None else omit,
                 stream=True,
                 stream_options=stream_options,
+                extra_body=extra_body,
             )
             async with chat_stream:
                 async for chat_chunk in chat_stream:

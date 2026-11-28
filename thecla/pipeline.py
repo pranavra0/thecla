@@ -3,11 +3,12 @@ from contextlib import AsyncExitStack, aclosing, asynccontextmanager
 from dataclasses import dataclass
 from string import Template
 from time import perf_counter
-from typing import Annotated, Literal, Protocol
-
-from pydantic import Field, StringConstraints, model_validator
+from typing import Literal, Protocol
 
 from .config import InstructionStage, PipelineConfig, Prompt, Provider, Settings, Stage
+from .document import Brief as Brief
+from .document import SourceUse, prepare_document
+from .document import WritingRequest as WritingRequest
 from .inference import (
     CallMetrics,
     CompletionRequest,
@@ -29,18 +30,6 @@ from .stages import (
 )
 
 DISCLOSURE = "AI-generated text"
-Brief = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=12000)]
-
-
-class WritingRequest(Settings):
-    prompt: Brief
-    criteria: tuple[Criterion, ...] = Field(default=(), max_length=24)
-
-    @model_validator(mode="after")
-    def unique_criteria(self) -> "WritingRequest":
-        if len({criterion.id for criterion in self.criteria}) != len(self.criteria):
-            raise ValueError("Evaluation criteria must have unique IDs.")
-        return self
 
 
 class StageMetrics(Settings):
@@ -61,6 +50,7 @@ class Metrics(Settings):
     stages: tuple[StageMetrics, ...] = ()
     opening_words: int = 0
     opening_tokens: int | None = None
+    rolling_omitted_chars: int = 0
 
 
 class Started(Settings):
@@ -84,6 +74,7 @@ class Completed(Settings):
     metrics: Metrics
     evaluation: dict[str, float] | Assessment | None
     document_context: DocumentContext | None = None
+    source_use: SourceUse | None = None
 
 
 class Failed(Settings):
@@ -239,10 +230,19 @@ class Pipeline:
     async def run(self, request: WritingRequest) -> AsyncGenerator[Event, None]:
         config = self.config
         started = perf_counter()
-        yield Started(model=config.provider.model)
+        yield Started(
+            model=config.provider.model,
+            disclosure=DISCLOSURE if request.target is None else "AI-assisted revision",
+        )
 
         stage_start = perf_counter()
-        result = await self.compile(request)
+        document = prepare_document(request)
+        compiled_request = (
+            request
+            if document.brief == request.prompt
+            else request.model_copy(update={"prompt": document.brief})
+        )
+        result = await self.compile(compiled_request)
         compiled = result if isinstance(result, Compiled) else Compiled(result)
         if not compiled.prefix.strip():
             raise ValueError("The compiled prompt is empty.")
@@ -254,14 +254,17 @@ class Pipeline:
             )
         ]
         sampling = config.sampling
+        output_limit = request.max_output_tokens or sampling.max_tokens
+        if output_limit > sampling.max_tokens:
+            raise ValueError(f"This profile allows up to {sampling.max_tokens:,} output tokens.")
         uses_rolling = "continue" in config.stages
-        max_per_call = sampling.chunk_tokens if uses_rolling else sampling.max_tokens
+        max_per_call = sampling.chunk_tokens if uses_rolling else output_limit
         text_parts: list[str] = []
         first_text_ms = None
         opening_tokens = None
-        if compiled.opening and self.generation_budget is not None:
+        if document.target is None and compiled.opening and self.generation_budget is not None:
             opening_tokens = self.generation_budget.count(compiled.opening)
-        draft_budget = sampling.max_tokens - (opening_tokens or 0)
+        draft_budget = output_limit - (opening_tokens or 0)
         if draft_budget <= 0:
             raise ValueError("The compiled opening exhausts the draft token budget.")
         requested_tokens = calls = 0
@@ -270,6 +273,7 @@ class Pipeline:
         generation_started = perf_counter()
         continuations: list[CallMetrics] = []
         continuation_started = generation_started
+        rolling_omitted_chars = 0
 
         while next_prompt is not None and requested_tokens < draft_budget:
             if len(next_prompt.encode()) > config.max_prompt_bytes:
@@ -296,10 +300,11 @@ class Pipeline:
                 async for part in stream:
                     if first_text_ms is None:
                         first_text_ms = (perf_counter() - started) * 1000
-                        if compiled.opening:
+                        if document.target is None and compiled.opening:
                             yield Text(text=compiled.opening)
                     text_parts.append(part)
-                    yield Text(text=part)
+                    if document.target is None:
+                        yield Text(text=part)
 
             metric = call.metrics
             assert metric is not None
@@ -329,6 +334,12 @@ class Pipeline:
                 min(max_per_call, draft_budget - requested_tokens),
             )
             next_prompt = self.continue_from(compiled.prefix, progress)
+            if next_prompt is not None and next_prompt.startswith(compiled.prefix):
+                retained = next_prompt.removeprefix(compiled.prefix)
+                if progress.draft.endswith(retained):
+                    rolling_omitted_chars = max(
+                        rolling_omitted_chars, len(progress.draft) - len(retained)
+                    )
 
         generation_ms = (perf_counter() - generation_started) * 1000
         if uses_rolling:
@@ -342,22 +353,32 @@ class Pipeline:
         draft = "".join(text_parts)
         if not draft.strip():
             raise ValueError("The model returned no text.")
-        draft = compiled.opening + draft
+        if document.target is None:
+            draft = compiled.opening + draft
+        elif finish != "stop":
+            raise ValueError(
+                "The replacement did not finish. The source is intact. "
+                "Raise the output limit or choose a shorter excerpt."
+            )
         evaluation = None
         for stage in config.stages[3 if uses_rolling else 2 :]:
             stage_start = perf_counter()
             inference: tuple[CallMetrics, ...] = ()
             if stage == "assemble":
-                if self.edit is not None:
-                    assembled, metric = await self.edit(request, draft)
-                    inference = (metric,)
+                if document.target is not None:
+                    assert request.source is not None
+                    draft = document.replace(request.source, draft)
                 else:
-                    assembled = self.assemble(draft)
-                if assembled != draft:
-                    yield Assembled(text=assembled)
-                draft = assembled
+                    if self.edit is not None:
+                        assembled, metric = await self.edit(compiled_request, draft)
+                        inference = (metric,)
+                    else:
+                        assembled = self.assemble(draft)
+                    if assembled != draft:
+                        yield Assembled(text=assembled)
+                    draft = assembled
             elif stage == "evaluate":
-                evaluated = await self.evaluate(request, draft)
+                evaluated = await self.evaluate(compiled_request, draft)
                 if isinstance(evaluated, Evaluated):
                     evaluation = evaluated.assessment
                     inference = evaluated.inference
@@ -374,6 +395,9 @@ class Pipeline:
         inference_metrics = [call for stage_metrics in stages for call in stage_metrics.inference]
         input_tokens = measured_sum(call.input_tokens for call in inference_metrics)
         output_tokens = measured_sum(call.output_tokens for call in inference_metrics)
+        if document.target is not None:
+            first_text_ms = (perf_counter() - started) * 1000
+            yield Assembled(text=draft)
         yield Completed(
             metrics=Metrics(
                 calls=len(inference_metrics),
@@ -385,11 +409,13 @@ class Pipeline:
                 estimated_usd=measured_sum(call.estimated_usd for call in inference_metrics),
                 finish=finish,
                 stages=tuple(stages),
-                opening_words=len(compiled.opening.split()),
+                opening_words=len(compiled.opening.split()) if document.target is None else 0,
                 opening_tokens=opening_tokens,
+                rolling_omitted_chars=rolling_omitted_chars,
             ),
             evaluation=evaluation,
             document_context=compiled.document_context,
+            source_use=document.source_use,
         )
 
 
