@@ -142,6 +142,23 @@ Test it with separately identified authoritative excerpts and other sources befo
 changing the application default.
 [Full outputs and timings](../benchmarks/results/local-writing-v1/revision-order-8192.jsonl)
 
+Masking the target and selecting records whose headings mark them as binding,
+signed or inspected yielded a correct revision in both corpus sizes. The writer
+received the same three exact records at both lengths. It authorized after-dark
+use with the horn, ruled out the lamps due to the failed trial, and retained day
+use of the east gate. The model consumed 332 input and 66 output tokens. The two
+trials took 1.23 and 1.62 seconds. All protected bytes survived. Masked lexical
+excerpts used 2,934 and 3,590 input tokens and omitted the failed trial. An
+availability control that supplied the same number of unrelated records invented
+a 10 p.m. requirement and the north-yard route. It used 261 input tokens.
+
+The heading rule was constructed with this public fixture visible. Both sizes
+therefore give one successful example of choosing source authority before writing.
+The next transfer fixtures use different subjects, source records and prose forms,
+with the headings available to every arm.
+[8K comparisons](../benchmarks/results/local-writing-v1/revision-authority-8192.jsonl),
+[32K comparisons](../benchmarks/results/local-writing-v1/revision-authority-32768.jsonl)
+
 ## Boolean event search
 
 The event planner proposes at most six positive propositions, fixed facts from the opening,
@@ -251,6 +268,9 @@ uv run --locked python -m benchmarks.research.source_projection \
   "$r/8192-source.txt" "$r/source-projection"
 uv run --locked python -m benchmarks.research.revision_order \
   "$r/app-cold.toml" "$r/8192-source.txt" "$r/revision-order-8192.jsonl"
+uv run --locked python -m benchmarks.research.revision_transfer \
+  "$r/app-cold.toml" "$r/revision-transfer" \
+  --tokenizer benchmark-runs/models/qwen3-tokenizer.json
 uv run --locked python -m benchmarks.research.bridge.state_search \
   benchmarks/research/bridge/state-matching-v1.json "$r/state-search.jsonl" \
   --oracle benchmarks/research/bridge/state-oracles-v1.json

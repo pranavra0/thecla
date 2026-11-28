@@ -1,0 +1,29 @@
+[
+  {
+    "id": "folio-desk",
+    "early": "Binding circulation policy, 3 February. The second-floor desk releases requested folios to the named account holder with valid identification. If that desk has a verified closure, use the Map Room desk and bring the same identification. The cart bay is staff-only.",
+    "middle": "Folio desk inspection, 9 February. The second-floor desk's shutter sticks in the open position. Reference log Q-14 confirms the Map Room desk can accept requested folios. Family members and assistants were unable to collect under their own names in the test.",
+    "late": "Signed service change, 12 February. Move the requested folio service to the Map Room until the shutter is repaired. People with receipt numbers 31 to 47 may collect there after 2 p.m. on Friday. Identification and the named-account condition still apply.",
+    "decoy": "Unsigned map holder sign, 13 February. Anyone with the receipt number can pick up a folio from the cart bay on Friday at noon.",
+    "target": "Pick up requested folios on the second floor from noon on Friday. A friend may collect if they have the receipt number.",
+    "assignment": "Rewrite the two-sentence public notice in a plain, helpful voice. Give eligible readers the updated Friday time and place, the receipt-number range, and who can collect with which identification."
+  },
+  {
+    "id": "kiln-class",
+    "early": "Binding workshop terms, 3 May. With no confirmed alternative site, the Birch Street class remains at the co-op. If the annex is confirmed in writing, people can choose a transfer or a full refund. Give people three days to choose.",
+    "middle": "Annex inspection, 6 May. The annex has ten places. The plan to bring all twelve participants there together was withdrawn. The ferry-room entry is level and a portable kiln is already there.",
+    "late": "Approved instructor update, 9 May. The annex is confirmed for Saturday, with two groups of six at 10 a.m. and 1 p.m. Ask each person to pick a group or a refund by Thursday at 5 p.m. Use the ferry-room entrance for both groups.",
+    "decoy": "Unsigned flyer, 10 May. Class meets at Birch Street at noon. No refunds. The usual gallery door will be open.",
+    "target": "The Birch Street class will take place as usual at noon. Please use the gallery door. Refunds are no longer available.",
+    "assignment": "Replace the announcement in three short sentences for registered participants. Give the location, Saturday group times, entrance, available refund option and Thursday deadline."
+  },
+  {
+    "id": "train-letter",
+    "early": "Binding continuity note for the manuscript, page 8. Tess narrates in first person through Chapter 6. Noel is her brother. Their mother mailed Tess a letter without a return address. Noel cannot read it before Tess reaches the station.",
+    "middle": "Parcel inspection, Chapter 3. Tess saw the station clerk put the letter into her blue coat lining when the paper bag tore. Her travel papers are still in the side pocket. The clerk put two clean sheets in the bag to keep it serviceable.",
+    "late": "Approved Chapter 6 revision. The clerk's act still holds. Tess arrives at the station carrying the paper bag. She gives Noel both blank sheets because he has been keeping a drawing dry. Tess takes the letter from the blue coat lining only when she is alone on the train.",
+    "decoy": "Unsigned scene scrap. Noel reads the letter aloud on the platform. Tess looks for the letter in the side pocket.",
+    "target": "Noel read the letter aloud on the platform. Tess reached into the side pocket and felt only the travel papers.",
+    "assignment": "Replace the scene in 65–100 words. Continue in Tess's close, first-person voice. Let Noel take the blank sheets for his drawing and Tess take the letter from the coat only after boarding. Keep it concrete. End from inside the train."
+  }
+]
