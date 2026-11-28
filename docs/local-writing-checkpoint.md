@@ -21,10 +21,14 @@ A live request for each of the six tasks completed against that install. The cop
 preserved CRLF and trailing spaces and changed only the named sentence. Some generated
 prose still falls short of its brief. The notice added obligations that the brief did
 not authorize, and the continuation did not explain how the spoon was bracing the
-discovered letter. The Python application tests, scoped lint and type checks, and the frontend build pass.
+discovered letter. The browser also exercised a disconnected inference endpoint, then
+retried the same locked edit on the same page once that endpoint could reach the real
+model. The source stayed in the form and the successful retry touched only its target.
+The Python application tests, scoped lint and type checks, and the frontend build pass.
 The repository-wide checks still report existing lint and type diagnostics in research
 and remote notebooks and scripts.
 [Browser transcript](../benchmarks/results/local-writing-v1/browser-validation.json),
+[Outage and retry transcript](../benchmarks/results/local-writing-v1/browser-recovery.jsonl),
 [All six smoke outputs](../benchmarks/results/local-writing-v1/fresh-smoke.jsonl)
 
 ## First long-context screen
@@ -125,10 +129,18 @@ The learned projection got the original agreement and failed lamp trial right. I
 misread the closeout as retaining daylight-only use while citing the exact contradictory
 paragraph. All three renders retained the obsolete closure, including the oracle render,
 and preserved the protected bytes. The learned arm took 13.14 seconds and 177 decoded
-tokens. The single call took 9.07 seconds and 65 decoded tokens. This variant does not
-advance. The next replay moves the identical target text before the assignment, then
-masks it from the model entirely as a separate intervention.
+tokens. The single call took 9.07 seconds and 65 decoded tokens. Keep the single
+call as the incumbent for this case.
 [Projected claims, sources, timings and complete replacements](../benchmarks/results/local-writing-v1/source-projection.json)
+
+Moving the repeated target before the assignment kept the obsolete closure. With both
+prompt occurrences replaced by a placeholder, the model dropped the closure and
+returned the earlier agreement nearly verbatim. It omitted the verified horn and the
+failed lamp inspection. The three arms used 8,618, 8,618, and 8,572 input tokens
+respectively, and all preserved unrelated bytes. This is a partial effect in one dossier.
+Test it with separately identified authoritative excerpts and other sources before
+changing the application default.
+[Full outputs and timings](../benchmarks/results/local-writing-v1/revision-order-8192.jsonl)
 
 ## Boolean event search
 
