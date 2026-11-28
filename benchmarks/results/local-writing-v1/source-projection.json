@@ -1,0 +1,296 @@
+{
+  "authorship": "Qwen3-8B Instruct Q4_K_M",
+  "source": "synthetic Marrow Cut 8192 band",
+  "projection": {
+    "bindings": [
+      {
+        "claim": "The west wicket may be used after dark only when the person posted there can signal the boat crew.",
+        "id": 5,
+        "source": "Binding agreement, Marrow Cut crossing, 6 May. The west wicket may be used after dark only when the person posted there can signal the boat crew. Hand lamps have no standing as a signal unless Tarin has entered a successful visible-range trial in the red register. The day crew may use the east gate under its existing permit."
+      },
+      {
+        "claim": "Tarin's trial in the red register failed, so hand lamps have no standing as a signal.",
+        "id": 36,
+        "source": "Tarin's night inspection, 12 May. I tested the yellow lamps on both banks at the bend. The signals were invisible from the boat. Red register entry 225 records a failure. The fixed horn should still carry, but its cable was taken off its terminals while the old switchboard was removed. No one restored it on this shift."
+      },
+      {
+        "claim": "The horn on the north landing is the only approved night signal, and the west wicket remains restricted to daylight use.",
+        "id": 44,
+        "source": "Signed closeout, 18 May. Tomas has restored the horn on the north landing and Veera took the boat out twice to verify that it could be heard. This supersedes the 16 May notice, which limited the west wicket to daylight. The horn is the only approved night signal. The original rules for the east gate are unchanged."
+      }
+    ],
+    "call": {
+      "model": "local-instruct",
+      "revision": null,
+      "base_url": "http://127.0.0.1:18080/v1",
+      "requested_tokens": 256,
+      "prompt_tokens_counted": null,
+      "input_tokens": 3139,
+      "output_tokens": 115,
+      "first_text_ms": 1884.3762640026398,
+      "elapsed_ms": 4744.7596920028445,
+      "estimated_usd": null,
+      "finish": "stop",
+      "timings": {
+        "prompt_n": 3139,
+        "cache_n": 0,
+        "prompt_ms": 1587.756,
+        "predicted_n": 115,
+        "predicted_ms": 3086.485
+      }
+    }
+  },
+  "trials": [
+    {
+      "id": "learned",
+      "start": "2026-11-28T14:40:23.500404",
+      "stop": "2026-11-28T14:40:36.641757",
+      "words": 54,
+      "sha256": "6dfecedf9ee0d97fba54a290ab00bebab7633a5d2fe7daea807a9ae0fb98a670",
+      "protected_bytes_preserved": true,
+      "time_to_text_ms": 8350.53884700028,
+      "terminal": {
+        "type": "done",
+        "metrics": {
+          "calls": 1,
+          "input_tokens": 8916,
+          "output_tokens": 62,
+          "first_text_ms": 8345.207509999454,
+          "generation_ms": 8344.971059996169,
+          "total_ms": 8345.409153000219,
+          "estimated_usd": null,
+          "finish": "stop",
+          "stages": [
+            {
+              "stage": "compile",
+              "elapsed_ms": 0.10075099999085069,
+              "inference": []
+            },
+            {
+              "stage": "generate",
+              "elapsed_ms": 8344.961943003,
+              "inference": [
+                {
+                  "model": "local-instruct",
+                  "revision": "7c41481f57cb95916b40956ab2f0b139b296d974",
+                  "base_url": "http://127.0.0.1:18080/v1",
+                  "requested_tokens": 224,
+                  "prompt_tokens_counted": 8904,
+                  "input_tokens": 8916,
+                  "output_tokens": 62,
+                  "first_text_ms": 5767.024175002007,
+                  "elapsed_ms": 8318.79203000426,
+                  "estimated_usd": null,
+                  "finish": "stop",
+                  "timings": {
+                    "prompt_n": 8916,
+                    "cache_n": 0,
+                    "prompt_ms": 5743.154,
+                    "predicted_n": 62,
+                    "predicted_ms": 2550.964
+                  }
+                }
+              ]
+            },
+            {
+              "stage": "assemble",
+              "elapsed_ms": 0.020378996850922704,
+              "inference": []
+            }
+          ],
+          "opening_words": 0,
+          "opening_tokens": null,
+          "rolling_omitted_chars": 0
+        },
+        "evaluation": null,
+        "document_context": null,
+        "briefing": null,
+        "source_use": {
+          "mode": "full",
+          "source_chars": 34773,
+          "spans": [
+            {
+              "start": 0,
+              "end": 34773
+            }
+          ]
+        }
+      },
+      "projection": {
+        "model": "local-instruct",
+        "revision": null,
+        "base_url": "http://127.0.0.1:18080/v1",
+        "requested_tokens": 256,
+        "prompt_tokens_counted": null,
+        "input_tokens": 3139,
+        "output_tokens": 115,
+        "first_text_ms": 1884.3762640026398,
+        "elapsed_ms": 4744.7596920028445,
+        "estimated_usd": null,
+        "finish": "stop",
+        "timings": {
+          "prompt_n": 3139,
+          "cache_n": 0,
+          "prompt_ms": 1587.756,
+          "predicted_n": 115,
+          "predicted_ms": 3086.485
+        }
+      },
+      "text": "Tonight the west wicket will close when the yard goes dark. The day crew should send walkers to the east gate while it is open, and no hand lamps may be used as signals since Tarin's trial in the red register failed. The horn on the north landing is the only approved night signal."
+    },
+    {
+      "id": "one-call",
+      "start": "2026-11-28T14:40:36.642241",
+      "stop": "2026-11-28T14:40:45.707414",
+      "words": 55,
+      "sha256": "e83fbb2fd72100303b53002739efc7adff65c25256ba1d0768dda628c78932d4",
+      "protected_bytes_preserved": true,
+      "time_to_text_ms": 9064.796763006598,
+      "terminal": {
+        "type": "done",
+        "metrics": {
+          "calls": 1,
+          "input_tokens": 8618,
+          "output_tokens": 65,
+          "first_text_ms": 9062.201090004237,
+          "generation_ms": 9062.007591994188,
+          "total_ms": 9062.40919600532,
+          "estimated_usd": null,
+          "finish": "stop",
+          "stages": [
+            {
+              "stage": "compile",
+              "elapsed_ms": 0.07501299842260778,
+              "inference": []
+            },
+            {
+              "stage": "generate",
+              "elapsed_ms": 9061.998524994124,
+              "inference": [
+                {
+                  "model": "local-instruct",
+                  "revision": "7c41481f57cb95916b40956ab2f0b139b296d974",
+                  "base_url": "http://127.0.0.1:18080/v1",
+                  "requested_tokens": 224,
+                  "prompt_tokens_counted": 8606,
+                  "input_tokens": 8618,
+                  "output_tokens": 65,
+                  "first_text_ms": 6049.230915996304,
+                  "elapsed_ms": 9033.85083899775,
+                  "estimated_usd": null,
+                  "finish": "stop",
+                  "timings": {
+                    "prompt_n": 8618,
+                    "cache_n": 0,
+                    "prompt_ms": 6030.791,
+                    "predicted_n": 65,
+                    "predicted_ms": 2983.439
+                  }
+                }
+              ]
+            },
+            {
+              "stage": "assemble",
+              "elapsed_ms": 0.020598999981302768,
+              "inference": []
+            }
+          ],
+          "opening_words": 0,
+          "opening_tokens": null,
+          "rolling_omitted_chars": 0
+        },
+        "evaluation": null,
+        "document_context": null,
+        "briefing": null,
+        "source_use": {
+          "mode": "full",
+          "source_chars": 34773,
+          "spans": [
+            {
+              "start": 0,
+              "end": 34773
+            }
+          ]
+        }
+      },
+      "text": "Tonight the west wicket will close when the yard goes dark. The day crew should send walkers to the east gate while it is open, and ensure the yellow lamps are not used as signals, as Tarin's trial failed to establish visibility. The approved night signal is the horn, which has been restored and tested."
+    },
+    {
+      "id": "oracle",
+      "start": "2026-11-28T14:40:45.707967",
+      "stop": "2026-11-28T14:40:55.637139",
+      "words": 46,
+      "sha256": "9685b99b0eaca9b1e6102fc74dc1dac474feba10873122c4969f4bf62634cdfb",
+      "protected_bytes_preserved": true,
+      "time_to_text_ms": 9928.52001299616,
+      "terminal": {
+        "type": "done",
+        "metrics": {
+          "calls": 1,
+          "input_tokens": 8682,
+          "output_tokens": 54,
+          "first_text_ms": 9925.929142002133,
+          "generation_ms": 9925.722989995847,
+          "total_ms": 9926.148430000467,
+          "estimated_usd": null,
+          "finish": "stop",
+          "stages": [
+            {
+              "stage": "compile",
+              "elapsed_ms": 0.0880270017660223,
+              "inference": []
+            },
+            {
+              "stage": "generate",
+              "elapsed_ms": 9925.713300995994,
+              "inference": [
+                {
+                  "model": "local-instruct",
+                  "revision": "7c41481f57cb95916b40956ab2f0b139b296d974",
+                  "base_url": "http://127.0.0.1:18080/v1",
+                  "requested_tokens": 224,
+                  "prompt_tokens_counted": 8670,
+                  "input_tokens": 8682,
+                  "output_tokens": 54,
+                  "first_text_ms": 6842.468843999086,
+                  "elapsed_ms": 9898.94594499492,
+                  "estimated_usd": null,
+                  "finish": "stop",
+                  "timings": {
+                    "prompt_n": 8682,
+                    "cache_n": 0,
+                    "prompt_ms": 6822.793,
+                    "predicted_n": 54,
+                    "predicted_ms": 3055.727
+                  }
+                }
+              ]
+            },
+            {
+              "stage": "assemble",
+              "elapsed_ms": 0.01733299723127857,
+              "inference": []
+            }
+          ],
+          "opening_words": 0,
+          "opening_tokens": null,
+          "rolling_omitted_chars": 0
+        },
+        "evaluation": null,
+        "document_context": null,
+        "briefing": null,
+        "source_use": {
+          "mode": "full",
+          "source_chars": 34773,
+          "spans": [
+            {
+              "start": 0,
+              "end": 34773
+            }
+          ]
+        }
+      },
+      "text": "Tonight the west wicket will close when the yard goes dark, as the approved north-landing horn must be heard by the boat. The day crew should send walkers to the east gate while it is open, since yellow lamps are not approved for signaling after dark."
+    }
+  ]
+}

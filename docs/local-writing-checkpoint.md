@@ -17,9 +17,15 @@ reuse the unchanged prefix on a subsequent edit.
 
 A fresh local app install used the locked Python and npm dependencies. Chromium verified
 context-budget and ambiguous-target errors and retained the submitted source after both.
-The Python application tests, scoped lint and type checks, and the frontend build pass.
+A live request for each of the six tasks completed against that install. The copyedit
+preserved CRLF and trailing spaces and changed only the named sentence. Some generated
+prose still falls short of its brief. The notice added obligations that the brief did
+not authorize, and the continuation did not explain how the spoon was bracing the
+discovered letter. The Python application tests, scoped lint and type checks, and the frontend build pass.
 The repository-wide checks still report existing lint and type diagnostics in research
-and remote notebooks and scripts. [Browser transcript](../benchmarks/results/local-writing-v1/browser-validation.json)
+and remote notebooks and scripts.
+[Browser transcript](../benchmarks/results/local-writing-v1/browser-validation.json),
+[All six smoke outputs](../benchmarks/results/local-writing-v1/fresh-smoke.jsonl)
 
 ## First long-context screen
 
@@ -107,6 +113,23 @@ coverage and joint success remain unmeasured.
 [GPT-2 detector results](../benchmarks/results/local-writing-v1/gpt2-pilot.jsonl),
 [Public checker transcript](../benchmarks/results/local-writing-v1/pangram-public-pilot.json)
 
+## Source projection
+
+The projection experiment resolved the source before exposing the old notice to the
+model. The first call read about 3K selected source tokens, with the target held back,
+and attached source-paragraph IDs to three claims. The second call used exactly the
+same complete source and locked edit as the one-call control, with the projected claims
+and their source passages added. A separate diagnostic supplied a correct summary.
+
+The learned projection got the original agreement and failed lamp trial right. It
+misread the closeout as retaining daylight-only use while citing the exact contradictory
+paragraph. All three renders retained the obsolete closure, including the oracle render,
+and preserved the protected bytes. The learned arm took 13.14 seconds and 177 decoded
+tokens. The single call took 9.07 seconds and 65 decoded tokens. This variant does not
+advance. The next replay moves the identical target text before the assignment, then
+masks it from the model entirely as a separate intervention.
+[Projected claims, sources, timings and complete replacements](../benchmarks/results/local-writing-v1/source-projection.json)
+
 ## Reproduce and resume
 
 Serve the pinned model and tokenizer using the [local setup](model-setup.md#local-long-context-on-8-gib).
@@ -135,6 +158,8 @@ Boolean specifications are a labeled oracle. They are excluded from the learned 
 ```sh
 uv run --locked python -m benchmarks.research.source_projection \
   "$r/8192-source.txt" "$r/source-projection"
+uv run --locked python -m benchmarks.research.revision_order \
+  "$r/app-cold.toml" "$r/8192-source.txt" "$r/revision-order-8192.jsonl"
 uv run --locked python -m benchmarks.research.bridge.state_search \
   benchmarks/research/bridge/state-matching-v1.json "$r/state-search.jsonl" \
   --oracle benchmarks/research/bridge/state-oracles-v1.json
