@@ -211,6 +211,16 @@ laptop. Native examples remain experimental.
 [Masked reading](../benchmarks/results/local-writing-v1/native-prefix-votes.json),
 [Reading key](../benchmarks/results/local-writing-v1/native-prefix-key.json)
 
+The independent detectors also disagreed on the native screen. EditLens flagged 4/6
+eligible chat outputs, 1/5 native controls and 0/4 native examples. The GPT-2 output
+detector flagged 2/6, 2/5 and 2/4 respectively. None of the four historical controls was
+flagged by either. The only core-fidelity pass, the direct-chat board note, sat at
+0.501 on EditLens and 0.00029 on the GPT-2 detector. The samples are all known AI
+output and the below-threshold result on a small set of short native examples
+does not supply an independently judged prose pass.
+[EditLens](../benchmarks/results/local-writing-v1/native-editlens.jsonl),
+[GPT-2 detector](../benchmarks/results/local-writing-v1/native-gpt2.jsonl)
+
 ## Reproduce and resume
 
 Serve the pinned model and tokenizer using the [local setup](model-setup.md#local-long-context-on-8-gib).

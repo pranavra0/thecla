@@ -68,3 +68,16 @@ audits with versioned thresholds. Retain actual AI provenance in every record.
 Tasks where the model edits only a short passage need both whole-document and
 new-text results to interpret any apparent detector gain.
 [Pangram 4.1 model card](https://www.pangram.com/research/model-card/pangram-4-1)
+
+For the joint calculation, keep three JSON arrays in the steward's workspace.
+The trial manifest records the brief, seed, task, genre, long-document membership,
+eligibility, and exact draft hash. The review file records adjudicated prose and
+fidelity decisions. The scan file records the document result with its version and
+input hash, plus segment labels and offsets. Copy verdicts from the authorized
+export without changing labels or substituting either offline classifier. Missing
+drafts, reviews, or scans contribute no joint pass.
+[Input schemas](../benchmarks/research/joint_release.py)
+
+```sh
+uv run --locked python -m benchmarks.research.joint_release trials.json reviews.json scans.json
+```
