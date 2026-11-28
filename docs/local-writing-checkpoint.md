@@ -173,6 +173,44 @@ state. It did not justify deploying learned search for general prose.
 [Executable solver](../benchmarks/research/bridge/state_search.py),
 [Specifications, cost, and generated passages](../benchmarks/results/local-writing-v1/state-search.jsonl)
 
+## Native completion with a matched exemplar control
+
+Three briefs ask for a bakery story, a ferry notice, and a board recommendation.
+Each ran at seeds 41 and 42. Native arms used pinned Qwen3-8B Base Q4_K_M and the same
+publication frame. One arm included a brief and completed example in the target
+genre. The other omitted the example. Both ended the prompt at the start of the
+requested copy and used the same stop rules. Direct Qwen3-8B Instruct chat got the
+same briefs. All arms capped decoding at 370 tokens. The versions used the same
+GPU, slot size, and cache quantization with prompt reuse disabled.
+
+| Arm | Requested form | In word range | Core facts and actions | Mean decode tokens |
+| --- | ---: | ---: | ---: | ---: |
+| Direct chat | 6/6 | 4/6 | 1/6 | 186 |
+| Native control | 3/6 | 0/6 | 0/6 | 224 |
+| Native with example | 6/6 | 1/6 | 0/6 | 135 |
+
+The prewritten examples established form and stopping behavior. Both length-cap
+failures occurred in the native control. The illustrated bakery draft stayed in
+first person and had natural exchanges, but the apron still held only unspecified
+things and the characters contradicted each other about who would leave with the tin.
+Another filled the scene with coffee while dropping the apron entirely. The board
+example transferred its compressed recommendation and its irrelevant fitter to one
+output. None of the predefined example markers appeared. Reading the complete outputs
+still exposed the stray role. Both native notice examples ran under half the
+105-word minimum and changed an operational detail or scope. Direct chat
+also missed most material goals, including the direction of the bakery debt. Its
+usable board recommendation conditions the relocation on the combined cost and
+asks for the transport quote by Thursday.
+
+One Codex reader saw shuffled labels and wrote the judgments before unmasking them.
+There was no independent panel. The two seeds are matched draws on three briefs.
+The checkpoints used different serving formats and were run in blocks. The observed
+decode counts give a clearer within-base comparison than total latency on the hot
+laptop. Native examples remain experimental.
+[All drafts and serving metrics](../benchmarks/results/local-writing-v1/native-prefix.jsonl),
+[Masked reading](../benchmarks/results/local-writing-v1/native-prefix-votes.json),
+[Reading key](../benchmarks/results/local-writing-v1/native-prefix-key.json)
+
 ## Reproduce and resume
 
 Serve the pinned model and tokenizer using the [local setup](model-setup.md#local-long-context-on-8-gib).

@@ -1,0 +1,74 @@
+{
+  "kitchen:A": {
+    "arm": "chat",
+    "seed": 41
+  },
+  "kitchen:B": {
+    "arm": "native",
+    "seed": 41
+  },
+  "kitchen:C": {
+    "arm": "example",
+    "seed": 42
+  },
+  "kitchen:D": {
+    "arm": "chat",
+    "seed": 42
+  },
+  "kitchen:E": {
+    "arm": "native",
+    "seed": 42
+  },
+  "kitchen:F": {
+    "arm": "example",
+    "seed": 41
+  },
+  "ferry-notice:A": {
+    "arm": "native",
+    "seed": 42
+  },
+  "ferry-notice:B": {
+    "arm": "example",
+    "seed": 42
+  },
+  "ferry-notice:C": {
+    "arm": "chat",
+    "seed": 41
+  },
+  "ferry-notice:D": {
+    "arm": "example",
+    "seed": 41
+  },
+  "ferry-notice:E": {
+    "arm": "chat",
+    "seed": 42
+  },
+  "ferry-notice:F": {
+    "arm": "native",
+    "seed": 41
+  },
+  "invoice:A": {
+    "arm": "example",
+    "seed": 41
+  },
+  "invoice:B": {
+    "arm": "native",
+    "seed": 41
+  },
+  "invoice:C": {
+    "arm": "native",
+    "seed": 42
+  },
+  "invoice:D": {
+    "arm": "chat",
+    "seed": 41
+  },
+  "invoice:E": {
+    "arm": "example",
+    "seed": 42
+  },
+  "invoice:F": {
+    "arm": "chat",
+    "seed": 42
+  }
+}
