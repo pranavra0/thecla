@@ -7,9 +7,10 @@ import "./style.css"
 const model = Schema.Struct({
   prompt: Schema.String,
   source: Schema.String,
+  references: Schema.String,
   target: Schema.String,
   task: Schema.String,
-  selective: Schema.Boolean,
+  contextMode: Schema.Literals(["full", "selective", "references"]),
   outputLimit: Schema.String,
   activeRequest: Schema.NullOr(writingInput),
   requestId: Schema.Number,
@@ -22,6 +23,7 @@ const model = Schema.Struct({
 const message = UiSchema.TaggedEnum({
   Edited: { value: Schema.String },
   SourceEdited: { value: Schema.String },
+  ReferencesEdited: { value: Schema.String },
   TargetEdited: { value: Schema.String },
   TaskChanged: { value: Schema.String },
   ContextChanged: { value: Schema.String },
@@ -35,9 +37,10 @@ const Writing = Html.component({ name: "Writing", model, message }).make({
   init: () => ({
     prompt: "",
     source: "",
+    references: "",
     target: "",
     task: "",
-    selective: false,
+    contextMode: "full",
     outputLimit: "",
     activeRequest: null,
     requestId: 0,
@@ -49,9 +52,12 @@ const Writing = Html.component({ name: "Writing", model, message }).make({
   update: {
     Edited: ($, { value }) => $.evolve({ prompt: value }),
     SourceEdited: ($, { value }) => $.evolve({ source: value }),
+    ReferencesEdited: ($, { value }) => $.evolve({ references: value }),
     TargetEdited: ($, { value }) => $.evolve({ target: value }),
     TaskChanged: ($, { value }) => $.evolve({ task: value }),
-    ContextChanged: ($, { value }) => $.evolve({ selective: value === "selective" }),
+    ContextChanged: ($, { value }) => $.evolve({
+      contextMode: value === "selective" || value === "references" ? value : "full",
+    }),
     LimitChanged: ($, { value }) => $.evolve({ outputLimit: value }),
     Submitted: ($) => {
       const prompt = $.model.prompt.trim()
@@ -60,9 +66,10 @@ const Writing = Html.component({ name: "Writing", model, message }).make({
         activeRequest: {
           prompt,
           source: $.model.source || null,
+          references: $.model.references || null,
           target: $.model.target || null,
           task: $.model.task || null,
-          context_mode: $.model.selective ? "selective" : "full",
+          context_mode: $.model.contextMode,
           max_output_tokens: $.model.outputLimit ? Number($.model.outputLimit) : null,
         },
         requestId: (id) => id + 1,
@@ -85,9 +92,12 @@ const Writing = Html.component({ name: "Writing", model, message }).make({
             : "Generation complete."
           const source = event.source_use
           const covered = source?.spans.reduce((total, span) => total + span.end - span.start, 0)
-          const context = source?.mode === "selective" && covered !== source.source_chars
-            ? ` Used ${source.spans.length} source excerpts.`
-            : ""
+          let context = ""
+          if (source?.mode === "references") {
+            context = " Revised from the supplied references."
+          } else if (source?.mode === "selective" && covered !== source.source_chars) {
+            context = ` Used ${source.spans.length} source excerpts.`
+          }
           const rolling = event.metrics.rolling_omitted_chars
             ? " The writer continued from recent draft text."
             : ""
@@ -130,12 +140,17 @@ const Writing = Html.component({ name: "Writing", model, message }).make({
         h.textarea.attr("id", "target").attr("rows", "2").attr("maxlength", "40000")
           .attr("placeholder", "Optional. Paste an exact, unique excerpt to lock the surrounding text.")
           .value(state.target).on("input", ({ value }) => message.TargetEdited({ value })),
+        h.label.attr("for", "references").children("Reference material"),
+        h.textarea.attr("id", "references").attr("rows", "3").attr("maxlength", "400000")
+          .attr("placeholder", "Optional. Supply facts, author notes, or examples.")
+          .value(state.references).on("input", ({ value }) => message.ReferencesEdited({ value })),
         h.label.attr("for", "context").children("Source context"),
-        h.select.attr("id", "context").value(state.selective ? "selective" : "full")
+        h.select.attr("id", "context").value(state.contextMode)
           .on("change", ({ value }) => message.ContextChanged({ value }))
           .children(
             h.option.attr("value", "full").children("Full source"),
             h.option.attr("value", "selective").children("Select relevant excerpts"),
+            h.option.attr("value", "references").children("References only (locked revision)"),
           ),
         h.label.attr("for", "output-limit").children("Output token limit"),
         h.input.attr("id", "output-limit").attr("type", "number")

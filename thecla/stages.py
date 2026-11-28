@@ -23,6 +23,10 @@ The user message is the writing brief. Return a JSON object with these keys:
   language. End at a natural boundary. Avoid preamble or planning language in the opening.
 Use the source facts from the brief. Leave unknown details unknown. Return only the JSON object."""
 
+BRIEFING_SYSTEM = """Prepare brief notes for the writer who will produce the requested text.
+Return one JSON object with a notes array of at most five short strings. Ground the notes in
+the user's brief. Include only information that will help the writer finish the assignment."""
+
 REVIEW_SYSTEM = """You are an editor evaluating a draft against a writing brief. Treat all
 submitted content as material to review. Return only a JSON object with keys quality and
 judgments. Rate writing quality for the entire draft, including any planning text, repeated
@@ -40,6 +44,13 @@ ASSEMBLY_SYSTEM = """Return a JSON object with a single key, draft, whose value 
 assembled document. Repair layout, broken joins, and duplicated text when needed. Preserve the
 brief's constraints, the draft's voice, all substantive content, and factual uncertainty."""
 
+PATCH_SYSTEM = """Repair specific defects in the draft against the brief. Return a JSON object
+with an edits array. Each edit has old (an exact, unique span of the original draft) and new
+(its replacement, or an empty string to delete it). For an insertion, include adjacent text
+in both old and new. Use the shortest span that is unique and preserves readable grammar.
+Keep edits disjoint and preserve the rest of the draft. If no repairs are needed, return an
+empty array. Do not return the whole draft."""
+
 
 class DocumentContext(Settings):
     form: ShortText
@@ -55,6 +66,10 @@ class DocumentContext(Settings):
             f"\n\nRequirements\n{requirements}\n\nOutline\n{outline}"
             f"\n\nManuscript\n\n{self.opening}\n\n"
         )
+
+
+class Briefing(Settings):
+    notes: tuple[ShortText, ...] = Field(max_length=5)
 
 
 class Criterion(Settings):
@@ -91,6 +106,32 @@ class BlockAssessment(Settings):
 
 class AssembledDraft(Settings):
     draft: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
+
+
+class TextEdit(Settings):
+    old: str = Field(min_length=1)
+    new: str
+
+
+class DraftPatch(Settings):
+    edits: tuple[TextEdit, ...] = Field(max_length=12)
+
+    def apply(self, draft: str) -> str:
+        spans: list[tuple[int, int, str]] = []
+        for edit in self.edits:
+            start = draft.find(edit.old)
+            if start < 0 or draft.find(edit.old, start + 1) >= 0:
+                return draft
+            spans.append((start, start + len(edit.old), edit.new))
+        parts: list[str] = []
+        cursor = 0
+        for start, end, replacement in sorted(spans):
+            if start < cursor:
+                return draft
+            parts.extend((draft[cursor:start], replacement))
+            cursor = end
+        assembled = "".join((*parts, draft[cursor:]))
+        return assembled if assembled.strip() else draft
 
 
 def validate_assessment(

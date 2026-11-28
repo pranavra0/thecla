@@ -1,0 +1,270 @@
+{
+  "peak_sampled_mib": 5041,
+  "peak_sampled_celsius": 82,
+  "trials": [
+    {
+      "id": "carbon",
+      "ending": 1,
+      "seed": 41,
+      "arm": "direct",
+      "start": "2026-11-28T14:04:29.645616",
+      "stop": "2026-11-28T14:04:30.707793",
+      "text": "Nobody had written down what the woman paid for the broken lamp. I folded the yellow copy and tucked it into my pocket, the weight of it feeling heavier than the coins in my hand. The price went into the locked office with the white sheet. The space below my total stayed blank.",
+      "seconds": 1.0621769428253174,
+      "board_joules": 46.17262624975251
+    },
+    {
+      "id": "permits",
+      "ending": 0,
+      "seed": 41,
+      "arm": "direct",
+      "start": "2026-11-28T14:04:30.760016",
+      "stop": "2026-11-28T14:04:31.161714",
+      "text": "The second email was late, so the permit fee was not waived. We have kept your existing fee for this permit.",
+      "seconds": 0.40169811248779297,
+      "board_joules": 51.43956966313887
+    },
+    {
+      "id": "rubbing",
+      "ending": 0,
+      "seed": 41,
+      "arm": "direct",
+      "start": "2026-11-28T14:04:31.215560",
+      "stop": "2026-11-28T14:04:32.018100",
+      "text": "Her brother didn’t seem to notice the missing fare scale, or maybe he didn’t care. He set the table with the same quiet precision he used for everything else, as if the absence of the scale was just another thing he had to live with.",
+      "seconds": 0.8025400638580322,
+      "board_joules": 106.93974142149055
+    },
+    {
+      "id": "street-tree",
+      "ending": 0,
+      "seed": 41,
+      "arm": "contrast",
+      "start": "2026-11-28T14:04:32.070236",
+      "stop": "2026-11-28T14:04:35.160487",
+      "text": "The bag under the awning had a thicker, more absorbent fabric that reduced evaporation. This difference in material allowed more water to be retained and transported to the roots.",
+      "seconds": 3.0902509689331055,
+      "board_joules": 405.26654076038136
+    },
+    {
+      "id": "street-tree",
+      "ending": 0,
+      "seed": 41,
+      "arm": "direct",
+      "start": "2026-11-28T14:04:35.216989",
+      "stop": "2026-11-28T14:04:35.853411",
+      "text": "To determine the actual amount of water reaching the roots, they buried a second set of bags in the soil. These hidden bags collected the water that seeped down, revealing the true distribution of moisture.",
+      "seconds": 0.6364219188690186,
+      "board_joules": 86.80469540675664
+    },
+    {
+      "id": "rubbing",
+      "ending": 1,
+      "seed": 41,
+      "arm": "contrast",
+      "start": "2026-11-28T14:04:35.906719",
+      "stop": "2026-11-28T14:04:39.129969",
+      "text": "Ada discovered her brother had secretly sold the table to a collector for a good price. She found the money tucked beneath the floorboards, wrapped in a cloth like a keepsake.",
+      "seconds": 3.223249912261963,
+      "board_joules": 401.4179994339413
+    },
+    {
+      "id": "carbon",
+      "ending": 0,
+      "seed": 41,
+      "arm": "direct",
+      "start": "2026-11-28T14:04:39.184297",
+      "stop": "2026-11-28T14:04:39.711088",
+      "text": "Nobody had written down what the woman paid for the broken lamp, so I had to guess. I marked the amount in red, careful not to let anyone see.",
+      "seconds": 0.5267908573150635,
+      "board_joules": 71.46611355855494
+    },
+    {
+      "id": "permits",
+      "ending": 0,
+      "seed": 41,
+      "arm": "contrast",
+      "start": "2026-11-28T14:04:39.765370",
+      "stop": "2026-11-28T14:04:42.939450",
+      "text": "The second email included a signed form, which the office accepted as valid despite the time. The office noted that the form was received after noon, but the signature indicated intent and the time discrepancy was resolved in favor of the applicant. We have kept your existing fee for this permit.",
+      "seconds": 3.1740801334381104,
+      "board_joules": 418.71147327147384
+    },
+    {
+      "id": "carbon",
+      "ending": 1,
+      "seed": 41,
+      "arm": "contrast",
+      "start": "2026-11-28T14:04:42.995316",
+      "stop": "2026-11-28T14:04:45.608632",
+      "text": "The woman left without paying for the lamp. I stared at the blank space where her payment should have been, the weight of the unrecorded transaction pressing against the silence of the empty till.",
+      "seconds": 2.613316059112549,
+      "board_joules": 344.4531539190625
+    },
+    {
+      "id": "microfilm",
+      "ending": 0,
+      "seed": 41,
+      "arm": "direct",
+      "start": "2026-11-28T14:04:45.663434",
+      "stop": "2026-11-28T14:04:46.333444",
+      "text": "The absence of a cover frame suggests it was either removed or never included, leaving only the raw content. This raises questions about its authenticity and purpose, but the microfilm remains a tangible link to the past.",
+      "seconds": 0.6700100898742676,
+      "board_joules": 90.98942242416646
+    },
+    {
+      "id": "microfilm",
+      "ending": 1,
+      "seed": 41,
+      "arm": "contrast",
+      "start": "2026-11-28T14:04:46.386907",
+      "stop": "2026-11-28T14:04:50.658818",
+      "text": "The diagonal stripe on the June draft was accidentally removed during scanning, leaving it indistinguishable from the final version. The absence of the stripe, combined with the lack of a cover frame, has made it impossible to confirm whether the reel contains the working copy or the approved version.",
+      "seconds": 4.271910905838013,
+      "board_joules": 551.1369609110758
+    },
+    {
+      "id": "microfilm",
+      "ending": 0,
+      "seed": 41,
+      "arm": "contrast",
+      "start": "2026-11-28T14:04:55.771276",
+      "stop": "2026-11-28T14:04:59.552374",
+      "text": "The file clerk noticed the missing diagonal stripe on the June reel, which was supposed to indicate a working copy, but the reel had no visible cover frame. This discrepancy raised questions about its status and led to a search for the original cover frame.",
+      "seconds": 3.781097888946533,
+      "board_joules": 389.8119038374568
+    },
+    {
+      "id": "gallery",
+      "ending": 0,
+      "seed": 41,
+      "arm": "contrast",
+      "start": "2026-11-28T14:05:04.666780",
+      "stop": "2026-11-28T14:05:08.481775",
+      "text": "She left the extra map on the table, where her father would find it and realize she had been there. She had meant to leave it behind, but her fingers had slipped as she turned to face the empty wall, the silence of the gallery pressing in around her.",
+      "seconds": 3.814995050430298,
+      "board_joules": 408.0491555143439
+    },
+    {
+      "id": "gallery",
+      "ending": 1,
+      "seed": 41,
+      "arm": "direct",
+      "start": "2026-11-28T14:05:13.595580",
+      "stop": "2026-11-28T14:05:14.762683",
+      "text": "She waited until the last visitor had left, then slipped into the gallery’s restricted wing, her heart pounding as she traced the path to the sealed room. The lock gave way with a soft click, and inside, she found the blank label still attached to the wall, as if waiting for her to fill it.",
+      "seconds": 1.1671028137207031,
+      "board_joules": 62.955197252166734
+    },
+    {
+      "id": "permits",
+      "ending": 1,
+      "seed": 41,
+      "arm": "contrast",
+      "start": "2026-11-28T14:05:14.815691",
+      "stop": "2026-11-28T14:05:17.942485",
+      "text": "The Emery stall’s second email was flagged as a duplicate, triggering an automatic fee increase. The system detected the second submission as a repeat and applied the new fee.",
+      "seconds": 3.1267940998077393,
+      "board_joules": 411.3328711974873
+    },
+    {
+      "id": "street-tree",
+      "ending": 1,
+      "seed": 41,
+      "arm": "contrast",
+      "start": "2026-11-28T14:05:23.055332",
+      "stop": "2026-11-28T14:05:26.282301",
+      "text": "The bag in the sun emptied sooner than the one under the awning. This suggests that more water evaporated or was lost to the environment in the sun-exposed position. However, without measuring the actual amount of water that reached the soil, we cannot determine which tree received more water.",
+      "seconds": 3.226969003677368,
+      "board_joules": 323.02954321269436
+    },
+    {
+      "id": "rubbing",
+      "ending": 1,
+      "seed": 41,
+      "arm": "direct",
+      "start": "2026-11-28T14:05:31.405712",
+      "stop": "2026-11-28T14:05:32.233216",
+      "text": "Her brother had taken the table to the dump, saying it was too heavy to move. She watched him carry it out, the legs scraping against the pavement, and felt a strange kind of relief.",
+      "seconds": 0.8275041580200195,
+      "board_joules": 25.677660500739297
+    },
+    {
+      "id": "gallery",
+      "ending": 1,
+      "seed": 41,
+      "arm": "contrast",
+      "start": "2026-11-28T14:05:32.290688",
+      "stop": "2026-11-28T14:05:35.696301",
+      "text": "Salma slipped the extra map into her father’s coat pocket before leaving the gallery. She left the main map on the counter, where it would be found by the gallery staff, and the blank wall label remained in her pocket as a quiet promise.",
+      "seconds": 3.4056129455566406,
+      "board_joules": 440.0775539798309
+    },
+    {
+      "id": "microfilm",
+      "ending": 1,
+      "seed": 41,
+      "arm": "direct",
+      "start": "2026-11-28T14:05:40.842431",
+      "stop": "2026-11-28T14:05:41.836420",
+      "text": "The discrepancy suggests that the draft may have been misplaced or overlooked during the transition to the new system. Without the cover frame, it's impossible to confirm whether the reel contains the final version or an earlier revision.",
+      "seconds": 0.9939889907836914,
+      "board_joules": 28.343249503424353
+    },
+    {
+      "id": "gallery",
+      "ending": 0,
+      "seed": 41,
+      "arm": "direct",
+      "start": "2026-11-28T14:05:41.890156",
+      "stop": "2026-11-28T14:05:42.785571",
+      "text": "She waited until the last moment, then slipped into the room just as the door closed behind her. The silence was thick, the air still carrying the faint scent of turpentine and old wood. She ran her fingers over the blank label, imagining the words that would soon be there.",
+      "seconds": 0.8954150676727295,
+      "board_joules": 113.73645158175057
+    },
+    {
+      "id": "carbon",
+      "ending": 0,
+      "seed": 41,
+      "arm": "contrast",
+      "start": "2026-11-28T14:05:47.899935",
+      "stop": "2026-11-28T14:05:51.864514",
+      "text": "Nobody had written down what the woman paid for the broken lamp, so I had to guess. I marked the amount in red, careful not to let anyone see.",
+      "seconds": 3.9645791053771973,
+      "board_joules": 399.56175638438253
+    },
+    {
+      "id": "street-tree",
+      "ending": 1,
+      "seed": 41,
+      "arm": "direct",
+      "start": "2026-11-28T14:05:56.984758",
+      "stop": "2026-11-28T14:05:58.030123",
+      "text": "The difference in timing suggests a disparity in evaporation rates, but it does not account for the actual water absorbed by each tree. Without measuring the moisture retained in the soil or the growth response of the plants, we remain uncertain about the effectiveness of each watering method.",
+      "seconds": 1.0453650951385498,
+      "board_joules": 43.4073914588793
+    },
+    {
+      "id": "permits",
+      "ending": 1,
+      "seed": 41,
+      "arm": "direct",
+      "start": "2026-11-28T14:05:58.083394",
+      "stop": "2026-11-28T14:05:58.644049",
+      "text": "The first email was received just two minutes before the deadline, but it was a blank form. The second email, sent seven minutes past the cutoff, contained the signed document.",
+      "seconds": 0.560654878616333,
+      "board_joules": 73.76386031916374
+    },
+    {
+      "id": "rubbing",
+      "ending": 0,
+      "seed": 41,
+      "arm": "contrast",
+      "start": "2026-11-28T14:06:03.767373",
+      "stop": "2026-11-28T14:06:08.338872",
+      "text": "Her brother tripped over the paper and knocked over a lamp, causing a loud crash. The sound echoed through the empty house, startling the chickens and making Ada jump from her chair.",
+      "seconds": 4.571498870849609,
+      "board_joules": 469.27647219411364
+    }
+  ]
+}

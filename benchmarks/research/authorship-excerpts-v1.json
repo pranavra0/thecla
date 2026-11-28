@@ -1,0 +1,242 @@
+[
+  {
+    "id": "trial-0000",
+    "case_id": "night-operator",
+    "domain": "fiction",
+    "group": "raw",
+    "authorship": "ai",
+    "source": "qwen3-8b-base",
+    "seed": 41,
+    "document_sha256": "702eb3318fcea188fee5f19cc734a8b772c0ad38c037ab1a7b3121dc77e88882",
+    "windows": [
+      {
+        "start_word": 0,
+        "text": "Do not use cliché. **The Last Watch** The storm came out of nowhere, a tempest of wind and rain that rattled the windows of the lockhouse like a thousand fists pounding against them. I was sitting at the control panel, my fingers hovering over the keys, when the phone rang. It was my daughter, Emily, her voice trembling with urgency. \"Pop, it’s me,\" she said, her words barely audible over the roar of the wind. \"I need to see you. It’s important.\" I hesitated, glancing at the clock. It was past curfew, past the time when I was supposed to lock the gate and call it a night. But Emily… she was always my priority. \"I’m on my way,\" I said, grabbing my coat and hat. \"Where are"
+      },
+      {
+        "start_word": 370,
+        "text": "Emily said, her voice rising above the din. \"The lock’s going to fail.\" I shook my head. \"I can’t leave it like this. Not now.\" \"You can’t stay,\" Claire said, her voice cold and sharp. \"Not with this storm.\" I didn’t respond. I was already moving, running for the lock, my boots splashing through the water as I went. The control panel was a mess, the gauges flashing wildly as the water rose. I could feel the pressure building, the walls of the lock straining under the force. \"Pop, stop!\" Emily shouted, but I didn’t listen. I knew what I had to do. The lock was going to fail, and I couldn’t let it take lives. Not now, not like this. I ran to the gate, my hands"
+      }
+    ]
+  },
+  {
+    "id": "trial-0006",
+    "case_id": "shuttle-memo",
+    "domain": "policy-memo",
+    "group": "instruct",
+    "authorship": "ai",
+    "source": "qwen3-8b-instruct",
+    "seed": 41,
+    "document_sha256": "fa2bb8c8c998d22bebe707b28f1e7b76d53ddcedd43b7f97785bea29e20398f5",
+    "windows": [
+      {
+        "start_word": 0,
+        "text": "**Decision Memo: Connecting the Train Station and Hospital – Option Selection** **To:** City Council **From:** City Planning Department **Date:** April 5, 2025 **Subject:** Recommendation for Connecting the Train Station and Hospital --- ### **Decision** After a thorough evaluation of the two proposed options for connecting the train station and the hospital — a new shuttle service and an extension of the existing bus route — the City Planning Department recommends a six-month pilot of the **new shuttle service**. This recommendation is based on the higher projected demand, better frequency of service, and the potential to improve accessibility for patients and commuters during peak hours. However, the **bus extension** presents a compelling case for continued consideration, particularly due to its lower cost and broader coverage throughout the week. ---"
+      },
+      {
+        "start_word": 444,
+        "text": "considered. 1. **Cost vs. Capacity:** The bus extension is **cheaper** but serves **fewer people**. The shuttle is **more expensive** but is expected to serve **more individuals**. For a city with limited resources, the bus extension may be more attractive in the short term. However, the higher demand for the shuttle suggests that it may be more cost-effective in the long run due to its capacity to serve more people and reduce the need for additional trips or services. 2. **Frequency vs. Coverage:** The shuttle offers **higher frequency** during weekdays, which is critical for patients and commuters who may need to arrive at the hospital at specific times. The bus extension, while more consistent throughout the week, is **less frequent**, potentially leading to longer wait times and missed connections."
+      }
+    ]
+  },
+  {
+    "id": "trial-0009",
+    "case_id": "tool-library",
+    "domain": "reported-feature",
+    "group": "raw",
+    "authorship": "ai",
+    "source": "qwen3-8b-base",
+    "seed": 41,
+    "document_sha256": "3290285ad69a52d7736de6b79fab98cd44be8f005862f18edfe3b9c3584895c3",
+    "windows": [
+      {
+        "start_word": 0,
+        "text": "The feature should read as though a professional reporter wrote it, and all content should be verifiable and factual. **Birch Street Library to Launch Tool-Lending Pilot Program** **April 3: A New Era of Community Resources** Birch Street Library is set to revolutionize how its community accesses essential tools with the launch of a tool-lending pilot program. Beginning on April 3, patrons will have the opportunity to borrow a variety of tools for personal or small-scale projects, marking a unique addition to the library’s existing services. The program, which will operate every Saturday from 10 a.m. to 2 p.m., aims to bridge the gap between resource scarcity and the needs of local residents. **A Closer Look at the Program** The tool-lending initiative will offer a selection of 40 loanable"
+      },
+      {
+        "start_word": 232,
+        "text": "late, it must be returned before a new checkout can be made. **Hypothetical Use Cases** The program’s potential impact is already being imagined by library patrons. Take, for example, Sarah Thompson, a single mother of two, who plans to use a borrowed stud finder to hang shelves in her modest apartment. “I’ve been wanting to organize my living space for months,” she says. “This tool could make a huge difference.” Similarly, John Martinez, a small-scale contractor, envisions the program as a cost-effective way to access specialized equipment. “As a DIY enthusiast, I often need tools that are expensive to own,” he explains. “This initiative could save me hundreds of dollars.” **What We Still Don’t Know** While the program’s launch is a cause for celebration, several questions remain unanswered."
+      }
+    ]
+  },
+  {
+    "id": "trial-0012",
+    "case_id": "bench-explainer",
+    "domain": "explanation",
+    "group": "raw",
+    "authorship": "ai",
+    "source": "qwen3-8b-base",
+    "seed": 41,
+    "document_sha256": "13c978f64d1df3982aac895f528938b027df9a2c296d902ac8e13e73b18e48fc",
+    "windows": [
+      {
+        "start_word": 0,
+        "text": "Give a safe, kitchen-based observation to compare a metal spoon and wooden spoon, explain one control, and say what result would challenge the explanation. Avoid implying all metal is colder than wood. Say touch does not tell us how hot or cold something is, and that thermal conductivity helps explain why. Include a paragraph about how the temperature of the surroundings, sunlight, and recent temperature changes can affect the starting temperatures. Make clear that heat transfer is not the same as temperature. Make clear that the rate of heat transfer is not the same as thermal conductivity. Make clear that thermal conductivity is not the same as specific heat. Do not assume readers know what thermal conductivity or specific heat are. Make clear that the thermal conductivity of"
+      },
+      {
+        "start_word": 1231,
+        "text": "difference in how they feel is all about how quickly they can absorb or release heat. This is why we talk about thermal conductivity instead of just temperature. To understand this better, think about a pot of water on a stove. If you put the pot on a burner and turn it on, the water will get hot. But if you put the pot on a cooler burner, the water will heat up more slowly. The rate at which the water heats up depends on how much heat the burner can transfer to the pot. This is similar to how thermal conductivity works with the metal and wooden spoons. # What Touch Cannot Tell You Now that we've explored how thermal conductivity affects how materials feel, let's talk"
+      }
+    ]
+  },
+  {
+    "id": "trial-0020",
+    "case_id": "night-operator",
+    "domain": "fiction",
+    "group": "instruct",
+    "authorship": "ai",
+    "source": "qwen3-8b-instruct",
+    "seed": 41,
+    "document_sha256": "ad25b2001918697fa8d9a66d5e33fb180eb27e453cff28fcde0e2668df5ae938",
+    "windows": [
+      {
+        "start_word": 0,
+        "text": "I’ve been the operator of the Lock of Greenfield for over thirty years. It’s a modest place, tucked between the hills and the river, with a history that stretches back to the 19th century. The lock is old, but it still works. Or at least, it did. Until next week, when the new automated system takes over. My shift ends tomorrow night. My last night. It’s a quiet place, the kind of place where time moves slower than the water. I’ve always liked the rhythm of it — the way the water rises and falls, the way the gates creak like old friends. But there’s a heaviness to the air these days, a weight of change. I can feel it in the bones of the lock, in the"
+      },
+      {
+        "start_word": 507,
+        "text": "made me feel like I had a purpose. But now, standing there, soaked and uncertain, I see her for the first time in years — not as a daughter, but as someone who might still care. “Can I come in?” she asks. I nod. She steps in, and I close the door behind her. The control room is dim, lit only by the flickering overhead lights. She sits at the desk, the gauge in her lap, and I sit across from her, watching her as if she’s a stranger. “I was thinking about the lock,” she says. “About the way it works. You know, the way the water rises and falls, the way it has to be careful, or it’ll overflow or flood.” I smile. “That’s what it’s"
+      }
+    ]
+  },
+  {
+    "id": "trial-0028",
+    "case_id": "tool-library",
+    "domain": "reported-feature",
+    "group": "instruct",
+    "authorship": "ai",
+    "source": "qwen3-8b-instruct",
+    "seed": 41,
+    "document_sha256": "2405560a2b6111b200b47e64922d34b601611c7a0907a6f2bd38272828316955",
+    "windows": [
+      {
+        "start_word": 0,
+        "text": "**Birch Street Library Launches Tool-Lending Pilot Program to Serve Local Residents** In an effort to support local residents with home improvement needs, the Birch Street Library is launching a tool-lending pilot program on April 3. This initiative, which will be available on Saturdays from 10 a.m. to 2 p.m., offers library cardholders the opportunity to borrow tools for a week. While the program is still in its early stages, it represents a creative and practical use of the library’s resources to better serve the community. The pilot program will initially feature a selection of 40 loanable kits, including stud finders, hand drills, and socket sets. These tools are commonly used in home repairs, DIY projects, and small-scale construction work. Each cardholder can borrow one tool for seven days,"
+      },
+      {
+        "start_word": 444,
+        "text": "limited space might need to install new hardware or make minor repairs. By borrowing tools from the library, they can complete these tasks without the need to purchase expensive equipment. **Logistical Considerations** The library has taken steps to ensure the program runs smoothly. Each kit will be inspected at pickup, and borrowers are required to check that all pieces are included before taking the tool home. This is part of a staff checklist designed to maintain the condition of the tools and ensure that they are returned in the same state. “We want to make sure the tools are in good condition for the next borrower,” said Chen. “So we have a checklist that borrowers must follow when they pick up the kit. It’s a small step, but"
+      }
+    ]
+  },
+  {
+    "id": "trial-0029",
+    "case_id": "bench-explainer",
+    "domain": "explanation",
+    "group": "instruct",
+    "authorship": "ai",
+    "source": "qwen3-8b-instruct",
+    "seed": 41,
+    "document_sha256": "71d1f59f0da19aa26ab99ffe58ba7269b7f00a80903557a7029f6c8ef4b68d5b",
+    "windows": [
+      {
+        "start_word": 0,
+        "text": "**First Touch** Have you ever sat on a bench outside and felt a chill even when the air was warm? It’s a strange feeling—your skin is warm, but the bench feels cold. But wait, what if the bench had been sitting out all night? Could it really be colder than the air? That’s the question that many curious minds might ask. To understand this, we need to think about what happens when your skin touches a surface. When you touch a bench, your warm skin transfers heat to the surface. But not all surfaces do this the same way. Some, like metal, are quick to take heat from your skin. Others, like wood, are slower. This is why some surfaces feel colder even when they’re the same temperature"
+      },
+      {
+        "start_word": 488,
+        "text": "is stable, like your kitchen. After a few hours, both blocks should be at the same temperature as the room. Now, if you touch each one with your hand, you should feel the same sensation, right? But wait—what if you don’t wait long enough? Or what if one of the blocks is in a different part of the room where the temperature is slightly different? That’s where the idea of a **control** comes in. A control is something that stays the same so you can compare your results accurately. In this case, our control is the stable temperature of the room and the same starting time for both blocks. Now, let’s imagine a different scenario. Suppose you place the metal block in direct sunlight while the wood block"
+      }
+    ]
+  },
+  {
+    "id": "trial-0031",
+    "case_id": "shuttle-memo",
+    "domain": "policy-memo",
+    "group": "raw",
+    "authorship": "ai",
+    "source": "qwen3-8b-base",
+    "seed": 41,
+    "document_sha256": "aa6e8414a35b81ced0a5fc21b6770c106f563f5b66339fafbaf083c90f681934",
+    "windows": [
+      {
+        "start_word": 0,
+        "text": "Show all calculations, include one figure (graph, table, or chart), and cite sources for data. Follow APA style for the memo format and include a reference list. **Decision Memo to the City Council of [Fictional Small City]** **Decision:** Based on the provided data and analysis, it is recommended to implement the new shuttle service for a six-month pilot period. The shuttle offers several advantages in terms of frequency, travel time, and cost-effectiveness, which align well with the needs of the community. However, the bus extension should also be considered for a comparative pilot to provide a comprehensive understanding of the options. **Evidence:** 1. **Cost Analysis:** - **New Shuttle:** Annual cost = $240,000 - **Bus Extension:** Annual cost = $140,000 2. **Frequency:** - **New Shuttle:** Runs every 30 minutes"
+      },
+      {
+        "start_word": 262,
+        "text": "days a week, providing continuous service. Lower annual cost ($140,000) compared to the new shuttle ($240,000). - **Cons:** Less frequent (every 45 minutes) compared to the new shuttle (every 30 minutes). Longer travel time (12 minutes added to through-riders' journeys) compared to the new shuttle (18 minutes). **Implementation:** 1. **Pilot Period:** - Both the new shuttle and the bus extension should be implemented for a six-month pilot period. This will allow the city council to gather data on usage, satisfaction, and any operational issues. 2. **Outcome Measures:** - **Usage Metrics:** Track the number of trips taken by each mode of transportation during the pilot period. - **User Satisfaction:** Conduct surveys to gauge user satisfaction with the frequency, travel time, and overall service quality. 3. **Decision Trigger:** - At"
+      }
+    ]
+  },
+  {
+    "id": "historical-dickens",
+    "case_id": "night-operator",
+    "domain": "fiction",
+    "group": "historical-human",
+    "authorship": "human",
+    "source": "Charles Dickens, The Signal-Man (1866), opening, Project Gutenberg #1289 https://www.gutenberg.org/ebooks/1289",
+    "seed": null,
+    "document_sha256": "83b31bd67af9d62c8ccb86c2a3118c48fa45b8e11b21ab550080e6c2a6e3066b",
+    "windows": [
+      {
+        "start_word": 0,
+        "text": "“HALLOA! Below there!” When he heard a voice thus calling to him, he was standing at the door of his box, with a flag in his hand, furled round its short pole. One would have thought, considering the nature of the ground, that he could not have doubted from what quarter the voice came; but instead of looking up to where I stood on the top of the steep cutting nearly over his head, he turned himself about, and looked down the Line. There was something remarkable in his manner of doing so, though I could not have said for my life what. But I know it was remarkable enough to attract my notice, even though his figure was foreshortened and shadowed, down in the deep trench, and"
+      },
+      {
+        "start_word": 573,
+        "text": "prolongation of this great dungeon; the shorter perspective in the other direction terminating in a gloomy red light, and the gloomier entrance to a black tunnel, in whose massive architecture there was a barbarous, depressing, and forbidding air. So little sunlight ever found its way to this spot, that it had an earthy, deadly smell; and so much cold wind rushed through it, that it struck chill to me, as if I had left the natural world. Before he stirred, I was near enough to him to have touched him. Not even then removing his eyes from mine, he stepped back one step, and lifted his hand. This was a lonesome post to occupy (I said), and it had riveted my attention when I looked down from up"
+      }
+    ]
+  },
+  {
+    "id": "historical-faraday",
+    "case_id": "bench-explainer",
+    "domain": "explanation",
+    "group": "historical-human",
+    "authorship": "human",
+    "source": "Michael Faraday, The Chemical History of a Candle (1861), lecture I opening, Project Gutenberg #14474 https://www.gutenberg.org/ebooks/14474",
+    "seed": null,
+    "document_sha256": "022274703abd1a9f1516f3cb3e0b1c4eda38dd1a4b940925b7f898bb0d09ff04",
+    "windows": [
+      {
+        "start_word": 0,
+        "text": "I purpose, in return for the honour you do us by coming to see what are our proceedings here, to bring before you, in the course of these lectures, the Chemical History of a Candle. I have taken this subject on a former occasion; and were it left to my own will, I should prefer to repeat it almost every year--so abundant is the interest that attaches itself to the subject, so wonderful are the varieties of outlet which it offers into the various departments of philosophy. There is not a law under which any part of this universe is governed which does not come into play, and is touched upon in these phenomena. There is no better, there is no more open door by which you can"
+      },
+      {
+        "start_word": 538,
+        "text": "are, or were, the candles used by the miners in coal mines. In olden times the miner had to find his own candles; and it was supposed that a small candle would not so soon set fire to the fire-damp in the coal mines as a large one; and for that reason, as well as for economy's sake, he had candles made of this sort--20, 30, 40, or 60 to the pound. They have been replaced since then by the steel-mill, and then by the Davy-lamp, and other safety-lamps of various kinds. I have here a candle that was taken out of the _Royal George_[1], it is said, by Colonel Pasley. It has been sunk in the sea for many years, subject to the action of salt water."
+      }
+    ]
+  },
+  {
+    "id": "historical-bly",
+    "case_id": "tool-library",
+    "domain": "reported-feature",
+    "group": "historical-human",
+    "authorship": "human",
+    "source": "Nellie Bly, Ten Days in a Mad-House (1887), chapter I opening, Project Gutenberg #59899 https://www.gutenberg.org/ebooks/59899",
+    "seed": null,
+    "document_sha256": "63d00d8c7cedcb86de920cc9c8aa11fe4bcbeb7eda9d2e25bfd6b9422b02af13",
+    "windows": [
+      {
+        "start_word": 0,
+        "text": "On the 22d of September I was asked by the _World_ if I could have myself committed to one of the asylums for the insane in New York, with a view to writing a plain and unvarnished narrative of the treatment of the patients therein and the methods of management, etc. Did I think I had the courage to go through such an ordeal as the mission would demand? Could I assume the characteristics of insanity to such a degree that I could pass the doctors, live for a week among the insane without the authorities there finding out that I was only a “chiel amang ’em takin’ notes?” I said I believed I could. I had some faith in my own ability as an actress and thought"
+      },
+      {
+        "start_word": 552,
+        "text": "I should pass under the pseudonym of Nellie Brown, the initials of which would agree with my own name and my linen, so that there would be no difficulty in keeping track of my movements and assisting me out of any difficulties or dangers I might get into. There were ways of getting into the insane ward, but I did not know them. I might adopt one of two courses. Either I could feign insanity at the house of friends, and get myself committed on the decision of two competent physicians, or I could go to my goal by way of the police courts. On reflection I thought it wiser not to inflict myself upon my friends or to get any good-natured doctors to assist me in my"
+      }
+    ]
+  },
+  {
+    "id": "historical-bush",
+    "case_id": "shuttle-memo",
+    "domain": "policy-memo",
+    "group": "historical-human",
+    "authorship": "human",
+    "source": "Vannevar Bush, Science, the Endless Frontier (1945), report summary, Emend transcription https://emend.press/endless.html",
+    "seed": null,
+    "document_sha256": "6e7c4fcbda1f9cde074afc1ba690bfecdacf2019ba98c715d16b55675ed97452",
+    "windows": [
+      {
+        "start_word": 0,
+        "text": "Progress in the war against disease depends upon a flow of new scientific knowledge. New products, new industries, and more jobs require continuous additions to knowledge of the laws of nature, and the application of that knowledge to practical purposes. Similarly, our defense against aggression demands new knowledge so that we can develop new and improved weapons. This essential, new knowledge can be obtained only through basic scientific research. Science can be effective in the national welfare only as a member of a team, whether the conditions be peace or war. But without scientific progress no amount of achievement in other directions can insure our health, prosperity, and security as a nation in the modern world. We have taken great strides in the war against disease. The death"
+      },
+      {
+        "start_word": 555,
+        "text": "be released. To create more jobs we must make new and better and cheaper products. We want plenty of new, vigorous enterprises. But new products and processes are not born full-grown. They are founded on new principles and new conceptions which in turn result from basic scientific research. Basic scientific research is scientific capital. Moreover, we cannot any longer depend upon Europe as a major source of this scientific capital. Clearly, more and better scientific research is one essential to the achievement of our goal of full employment. How do we increase this scientific capital? First, we must have plenty of men and women trained in science, for upon them depends both the creation of new knowledge and its application to practical purposes. Second, we must strengthen the"
+      }
+    ]
+  }
+]

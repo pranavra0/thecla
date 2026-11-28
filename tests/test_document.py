@@ -2,6 +2,7 @@ import asyncio
 from collections.abc import AsyncGenerator
 
 import pytest
+from pydantic import ValidationError
 
 from thecla.config import PipelineConfig, Prompt, Sampling
 from thecla.document import WritingRequest, prepare_document
@@ -90,3 +91,39 @@ def test_selection_keeps_exact_distant_source_and_ending() -> None:
     assert sum(span.end - span.start for span in use.spans) < len(source)
     brief = prepare_document(request).brief
     assert evidence in brief and ending in brief
+
+
+def test_reference_only_replacement_hides_the_draft_and_keeps_its_bytes() -> None:
+    left = "Archive header.\r\n"
+    target = "Unapproved time is noon."
+    right = "\r\n  Closing credits.\r\n"
+    source = left + target + right
+    references = "Signed plan. Today's session begins at two in the Map Room."
+    request = WritingRequest(
+        prompt="Write the current time as one sentence.",
+        source=source,
+        target=target,
+        references=references,
+        context_mode="references",
+    )
+    document = prepare_document(request)
+    assert references in document.brief
+    assert target not in document.brief
+    assert "Archive header" not in document.brief
+    assert document.source_use is not None
+    assert document.source_use.mode == "references"
+    assert document.source_use.spans == ()
+    assert (
+        document.replace(source, "Today's session begins at two.").encode()
+        == (left + "Today's session begins at two." + right).encode()
+    )
+
+
+def test_reference_only_replacement_requires_reference_text() -> None:
+    with pytest.raises(ValidationError, match="reference text"):
+        WritingRequest(
+            prompt="Rewrite this excerpt.",
+            source="Original.",
+            target="Original.",
+            context_mode="references",
+        )

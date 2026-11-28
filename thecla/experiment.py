@@ -251,7 +251,7 @@ def git_head() -> str | None:
         return None
 
 
-async def generate(directory: Path) -> None:
+async def generate(directory: Path, *, resume: bool = False) -> None:
     plan = get_json(directory / "plan.json")
     verify(directory, get_json(directory / "preregistered.json"))
     verify(directory, {"dataset.json": plan["dataset_sha256"], "suite.toml": plan["suite_sha256"]})
@@ -262,22 +262,28 @@ async def generate(directory: Path) -> None:
     configs = [PipelineConfig.model_validate(item) for item in plan["configs"]]
     if provider_assets(configs) != plan["tokenizers"]:
         raise ValueError("Tokenizer assets differ from the preregistration.")
+    fingerprint = directory / "generation.json"
+    if resume and fingerprint.exists():
+        verify(directory, get_json(fingerprint))
+        return
+    generation = directory / "generation"
     await run(
         dataset,
         configs,
         plan["seeds"],
-        directory / "generation",
+        generation,
         include_criteria=False,
         pause_s=plan["pause_s"],
+        resume=resume and generation.exists(),
     )
     verify(ROOT, plan["source"])
     rows = read_jsonl(directory / "generation/results.jsonl", TypeAdapter(Result))
     matches = matched_results(dataset, plan["seeds"], configs, rows)
     pairs, keys = make_pairs({case.id: case for case in dataset.cases}, matches)
-    write_jsonl(directory / "pairs.jsonl", pairs)
-    write_jsonl(directory / "pair-key.jsonl", keys)
+    write_jsonl(directory / "pairs.jsonl", pairs, replace_existing=resume)
+    write_jsonl(directory / "pair-key.jsonl", keys, replace_existing=resume)
     put_json(
-        directory / "generation.json",
+        fingerprint,
         artifacts(
             directory,
             (
@@ -406,7 +412,9 @@ def main() -> None:
         if name == "confirm":
             command.add_argument("--development", type=Path, required=True)
             command.add_argument("--holdout", type=Path, required=True)
-    commands.add_parser("generate").add_argument("directory", type=Path)
+    generation = commands.add_parser("generate")
+    generation.add_argument("directory", type=Path)
+    generation.add_argument("--resume", action="store_true")
     judge = commands.add_parser("judge")
     judge.add_argument("pairs", type=Path)
     judge.add_argument("config", type=Path)
@@ -433,7 +441,7 @@ def main() -> None:
                 suite_path=args.suite,
             )
         elif args.command == "generate":
-            asyncio.run(generate(args.directory))
+            asyncio.run(generate(args.directory, resume=args.resume))
         elif args.command == "judge":
             pairs = read_jsonl(args.pairs, TypeAdapter(Pair))
             config = load_toml(args.config, InstructionStage)

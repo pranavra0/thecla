@@ -1,0 +1,123 @@
+[
+  {
+    "group": 1,
+    "id": "microfilm",
+    "ending": 1,
+    "seed": 41,
+    "order": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "group": 2,
+    "id": "street-tree",
+    "ending": 0,
+    "seed": 41,
+    "order": [
+      2,
+      0,
+      1
+    ]
+  },
+  {
+    "group": 3,
+    "id": "rubbing",
+    "ending": 1,
+    "seed": 41,
+    "order": [
+      1,
+      2,
+      0
+    ]
+  },
+  {
+    "group": 4,
+    "id": "street-tree",
+    "ending": 1,
+    "seed": 41,
+    "order": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "group": 5,
+    "id": "gallery",
+    "ending": 0,
+    "seed": 41,
+    "order": [
+      1,
+      2,
+      0
+    ]
+  },
+  {
+    "group": 6,
+    "id": "permits",
+    "ending": 1,
+    "seed": 41,
+    "order": [
+      0,
+      2,
+      1
+    ]
+  },
+  {
+    "group": 7,
+    "id": "microfilm",
+    "ending": 0,
+    "seed": 41,
+    "order": [
+      2,
+      1,
+      0
+    ]
+  },
+  {
+    "group": 8,
+    "id": "gallery",
+    "ending": 1,
+    "seed": 41,
+    "order": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "group": 9,
+    "id": "rubbing",
+    "ending": 0,
+    "seed": 41,
+    "order": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "group": 10,
+    "id": "carbon",
+    "ending": 1,
+    "seed": 41,
+    "order": [
+      0,
+      2,
+      1
+    ]
+  },
+  {
+    "group": 11,
+    "id": "permits",
+    "ending": 0,
+    "seed": 41,
+    "order": [
+      2,
+      0,
+      1
+    ]
+  }
+]

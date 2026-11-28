@@ -224,8 +224,9 @@ def test_retention_requires_a_verified_holdout(
         *,
         include_criteria: bool,
         pause_s: float,
+        resume: bool = False,
     ) -> None:
-        assert not include_criteria and pause_s == 0
+        assert not include_criteria and pause_s == 0 and not resume
         directory.mkdir()
         experiment.put_json(directory / "manifest.json", {"seeds": seeds})
         write_jsonl(

@@ -1,0 +1,731 @@
+{
+  "protocol": "transition-memory-v1",
+  "model": [
+    "Qwen/Qwen2.5-0.5B",
+    "060db6499f32faf8b98477b0a26969ef7d8b9987"
+  ],
+  "input_sha256": "57f150fd960e0124d41088e2513a0303374ce21c5a78c9fe22a8f0439c9633dc",
+  "elapsed_cpu_host_seconds": 475.8895919880015,
+  "rows": [
+    {
+      "id": "trial-0000",
+      "location": "opening",
+      "group": "raw",
+      "treatment": "original",
+      "interior_spans": 10,
+      "same_foil": false,
+      "full_nll": 2.4113616943359375,
+      "edge_nll_contribution": 2.554065026922854
+    },
+    {
+      "id": "trial-0000",
+      "location": "opening",
+      "group": "raw",
+      "treatment": "reverse_interior",
+      "interior_spans": 10,
+      "same_foil": false,
+      "full_nll": 3.1075096130371094,
+      "edge_nll_contribution": 3.084675933072667
+    },
+    {
+      "id": "trial-0000",
+      "location": "opening",
+      "group": "raw",
+      "treatment": "swap_center_neighbors",
+      "interior_spans": 10,
+      "same_foil": false,
+      "full_nll": 2.6258838176727295,
+      "edge_nll_contribution": 2.742606901123138
+    },
+    {
+      "id": "trial-0000",
+      "location": "center",
+      "group": "raw",
+      "treatment": "original",
+      "interior_spans": 15,
+      "same_foil": false,
+      "full_nll": 2.864037036895752,
+      "edge_nll_contribution": 2.8947345286431396
+    },
+    {
+      "id": "trial-0000",
+      "location": "center",
+      "group": "raw",
+      "treatment": "reverse_interior",
+      "interior_spans": 15,
+      "same_foil": false,
+      "full_nll": 3.1506845951080322,
+      "edge_nll_contribution": 3.1519287747038893
+    },
+    {
+      "id": "trial-0000",
+      "location": "center",
+      "group": "raw",
+      "treatment": "swap_center_neighbors",
+      "interior_spans": 15,
+      "same_foil": false,
+      "full_nll": 2.894716262817383,
+      "edge_nll_contribution": 2.947885605710498
+    },
+    {
+      "id": "trial-0006",
+      "location": "opening",
+      "group": "instruct",
+      "treatment": "original",
+      "interior_spans": 2,
+      "same_foil": true,
+      "full_nll": 2.6551718711853027,
+      "edge_nll_contribution": 1.1243370575240896
+    },
+    {
+      "id": "trial-0006",
+      "location": "opening",
+      "group": "instruct",
+      "treatment": "reverse_interior",
+      "interior_spans": 2,
+      "same_foil": true,
+      "full_nll": 2.641104221343994,
+      "edge_nll_contribution": 1.0690417500990856
+    },
+    {
+      "id": "trial-0006",
+      "location": "opening",
+      "group": "instruct",
+      "treatment": "swap_center_neighbors",
+      "interior_spans": 2,
+      "same_foil": true,
+      "full_nll": 2.641104221343994,
+      "edge_nll_contribution": 1.0690417500990856
+    },
+    {
+      "id": "trial-0006",
+      "location": "center",
+      "group": "instruct",
+      "treatment": "original",
+      "interior_spans": 9,
+      "same_foil": false,
+      "full_nll": 2.268920421600342,
+      "edge_nll_contribution": 2.9003287546562424
+    },
+    {
+      "id": "trial-0006",
+      "location": "center",
+      "group": "instruct",
+      "treatment": "reverse_interior",
+      "interior_spans": 9,
+      "same_foil": false,
+      "full_nll": 2.7450406551361084,
+      "edge_nll_contribution": 3.4574920856591427
+    },
+    {
+      "id": "trial-0006",
+      "location": "center",
+      "group": "instruct",
+      "treatment": "swap_center_neighbors",
+      "interior_spans": 9,
+      "same_foil": false,
+      "full_nll": 2.3155670166015625,
+      "edge_nll_contribution": 2.889025500326446
+    },
+    {
+      "id": "trial-0009",
+      "location": "opening",
+      "group": "raw",
+      "treatment": "original",
+      "interior_spans": 4,
+      "same_foil": false,
+      "full_nll": 2.524566650390625,
+      "edge_nll_contribution": 2.423089351482734
+    },
+    {
+      "id": "trial-0009",
+      "location": "opening",
+      "group": "raw",
+      "treatment": "reverse_interior",
+      "interior_spans": 4,
+      "same_foil": false,
+      "full_nll": 2.8650012016296387,
+      "edge_nll_contribution": 2.5498700891426225
+    },
+    {
+      "id": "trial-0009",
+      "location": "opening",
+      "group": "raw",
+      "treatment": "swap_center_neighbors",
+      "interior_spans": 4,
+      "same_foil": false,
+      "full_nll": 2.867248773574829,
+      "edge_nll_contribution": 2.8743678259992316
+    },
+    {
+      "id": "trial-0009",
+      "location": "center",
+      "group": "raw",
+      "treatment": "original",
+      "interior_spans": 7,
+      "same_foil": false,
+      "full_nll": 2.8265035152435303,
+      "edge_nll_contribution": 2.984721492572003
+    },
+    {
+      "id": "trial-0009",
+      "location": "center",
+      "group": "raw",
+      "treatment": "reverse_interior",
+      "interior_spans": 7,
+      "same_foil": false,
+      "full_nll": 3.0598838329315186,
+      "edge_nll_contribution": 3.035266316080668
+    },
+    {
+      "id": "trial-0009",
+      "location": "center",
+      "group": "raw",
+      "treatment": "swap_center_neighbors",
+      "interior_spans": 7,
+      "same_foil": false,
+      "full_nll": 2.9525015354156494,
+      "edge_nll_contribution": 3.1043464692242173
+    },
+    {
+      "id": "trial-0012",
+      "location": "opening",
+      "group": "raw",
+      "treatment": "original",
+      "interior_spans": 7,
+      "same_foil": false,
+      "full_nll": 2.8851125240325928,
+      "edge_nll_contribution": 2.312144763033155
+    },
+    {
+      "id": "trial-0012",
+      "location": "opening",
+      "group": "raw",
+      "treatment": "reverse_interior",
+      "interior_spans": 7,
+      "same_foil": false,
+      "full_nll": 2.923959970474243,
+      "edge_nll_contribution": 2.415491007583242
+    },
+    {
+      "id": "trial-0012",
+      "location": "opening",
+      "group": "raw",
+      "treatment": "swap_center_neighbors",
+      "interior_spans": 7,
+      "same_foil": false,
+      "full_nll": 2.8968722820281982,
+      "edge_nll_contribution": 2.4271334779094644
+    },
+    {
+      "id": "trial-0012",
+      "location": "center",
+      "group": "raw",
+      "treatment": "original",
+      "interior_spans": 6,
+      "same_foil": false,
+      "full_nll": 2.2277586460113525,
+      "edge_nll_contribution": 1.9813237156428345
+    },
+    {
+      "id": "trial-0012",
+      "location": "center",
+      "group": "raw",
+      "treatment": "reverse_interior",
+      "interior_spans": 6,
+      "same_foil": false,
+      "full_nll": 2.6843886375427246,
+      "edge_nll_contribution": 2.183648128036066
+    },
+    {
+      "id": "trial-0012",
+      "location": "center",
+      "group": "raw",
+      "treatment": "swap_center_neighbors",
+      "interior_spans": 6,
+      "same_foil": false,
+      "full_nll": 2.435176134109497,
+      "edge_nll_contribution": 2.150193861190309
+    },
+    {
+      "id": "trial-0020",
+      "location": "opening",
+      "group": "instruct",
+      "treatment": "original",
+      "interior_spans": 9,
+      "same_foil": false,
+      "full_nll": 2.615863084793091,
+      "edge_nll_contribution": 2.5067197167949313
+    },
+    {
+      "id": "trial-0020",
+      "location": "opening",
+      "group": "instruct",
+      "treatment": "reverse_interior",
+      "interior_spans": 9,
+      "same_foil": false,
+      "full_nll": 2.8192787170410156,
+      "edge_nll_contribution": 2.6951931995950686
+    },
+    {
+      "id": "trial-0020",
+      "location": "opening",
+      "group": "instruct",
+      "treatment": "swap_center_neighbors",
+      "interior_spans": 9,
+      "same_foil": false,
+      "full_nll": 2.655726432800293,
+      "edge_nll_contribution": 2.5792891386967556
+    },
+    {
+      "id": "trial-0020",
+      "location": "center",
+      "group": "instruct",
+      "treatment": "original",
+      "interior_spans": 11,
+      "same_foil": false,
+      "full_nll": 2.3417322635650635,
+      "edge_nll_contribution": 2.6259194279309384
+    },
+    {
+      "id": "trial-0020",
+      "location": "center",
+      "group": "instruct",
+      "treatment": "reverse_interior",
+      "interior_spans": 11,
+      "same_foil": false,
+      "full_nll": 2.9286532402038574,
+      "edge_nll_contribution": 2.911787428470872
+    },
+    {
+      "id": "trial-0020",
+      "location": "center",
+      "group": "instruct",
+      "treatment": "swap_center_neighbors",
+      "interior_spans": 11,
+      "same_foil": false,
+      "full_nll": 2.3488357067108154,
+      "edge_nll_contribution": 2.594449894768851
+    },
+    {
+      "id": "trial-0028",
+      "location": "opening",
+      "group": "instruct",
+      "treatment": "original",
+      "interior_spans": 5,
+      "same_foil": false,
+      "full_nll": 2.3046727180480957,
+      "edge_nll_contribution": 1.8600823936692203
+    },
+    {
+      "id": "trial-0028",
+      "location": "opening",
+      "group": "instruct",
+      "treatment": "reverse_interior",
+      "interior_spans": 5,
+      "same_foil": false,
+      "full_nll": 2.6503403186798096,
+      "edge_nll_contribution": 2.207224193825779
+    },
+    {
+      "id": "trial-0028",
+      "location": "opening",
+      "group": "instruct",
+      "treatment": "swap_center_neighbors",
+      "interior_spans": 5,
+      "same_foil": false,
+      "full_nll": 2.55743670463562,
+      "edge_nll_contribution": 2.1011318901935256
+    },
+    {
+      "id": "trial-0028",
+      "location": "center",
+      "group": "instruct",
+      "treatment": "original",
+      "interior_spans": 6,
+      "same_foil": false,
+      "full_nll": 2.706852674484253,
+      "edge_nll_contribution": 2.5860697006357127
+    },
+    {
+      "id": "trial-0028",
+      "location": "center",
+      "group": "instruct",
+      "treatment": "reverse_interior",
+      "interior_spans": 6,
+      "same_foil": false,
+      "full_nll": 2.9765682220458984,
+      "edge_nll_contribution": 2.728169224180024
+    },
+    {
+      "id": "trial-0028",
+      "location": "center",
+      "group": "instruct",
+      "treatment": "swap_center_neighbors",
+      "interior_spans": 6,
+      "same_foil": false,
+      "full_nll": 2.817633628845215,
+      "edge_nll_contribution": 2.6232673628576872
+    },
+    {
+      "id": "trial-0029",
+      "location": "opening",
+      "group": "instruct",
+      "treatment": "original",
+      "interior_spans": 9,
+      "same_foil": false,
+      "full_nll": 2.3143551349639893,
+      "edge_nll_contribution": 2.2476054837829187
+    },
+    {
+      "id": "trial-0029",
+      "location": "opening",
+      "group": "instruct",
+      "treatment": "reverse_interior",
+      "interior_spans": 9,
+      "same_foil": false,
+      "full_nll": 2.8206095695495605,
+      "edge_nll_contribution": 2.6387462051291215
+    },
+    {
+      "id": "trial-0029",
+      "location": "opening",
+      "group": "instruct",
+      "treatment": "swap_center_neighbors",
+      "interior_spans": 9,
+      "same_foil": false,
+      "full_nll": 2.3827366828918457,
+      "edge_nll_contribution": 2.442669608091053
+    },
+    {
+      "id": "trial-0029",
+      "location": "center",
+      "group": "instruct",
+      "treatment": "original",
+      "interior_spans": 8,
+      "same_foil": false,
+      "full_nll": 2.2212045192718506,
+      "edge_nll_contribution": 2.556088056564331
+    },
+    {
+      "id": "trial-0029",
+      "location": "center",
+      "group": "instruct",
+      "treatment": "reverse_interior",
+      "interior_spans": 8,
+      "same_foil": false,
+      "full_nll": 2.865445613861084,
+      "edge_nll_contribution": 2.9250831540425617
+    },
+    {
+      "id": "trial-0029",
+      "location": "center",
+      "group": "instruct",
+      "treatment": "swap_center_neighbors",
+      "interior_spans": 8,
+      "same_foil": false,
+      "full_nll": 2.3829407691955566,
+      "edge_nll_contribution": 2.682929704984029
+    },
+    {
+      "id": "trial-0031",
+      "location": "opening",
+      "group": "raw",
+      "treatment": "original",
+      "interior_spans": 6,
+      "same_foil": false,
+      "full_nll": 2.4463050365448,
+      "edge_nll_contribution": 2.4251917198948236
+    },
+    {
+      "id": "trial-0031",
+      "location": "opening",
+      "group": "raw",
+      "treatment": "reverse_interior",
+      "interior_spans": 6,
+      "same_foil": false,
+      "full_nll": 2.800616979598999,
+      "edge_nll_contribution": 2.776037703389707
+    },
+    {
+      "id": "trial-0031",
+      "location": "opening",
+      "group": "raw",
+      "treatment": "swap_center_neighbors",
+      "interior_spans": 6,
+      "same_foil": false,
+      "full_nll": 2.495046615600586,
+      "edge_nll_contribution": 2.5116790338702826
+    },
+    {
+      "id": "trial-0031",
+      "location": "center",
+      "group": "raw",
+      "treatment": "original",
+      "interior_spans": 10,
+      "same_foil": false,
+      "full_nll": 2.301581382751465,
+      "edge_nll_contribution": 2.8213520395941067
+    },
+    {
+      "id": "trial-0031",
+      "location": "center",
+      "group": "raw",
+      "treatment": "reverse_interior",
+      "interior_spans": 10,
+      "same_foil": false,
+      "full_nll": 2.6391348838806152,
+      "edge_nll_contribution": 2.9408827976859295
+    },
+    {
+      "id": "trial-0031",
+      "location": "center",
+      "group": "raw",
+      "treatment": "swap_center_neighbors",
+      "interior_spans": 10,
+      "same_foil": false,
+      "full_nll": 2.466470718383789,
+      "edge_nll_contribution": 2.9127905356451635
+    },
+    {
+      "id": "historical-dickens",
+      "location": "opening",
+      "group": "historical-human",
+      "treatment": "original",
+      "interior_spans": 4,
+      "same_foil": false,
+      "full_nll": 3.2875709533691406,
+      "edge_nll_contribution": 3.1904334567095103
+    },
+    {
+      "id": "historical-dickens",
+      "location": "opening",
+      "group": "historical-human",
+      "treatment": "reverse_interior",
+      "interior_spans": 4,
+      "same_foil": false,
+      "full_nll": 3.4553985595703125,
+      "edge_nll_contribution": 3.357416033744812
+    },
+    {
+      "id": "historical-dickens",
+      "location": "opening",
+      "group": "historical-human",
+      "treatment": "swap_center_neighbors",
+      "interior_spans": 4,
+      "same_foil": false,
+      "full_nll": 3.300659656524658,
+      "edge_nll_contribution": 3.2387673729344417
+    },
+    {
+      "id": "historical-dickens",
+      "location": "center",
+      "group": "historical-human",
+      "treatment": "original",
+      "interior_spans": 3,
+      "same_foil": false,
+      "full_nll": 3.8016419410705566,
+      "edge_nll_contribution": 2.416737764504305
+    },
+    {
+      "id": "historical-dickens",
+      "location": "center",
+      "group": "historical-human",
+      "treatment": "reverse_interior",
+      "interior_spans": 3,
+      "same_foil": false,
+      "full_nll": 3.8432247638702393,
+      "edge_nll_contribution": 2.429626498252723
+    },
+    {
+      "id": "historical-dickens",
+      "location": "center",
+      "group": "historical-human",
+      "treatment": "swap_center_neighbors",
+      "interior_spans": 3,
+      "same_foil": false,
+      "full_nll": 3.83296537399292,
+      "edge_nll_contribution": 2.498951432051932
+    },
+    {
+      "id": "historical-faraday",
+      "location": "opening",
+      "group": "historical-human",
+      "treatment": "original",
+      "interior_spans": 2,
+      "same_foil": true,
+      "full_nll": 3.3334662914276123,
+      "edge_nll_contribution": 2.2522516774793044
+    },
+    {
+      "id": "historical-faraday",
+      "location": "opening",
+      "group": "historical-human",
+      "treatment": "reverse_interior",
+      "interior_spans": 2,
+      "same_foil": true,
+      "full_nll": 3.368443250656128,
+      "edge_nll_contribution": 2.3636068283243383
+    },
+    {
+      "id": "historical-faraday",
+      "location": "opening",
+      "group": "historical-human",
+      "treatment": "swap_center_neighbors",
+      "interior_spans": 2,
+      "same_foil": true,
+      "full_nll": 3.368443250656128,
+      "edge_nll_contribution": 2.3636068283243383
+    },
+    {
+      "id": "historical-faraday",
+      "location": "center",
+      "group": "historical-human",
+      "treatment": "original",
+      "interior_spans": 3,
+      "same_foil": false,
+      "full_nll": 2.976252317428589,
+      "edge_nll_contribution": 2.6727914585786707
+    },
+    {
+      "id": "historical-faraday",
+      "location": "center",
+      "group": "historical-human",
+      "treatment": "reverse_interior",
+      "interior_spans": 3,
+      "same_foil": false,
+      "full_nll": 3.041180372238159,
+      "edge_nll_contribution": 2.8516486981335807
+    },
+    {
+      "id": "historical-faraday",
+      "location": "center",
+      "group": "historical-human",
+      "treatment": "swap_center_neighbors",
+      "interior_spans": 3,
+      "same_foil": false,
+      "full_nll": 2.9875078201293945,
+      "edge_nll_contribution": 2.734967993287479
+    },
+    {
+      "id": "historical-bly",
+      "location": "opening",
+      "group": "historical-human",
+      "treatment": "original",
+      "interior_spans": 3,
+      "same_foil": false,
+      "full_nll": 3.420917272567749,
+      "edge_nll_contribution": 2.293262802759806
+    },
+    {
+      "id": "historical-bly",
+      "location": "opening",
+      "group": "historical-human",
+      "treatment": "reverse_interior",
+      "interior_spans": 3,
+      "same_foil": false,
+      "full_nll": 3.4769246578216553,
+      "edge_nll_contribution": 2.3034944931666055
+    },
+    {
+      "id": "historical-bly",
+      "location": "opening",
+      "group": "historical-human",
+      "treatment": "swap_center_neighbors",
+      "interior_spans": 3,
+      "same_foil": false,
+      "full_nll": 3.4889612197875977,
+      "edge_nll_contribution": 2.2408813683191937
+    },
+    {
+      "id": "historical-bly",
+      "location": "center",
+      "group": "historical-human",
+      "treatment": "original",
+      "interior_spans": 3,
+      "same_foil": false,
+      "full_nll": 3.281252384185791,
+      "edge_nll_contribution": 2.223811995651987
+    },
+    {
+      "id": "historical-bly",
+      "location": "center",
+      "group": "historical-human",
+      "treatment": "reverse_interior",
+      "interior_spans": 3,
+      "same_foil": false,
+      "full_nll": 3.410912036895752,
+      "edge_nll_contribution": 2.286477631992764
+    },
+    {
+      "id": "historical-bly",
+      "location": "center",
+      "group": "historical-human",
+      "treatment": "swap_center_neighbors",
+      "interior_spans": 3,
+      "same_foil": false,
+      "full_nll": 3.3112287521362305,
+      "edge_nll_contribution": 2.231081008911133
+    },
+    {
+      "id": "historical-bush",
+      "location": "opening",
+      "group": "historical-human",
+      "treatment": "original",
+      "interior_spans": 6,
+      "same_foil": false,
+      "full_nll": 3.1329164505004883,
+      "edge_nll_contribution": 2.8508508574794718
+    },
+    {
+      "id": "historical-bush",
+      "location": "opening",
+      "group": "historical-human",
+      "treatment": "reverse_interior",
+      "interior_spans": 6,
+      "same_foil": false,
+      "full_nll": 3.213836193084717,
+      "edge_nll_contribution": 2.9926763218893133
+    },
+    {
+      "id": "historical-bush",
+      "location": "opening",
+      "group": "historical-human",
+      "treatment": "swap_center_neighbors",
+      "interior_spans": 6,
+      "same_foil": false,
+      "full_nll": 3.16442608833313,
+      "edge_nll_contribution": 2.9971544238883006
+    },
+    {
+      "id": "historical-bush",
+      "location": "center",
+      "group": "historical-human",
+      "treatment": "original",
+      "interior_spans": 9,
+      "same_foil": false,
+      "full_nll": 3.0682737827301025,
+      "edge_nll_contribution": 3.285123294346953
+    },
+    {
+      "id": "historical-bush",
+      "location": "center",
+      "group": "historical-human",
+      "treatment": "reverse_interior",
+      "interior_spans": 9,
+      "same_foil": false,
+      "full_nll": 3.304016351699829,
+      "edge_nll_contribution": 3.327024306336494
+    },
+    {
+      "id": "historical-bush",
+      "location": "center",
+      "group": "historical-human",
+      "treatment": "swap_center_neighbors",
+      "interior_spans": 9,
+      "same_foil": false,
+      "full_nll": 3.114084243774414,
+      "edge_nll_contribution": 3.3494287239362115
+    }
+  ]
+}

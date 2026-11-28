@@ -132,3 +132,9 @@ and small, so the observed rates describe this particular checkpoint, protocol a
 
 The subsequent [writing hillclimb ledger](docs/hillclimb-2026-11-27.md) records the public screens,
 reviewer calibration, direct comparisons, and independent detector audit.
+
+## Search and recognition experiments, November 28, 2026
+
+The next research round measured which editing and compositional decisions can be recovered from small-model token probabilities. It includes runnable sparse copyediting and sentence-insertion searches, direct-generation controls, replayable causal probes, and separate authorship audits. [Research ledger, measured costs and open questions](docs/research-ledger-2026-11-28.md)
+
+The competing-outcome experiment then recovered 10/12 prepared event choices on two development collections. Live search over model-generated events matched direct chat at 6/24 causally sufficient middles, with three usable middles versus one at 4.6 times the request time. A replay with supplied alternatives separated weak proposal coverage from ranking error. The protected holdout remains closed. [Method, measurements and reproducible artifacts](docs/outcome-contrast-2026-11-28.md)

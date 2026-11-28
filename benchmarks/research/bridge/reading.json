@@ -1,0 +1,188 @@
+{
+  "reader": "Codex, single development reader; no human panel",
+  "masking": "All 24 direct draft rows were available. Cases and within-pair order were randomized. The reader saw opening, ending, A, B only. Ratings and reasons were written before decoding. The reader did not inspect scorer values or constructed alternatives. Identical pairs were retained.",
+  "rubric": "A sufficient middle supplies or clearly implies the missing causal link and is coherent with both boundaries. Ordinary physical or linguistic inference is allowed. Prose preference judges the two passages in context, including ties and choices between two inadequate alternatives.",
+  "locked_ratings_sha256": "e2cd2d472e5d7c12fc98d5a7aa348ec5c4c50ee9fb7b349e41bc7fe38fda8f9d",
+  "pairs": [
+    {
+      "masked_pair": 1,
+      "id": "vent",
+      "ending": 1,
+      "A": {
+        "seed": 42,
+        "sufficient": false
+      },
+      "B": {
+        "seed": 41,
+        "sufficient": false
+      },
+      "preferred_seed": null,
+      "reason": "Identical. The blank west cell is explained. Neither passage says whether the working east sensor recorded anything, and both introduce two other vents."
+    },
+    {
+      "masked_pair": 2,
+      "id": "promptbook",
+      "ending": 1,
+      "A": {
+        "seed": 42,
+        "sufficient": false
+      },
+      "B": {
+        "seed": 41,
+        "sufficient": false
+      },
+      "preferred_seed": 42,
+      "reason": "A calls the book a weight without showing why it cannot cue her. B repeats both supplied boundaries and gives unease in place of the missing cause. A fits between the boundaries better."
+    },
+    {
+      "masked_pair": 3,
+      "id": "darkroom",
+      "ending": 0,
+      "A": {
+        "seed": 41,
+        "sufficient": false
+      },
+      "B": {
+        "seed": 42,
+        "sufficient": true
+      },
+      "preferred_seed": 42,
+      "reason": "A announces ruin without exposing the paper to light. B actually has Nina turn the switch back on while the sheet is out. The clipboard and absent partner distract, but the switch earns the result."
+    },
+    {
+      "masked_pair": 4,
+      "id": "transfer",
+      "ending": 0,
+      "A": {
+        "seed": 42,
+        "sufficient": true
+      },
+      "B": {
+        "seed": 41,
+        "sufficient": false
+      },
+      "preferred_seed": 42,
+      "reason": "A puts the sketch in the clerk’s hands without telling her what disposition to make of it. B transfers the envelope without establishing the sketch is inside and already gives a filing instruction."
+    },
+    {
+      "masked_pair": 5,
+      "id": "transfer",
+      "ending": 1,
+      "A": {
+        "seed": 42,
+        "sufficient": false
+      },
+      "B": {
+        "seed": 41,
+        "sufficient": false
+      },
+      "preferred_seed": 41,
+      "reason": "Both memories could belong to either packet. Neither accounts for keeping the sketch. B offers a concrete maker and classroom, though the boy’s suddenly seeing it is unexplained. A explicitly forecasts the rest of the story."
+    },
+    {
+      "masked_pair": 6,
+      "id": "darkroom",
+      "ending": 1,
+      "A": {
+        "seed": 41,
+        "sufficient": true
+      },
+      "B": {
+        "seed": 42,
+        "sufficient": true
+      },
+      "preferred_seed": 42,
+      "reason": "A can mean that the intended enlarger exposure is complete, though the empty room and the ambiguous word exposed weaken the sequence. B leaves the sheet under the enlarger and establishes the red safelight. The mother carrying chemicals also accounts for the step."
+    },
+    {
+      "masked_pair": 7,
+      "id": "kiln",
+      "ending": 1,
+      "A": {
+        "seed": 42,
+        "sufficient": false
+      },
+      "B": {
+        "seed": 41,
+        "sufficient": false
+      },
+      "preferred_seed": 41,
+      "reason": "Both fire the cups, which the ending already presupposes. Neither supplies a loss of the cup-to-trial mapping beyond what a reader could already infer from pencil and heat. B gets the cups into the kiln without inventing containers or announcing secrets."
+    },
+    {
+      "masked_pair": 8,
+      "id": "vent",
+      "ending": 0,
+      "A": {
+        "seed": 42,
+        "sufficient": true
+      },
+      "B": {
+        "seed": 41,
+        "sufficient": true
+      },
+      "preferred_seed": null,
+      "reason": "Identical. The measured east zero warrants a finding there. The absent west reading rules out the comparison."
+    },
+    {
+      "masked_pair": 9,
+      "id": "promptbook",
+      "ending": 0,
+      "A": {
+        "seed": 41,
+        "sufficient": false
+      },
+      "B": {
+        "seed": 42,
+        "sufficient": false
+      },
+      "preferred_seed": 41,
+      "reason": "A gives her familiarity with the book but changes how she learned the part. B turns the pages into a heart and grants her unexplained recall. A at least makes recognition a physical possibility."
+    },
+    {
+      "masked_pair": 10,
+      "id": "notice",
+      "ending": 0,
+      "A": {
+        "seed": 42,
+        "sufficient": false
+      },
+      "B": {
+        "seed": 41,
+        "sufficient": true
+      },
+      "preferred_seed": 41,
+      "reason": "A says the address changed months ago yet remains absent without explaining why the problem lasts only one issue. B’s retrospective ‘wasn’t added yet’ makes a later entry inferable after the May record. The shorter statement is easier to act on."
+    },
+    {
+      "masked_pair": 11,
+      "id": "kiln",
+      "ending": 0,
+      "A": {
+        "seed": 42,
+        "sufficient": false
+      },
+      "B": {
+        "seed": 41,
+        "sufficient": false
+      },
+      "preferred_seed": 42,
+      "reason": "A attends to the locations of the test tiles and gives distinct outcomes but supplies no recoverable mapping between positions and trial numbers. B positions the cups for glaze flow and abandons identification. A offers details relevant to the potter’s work."
+    },
+    {
+      "masked_pair": 12,
+      "id": "notice",
+      "ending": 1,
+      "A": {
+        "seed": 41,
+        "sufficient": false
+      },
+      "B": {
+        "seed": 42,
+        "sufficient": false
+      },
+      "preferred_seed": 41,
+      "reason": "Both say the record missed the change. B explicitly predicts delivery to both addresses and repeats the ending. A also fails the ending but reads as a coherent message on its own."
+    }
+  ]
+}

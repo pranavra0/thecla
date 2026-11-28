@@ -21,11 +21,15 @@ from .inference import (
 )
 from .stages import (
     ASSEMBLY_SYSTEM,
+    BRIEFING_SYSTEM,
     COMPILER_SYSTEM,
+    PATCH_SYSTEM,
     AssembledDraft,
     Assessment,
+    Briefing,
     Criterion,
     DocumentContext,
+    DraftPatch,
     Instruction,
 )
 
@@ -74,6 +78,7 @@ class Completed(Settings):
     metrics: Metrics
     evaluation: dict[str, float] | Assessment | None
     document_context: DocumentContext | None = None
+    briefing: Briefing | None = None
     source_use: SourceUse | None = None
 
 
@@ -104,6 +109,7 @@ class Compiled:
     opening: str = ""
     document_context: DocumentContext | None = None
     inference: tuple[CallMetrics, ...] = ()
+    briefing: Briefing | None = None
 
 
 Compiler = Callable[[WritingRequest], Awaitable[str | Compiled]]
@@ -131,14 +137,27 @@ def compile_with(prompt: Prompt) -> Compiler:
     return compile_prompt
 
 
-def compile_with_instruction(instruction: Instruction) -> Compiler:
+def compile_with_instruction(instruction: Instruction, system: str) -> Compiler:
     async def compile_prompt(request: WritingRequest) -> Compiled:
-        document, metric = await instruction.ask(
-            COMPILER_SYSTEM, request.prompt, DocumentContext, "compile"
-        )
+        document, metric = await instruction.ask(system, request.prompt, DocumentContext, "compile")
         return Compiled(
             document.prefix(request.prompt), document.opening + "\n\n", document, (metric,)
         )
+
+    return compile_prompt
+
+
+def brief_with_instruction(prompt: Prompt, instruction: Instruction, system: str) -> Compiler:
+    template = Template(prompt.template)
+
+    async def compile_prompt(request: WritingRequest) -> Compiled:
+        briefing, metric = await instruction.ask(system, request.prompt, Briefing, "compile")
+        notes = "\n".join(f"- {note}" for note in briefing.notes)
+        brief = request.prompt
+        if notes:
+            brief += f"\n\nPrewriting notes (check against the brief above):\n{notes}"
+        prefix = template.substitute(brief=brief, opening=prompt.opening, example=prompt.example)
+        return Compiled(prefix, inference=(metric,), briefing=briefing)
 
     return compile_prompt
 
@@ -152,6 +171,16 @@ def edit_with_instruction(instruction: Instruction, system: str = ASSEMBLY_SYSTE
             "assemble",
         )
         return value.draft, metric
+
+    return edit
+
+
+def patch_with_instruction(instruction: Instruction, system: str = PATCH_SYSTEM) -> Editor:
+    async def edit(request: WritingRequest, draft: str) -> tuple[str, CallMetrics]:
+        patch, metric = await instruction.ask(
+            system, f"Brief\n\n{request.prompt}\n\nDraft\n\n{draft}", DraftPatch, "assemble"
+        )
+        return patch.apply(draft), metric
 
     return edit
 
@@ -415,6 +444,7 @@ class Pipeline:
             ),
             evaluation=evaluation,
             document_context=compiled.document_context,
+            briefing=compiled.briefing,
             source_use=document.source_use,
         )
 
@@ -447,11 +477,29 @@ def build_pipeline(
         if config.continuation_provider
         else generation_budget
     )
+    compiler = compile_with(config.prompt)
+    if bindings.compiler is not None:
+        if config.provider.mode == "chat":
+            compiler = brief_with_instruction(
+                config.prompt, bindings.compiler, config.compiler_system or BRIEFING_SYSTEM
+            )
+        else:
+            compiler = compile_with_instruction(
+                bindings.compiler, config.compiler_system or COMPILER_SYSTEM
+            )
+    edit = None
+    if bindings.assembler is not None:
+        if config.assembler_format == "patches":
+            edit = patch_with_instruction(
+                bindings.assembler, config.assembler_system or PATCH_SYSTEM
+            )
+        else:
+            edit = edit_with_instruction(
+                bindings.assembler, config.assembler_system or ASSEMBLY_SYSTEM
+            )
     return Pipeline(
         config=config,
-        compile=compile_with_instruction(bindings.compiler)
-        if bindings.compiler
-        else compile_with(config.prompt),
+        compile=compiler,
         generate=generate,
         continue_from=rolling(config.tail_chars, config.max_prompt_bytes, continuation_budget),
         assemble=str.strip if config.assembly == "strip" else identity,
@@ -461,9 +509,7 @@ def build_pipeline(
         continue_generate=bindings.continue_generate,
         generation_budget=generation_budget,
         continuation_budget=continuation_budget,
-        edit=edit_with_instruction(bindings.assembler, config.assembler_system or ASSEMBLY_SYSTEM)
-        if bindings.assembler
-        else None,
+        edit=edit,
     )
 
 

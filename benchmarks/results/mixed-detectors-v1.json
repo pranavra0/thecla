@@ -1,0 +1,480 @@
+{
+  "editlens": [
+    "pangram/editlens_roberta-large",
+    "f93e1ace74528cfb48f337ab2fe946fb71a728cb"
+  ],
+  "gpt2_detector": [
+    "openai-community/roberta-base-openai-detector",
+    "6cba99c003b711c7fe94f8a3aa2be35a792cb6fa"
+  ],
+  "cutoff": 0.5,
+  "input_hash": "9848987d6e4577812d61ac0d7e30254054f8ed4636968f59c1566ebe590baf07",
+  "eligible": 16,
+  "rows": [
+    {
+      "id": "historical-dickens",
+      "location": 0,
+      "seed": null,
+      "arm": "historical",
+      "sha256": "de88ed03d15253fe9e09e7d404cc6b7d1a18e679169f37e468e95ca15c14254f",
+      "editlens": 0.09069021791219711,
+      "score": 0.00042604925693012774
+    },
+    {
+      "id": "historical-dickens",
+      "location": 0,
+      "seed": null,
+      "arm": "historical-suffix",
+      "sha256": "5b8bbaca3c218025d92b0384142555c9aa917db727335cd3e0033b8fa25e658f",
+      "editlens": 0.041492562741041183,
+      "score": 0.055903658270835876
+    },
+    {
+      "id": "historical-dickens",
+      "location": 0,
+      "seed": 41,
+      "arm": "mixed",
+      "sha256": "1c3cb5d266fb405ad70f0ceff23236bd533453e0fd75d01c2afbca9328c45917",
+      "longest_reference_match_words": 3,
+      "editlens": 0.07156375795602798,
+      "score": 0.006074225064367056
+    },
+    {
+      "id": "historical-dickens",
+      "location": 0,
+      "seed": 41,
+      "arm": "model-suffix",
+      "sha256": "405c573e28cab937c9490a26011e36d5b206ed724157bca144c3830afd3b9c41",
+      "longest_reference_match_words": 3,
+      "editlens": 0.01528063602745533,
+      "score": 0.9624003767967224
+    },
+    {
+      "id": "historical-dickens",
+      "location": 0,
+      "seed": 42,
+      "arm": "mixed",
+      "sha256": "3de2f8987bc1c31527ccac992e8207965d348fac575665e10a1e3ebe2dceac3b",
+      "longest_reference_match_words": 2,
+      "editlens": 0.12043634057044983,
+      "score": 0.006632222328335047
+    },
+    {
+      "id": "historical-dickens",
+      "location": 0,
+      "seed": 42,
+      "arm": "model-suffix",
+      "sha256": "b2e5adfe6ad559c07ab9cf0d320c1b8042097c070ef4d1f4e5d56350d55b2df6",
+      "longest_reference_match_words": 2,
+      "editlens": 0.18269696831703186,
+      "score": 0.7607080340385437
+    },
+    {
+      "id": "historical-dickens",
+      "location": 1,
+      "seed": null,
+      "arm": "historical",
+      "sha256": "ce5aa42209c728b91b24d1a37a7161b458820d6e2b9c37de476e301a9b868d09",
+      "editlens": 0.05266246199607849,
+      "score": 0.028697624802589417
+    },
+    {
+      "id": "historical-dickens",
+      "location": 1,
+      "seed": null,
+      "arm": "historical-suffix",
+      "sha256": "cddc6d6f5f64e4fe1c6c5c7ee97b6c8448a0e4032aa399aef86f720036f40362",
+      "editlens": 0.02764154225587845,
+      "score": 0.0188901387155056
+    },
+    {
+      "id": "historical-dickens",
+      "location": 1,
+      "seed": 41,
+      "arm": "mixed",
+      "sha256": "2f46cb0e27d6090d15bb82ab0187e1f1c22d05d23fd6ebaba80a9ff357ecef77",
+      "longest_reference_match_words": 2,
+      "editlens": 0.011654789559543133,
+      "score": 0.022009722888469696
+    },
+    {
+      "id": "historical-dickens",
+      "location": 1,
+      "seed": 41,
+      "arm": "model-suffix",
+      "sha256": "be21eab6f24312c2bcefc01b3510adfe9a05394f6b2321229727cabda86c08e7",
+      "longest_reference_match_words": 2,
+      "editlens": 0.12413420528173447,
+      "score": 0.9993029832839966
+    },
+    {
+      "id": "historical-dickens",
+      "location": 1,
+      "seed": 42,
+      "arm": "mixed",
+      "sha256": "929350bbc46fbbfbb6310573f22f5ec95e045aa5924f689fc696ada1a8df29dc",
+      "longest_reference_match_words": 2,
+      "editlens": 0.14072027802467346,
+      "score": 0.4423236846923828
+    },
+    {
+      "id": "historical-dickens",
+      "location": 1,
+      "seed": 42,
+      "arm": "model-suffix",
+      "sha256": "5a74d36ab92ab76a1d2799223cfca57a7e00a67553057e0633995d3c4ad3ba5b",
+      "longest_reference_match_words": 2,
+      "editlens": 0.2315550297498703,
+      "score": 0.8149682283401489
+    },
+    {
+      "id": "historical-faraday",
+      "location": 0,
+      "seed": null,
+      "arm": "historical",
+      "sha256": "2765141c33612e595165bbaf2defbc03ec8a6c89a5e0641dea1a08986a316e9b",
+      "editlens": 0.007812810130417347,
+      "score": 0.010657678358256817
+    },
+    {
+      "id": "historical-faraday",
+      "location": 0,
+      "seed": null,
+      "arm": "historical-suffix",
+      "sha256": "a698a38b5b46ffafe336abf4e517d894bdc54c278c34731e6f69281cc54bc9c9",
+      "editlens": 0.017435843124985695,
+      "score": 0.18623027205467224
+    },
+    {
+      "id": "historical-faraday",
+      "location": 0,
+      "seed": 41,
+      "arm": "mixed",
+      "sha256": "d0d4e0c52c05a6f8dc9affde7b4833d369526a3082091de878559a92de0fa120",
+      "longest_reference_match_words": 2,
+      "editlens": 0.008131244219839573,
+      "score": 0.05024920031428337
+    },
+    {
+      "id": "historical-faraday",
+      "location": 0,
+      "seed": 41,
+      "arm": "model-suffix",
+      "sha256": "3e1b034f680d12438652916ead1267b3b24a559ca559460dac24353b83e65e3b",
+      "longest_reference_match_words": 2,
+      "editlens": 0.02254059538245201,
+      "score": 0.9720467329025269
+    },
+    {
+      "id": "historical-faraday",
+      "location": 0,
+      "seed": 42,
+      "arm": "mixed",
+      "sha256": "4ede1656c82c72634e53ac34770929d23c5707d0ed0130902d6dff26411da2c4",
+      "longest_reference_match_words": 2,
+      "editlens": 0.00829431414604187,
+      "score": 0.025528570637106895
+    },
+    {
+      "id": "historical-faraday",
+      "location": 0,
+      "seed": 42,
+      "arm": "model-suffix",
+      "sha256": "29fdf76ba8bc97daa54ec5b437947cd596011b38755f18fe6055cbf83df2fe9f",
+      "longest_reference_match_words": 2,
+      "editlens": 0.03462332487106323,
+      "score": 0.9565385580062866
+    },
+    {
+      "id": "historical-faraday",
+      "location": 1,
+      "seed": null,
+      "arm": "historical",
+      "sha256": "907f97a39c6a22eede33e6727b5426cd5e07f87eb4d0a33600d46c1c4ad41565",
+      "editlens": 0.009155499748885632,
+      "score": 0.05480862036347389
+    },
+    {
+      "id": "historical-faraday",
+      "location": 1,
+      "seed": null,
+      "arm": "historical-suffix",
+      "sha256": "a3ed83cfeb751796d0232bcedeffff0daa35414dd74a9001b0ad6b043953128d",
+      "editlens": 0.015257678925991058,
+      "score": 0.0019081860082224011
+    },
+    {
+      "id": "historical-faraday",
+      "location": 1,
+      "seed": 41,
+      "arm": "mixed",
+      "sha256": "8c94c82d88f7110a87b550a6a9afd94b9ac52c6bf104ae907d96060532c282ee",
+      "longest_reference_match_words": 2,
+      "editlens": 0.02451660856604576,
+      "score": 0.9994170665740967
+    },
+    {
+      "id": "historical-faraday",
+      "location": 1,
+      "seed": 41,
+      "arm": "model-suffix",
+      "sha256": "ad98cc3fae62593f92c9de5bcf8487a9c75b7640ba9d632200097edb10740b53",
+      "longest_reference_match_words": 2,
+      "editlens": 0.04191286116838455,
+      "score": 0.992283046245575
+    },
+    {
+      "id": "historical-faraday",
+      "location": 1,
+      "seed": 42,
+      "arm": "mixed",
+      "sha256": "616af9b50a21d0114a8b1acb26488360a230ba0fcd5a6fca14053b6527ab1710",
+      "longest_reference_match_words": 4,
+      "editlens": 0.03988170623779297,
+      "score": 0.9997226595878601
+    },
+    {
+      "id": "historical-faraday",
+      "location": 1,
+      "seed": 42,
+      "arm": "model-suffix",
+      "sha256": "034ff6bddfe329801528c9a3d8b5a9ceee6b4ed2614ea3591063f1746889873b",
+      "longest_reference_match_words": 4,
+      "editlens": 0.11655881255865097,
+      "score": 0.9959094524383545
+    },
+    {
+      "id": "historical-bly",
+      "location": 0,
+      "seed": null,
+      "arm": "historical",
+      "sha256": "cef472b1775a2a9ab6f9589999297fe639d7ae1cff5e8b2398925794392ff8d2",
+      "editlens": 0.013269681483507156,
+      "score": 0.00037413195241242647
+    },
+    {
+      "id": "historical-bly",
+      "location": 0,
+      "seed": null,
+      "arm": "historical-suffix",
+      "sha256": "0c907cc0a17ef377de522da9411f682bc39113bfecbfc08a457024e7dbe47b59",
+      "editlens": 0.017365586012601852,
+      "score": 0.3316528797149658
+    },
+    {
+      "id": "historical-bly",
+      "location": 0,
+      "seed": 41,
+      "arm": "mixed",
+      "sha256": "365ddf3035aeebd75494cf70df549457b6706e7d4b09d5daabcc8b74fb3e2483",
+      "longest_reference_match_words": 3,
+      "editlens": 0.01184199657291174,
+      "score": 0.08672137558460236
+    },
+    {
+      "id": "historical-bly",
+      "location": 0,
+      "seed": 41,
+      "arm": "model-suffix",
+      "sha256": "57afe45254107d953facc549daf695dcc83daf271d973c23d692c8354c904d32",
+      "longest_reference_match_words": 3,
+      "editlens": 0.0427851676940918,
+      "score": 0.9074968695640564
+    },
+    {
+      "id": "historical-bly",
+      "location": 0,
+      "seed": 42,
+      "arm": "mixed",
+      "sha256": "d498d04d1e9b8af3ef83b3665cfb1f75102ee964f72ad420bbd3b42ff8c00f8a",
+      "longest_reference_match_words": 2,
+      "editlens": 0.007692763581871986,
+      "score": 0.5197920203208923
+    },
+    {
+      "id": "historical-bly",
+      "location": 0,
+      "seed": 42,
+      "arm": "model-suffix",
+      "sha256": "7d3333b48bd18bc1b02a22510ebc97c51099158592274bd3df650b38ab5183b7",
+      "longest_reference_match_words": 2,
+      "editlens": 0.024346819147467613,
+      "score": 0.9162542223930359
+    },
+    {
+      "id": "historical-bly",
+      "location": 1,
+      "seed": null,
+      "arm": "historical",
+      "sha256": "f3c33e5e4f76eea975c0964518ef3aaa23a2dc2ce5a548b379a78aa80b043646",
+      "editlens": 0.033929161727428436,
+      "score": 0.031014619395136833
+    },
+    {
+      "id": "historical-bly",
+      "location": 1,
+      "seed": null,
+      "arm": "historical-suffix",
+      "sha256": "1873d7b405bca49e8eba08da617394a7b62297c0e084bda1569b9487c30fe829",
+      "editlens": 0.046284303069114685,
+      "score": 0.42711490392684937
+    },
+    {
+      "id": "historical-bly",
+      "location": 1,
+      "seed": 41,
+      "arm": "mixed",
+      "sha256": "232afd8c946bf36ceba9e3fc2b824a84436b8e33154a314baf06f24b76e164e0",
+      "longest_reference_match_words": 2,
+      "editlens": 0.036268897354602814,
+      "score": 0.9874265193939209
+    },
+    {
+      "id": "historical-bly",
+      "location": 1,
+      "seed": 41,
+      "arm": "model-suffix",
+      "sha256": "c6bdfac98ace81a76caa10e9f5b181a0075b9357fe49d29bfb8357eaf783e899",
+      "longest_reference_match_words": 2,
+      "editlens": 0.030260536819696426,
+      "score": 0.9903687834739685
+    },
+    {
+      "id": "historical-bly",
+      "location": 1,
+      "seed": 42,
+      "arm": "mixed",
+      "sha256": "e13b40be0f9606cbff394fb51853fa0eae95455c3bd2814c9eb70028c2514ea7",
+      "longest_reference_match_words": 2,
+      "editlens": 0.04547007381916046,
+      "score": 0.5681804418563843
+    },
+    {
+      "id": "historical-bly",
+      "location": 1,
+      "seed": 42,
+      "arm": "model-suffix",
+      "sha256": "d5571758a86e4b92ba52ce49afc16b495e2e7cfd18c2a69596dc5e53df1217b5",
+      "longest_reference_match_words": 2,
+      "editlens": 0.0793643370270729,
+      "score": 0.5445374250411987
+    },
+    {
+      "id": "historical-bush",
+      "location": 0,
+      "seed": null,
+      "arm": "historical",
+      "sha256": "f9ea175bec258bb7f9e1a13e5ac9e1d8748bd28a1bc46281d8a06a88054248a5",
+      "editlens": 0.01814105361700058,
+      "score": 0.0013458231696859002
+    },
+    {
+      "id": "historical-bush",
+      "location": 0,
+      "seed": null,
+      "arm": "historical-suffix",
+      "sha256": "eee026ed7a65f1090b4fc83e7b5d522546a8689b00ee4cf4bf44f8d33c1931e5",
+      "editlens": 0.05267498642206192,
+      "score": 0.056625060737133026
+    },
+    {
+      "id": "historical-bush",
+      "location": 0,
+      "seed": 41,
+      "arm": "mixed",
+      "sha256": "e6a27f1d4011c5f53f800983cfec5f6663712d5f7bc071cc9f1e59ecb1f5d237",
+      "longest_reference_match_words": 4,
+      "editlens": 0.058768123388290405,
+      "score": 0.922536313533783
+    },
+    {
+      "id": "historical-bush",
+      "location": 0,
+      "seed": 41,
+      "arm": "model-suffix",
+      "sha256": "df732ee0d6c38fae5fd6198db484d640a3e7c4d822232ec33ba6b6dee2a1fa0c",
+      "longest_reference_match_words": 4,
+      "editlens": 0.057168148458004,
+      "score": 0.99898761510849
+    },
+    {
+      "id": "historical-bush",
+      "location": 0,
+      "seed": 42,
+      "arm": "mixed",
+      "sha256": "3998169c308123cd1678cc07b959d2e3fc8fcf7320ec66ace975cec635962ff3",
+      "longest_reference_match_words": 2,
+      "editlens": 0.03490428999066353,
+      "score": 0.036628358066082
+    },
+    {
+      "id": "historical-bush",
+      "location": 0,
+      "seed": 42,
+      "arm": "model-suffix",
+      "sha256": "d9eeb30227caa643a3661e781c72ff7fbc9d8b3f20d30271ce8aa9c83c77b542",
+      "longest_reference_match_words": 2,
+      "editlens": 0.02525576390326023,
+      "score": 0.33157485723495483
+    },
+    {
+      "id": "historical-bush",
+      "location": 1,
+      "seed": null,
+      "arm": "historical",
+      "sha256": "11f0fd20bf2c444c4d77d357dbff7d638bf4477e9c91233c8d9d0f35f7627878",
+      "editlens": 0.025249432772397995,
+      "score": 0.00024893993395380676
+    },
+    {
+      "id": "historical-bush",
+      "location": 1,
+      "seed": null,
+      "arm": "historical-suffix",
+      "sha256": "11d384e8e167c971567b21fe70135550d5a06d4e17013f721f371e6a8edbc886",
+      "editlens": 0.11974958330392838,
+      "score": 0.007894276641309261
+    },
+    {
+      "id": "historical-bush",
+      "location": 1,
+      "seed": 41,
+      "arm": "mixed",
+      "sha256": "4cd8f6f41fa9c3c71719368ede7e26dfbce0ff12da749f6f0597eb915d793357",
+      "longest_reference_match_words": 2,
+      "editlens": 0.015346341766417027,
+      "score": 0.025285989046096802
+    },
+    {
+      "id": "historical-bush",
+      "location": 1,
+      "seed": 41,
+      "arm": "model-suffix",
+      "sha256": "5fea0be3a3384aa5142da1464555dfd9e8b147da7bbed18cafaec78c6ad8072b",
+      "longest_reference_match_words": 2,
+      "editlens": 0.017533473670482635,
+      "score": 0.9935051202774048
+    },
+    {
+      "id": "historical-bush",
+      "location": 1,
+      "seed": 42,
+      "arm": "mixed",
+      "sha256": "768fb63033f93765a495be1bb3d3a330f8e42a87c11e3b8a6b7b1d9344568437",
+      "longest_reference_match_words": 3,
+      "editlens": 0.021847622469067574,
+      "score": 0.4530647397041321
+    },
+    {
+      "id": "historical-bush",
+      "location": 1,
+      "seed": 42,
+      "arm": "model-suffix",
+      "sha256": "a60f350a03fe327b3b3c6acf488efbec08d6ed7f2474bb8d44b10cfef474a306",
+      "longest_reference_match_words": 3,
+      "editlens": 0.05256971716880798,
+      "score": 0.9962884187698364
+    }
+  ],
+  "seconds": 67.26373837300343
+}

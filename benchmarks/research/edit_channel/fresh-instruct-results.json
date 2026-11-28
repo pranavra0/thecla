@@ -1,0 +1,2555 @@
+{
+  "model_command": [
+    "benchmarks/research/bridge/run-scorer.sh",
+    "benchmark-runs/models/qwen3-8b-instruct.gguf"
+  ],
+  "margin_nats": 3.0,
+  "pairs": [
+    [
+      "is",
+      "are"
+    ],
+    [
+      "was",
+      "were"
+    ],
+    [
+      "has",
+      "have"
+    ],
+    [
+      "does",
+      "do"
+    ],
+    [
+      "goes",
+      "go"
+    ],
+    [
+      "then",
+      "than"
+    ],
+    [
+      "its",
+      "it's"
+    ],
+    [
+      "your",
+      "you're"
+    ],
+    [
+      "their",
+      "there"
+    ],
+    [
+      "affect",
+      "effect"
+    ],
+    [
+      "too",
+      "to"
+    ]
+  ],
+  "source_hash": "2bde3fd91b6d1178ea3a5422585a286f27a61c7b5d4f3302e35b2801a3ac9175",
+  "records": 240,
+  "compute": {
+    "prefix_tokens": 3628,
+    "scored_tokens": 910,
+    "seconds": 8.146314899999998
+  },
+  "observations": [
+    {
+      "case": "weather-column",
+      "mode": "left-only",
+      "defects": 2,
+      "reachable": 2,
+      "correct": 2,
+      "other": 0,
+      "edits": [
+        {
+          "start": 18,
+          "end": 22,
+          "old": "have",
+          "new": "has",
+          "gain": 3.598180000000001,
+          "target": true
+        },
+        {
+          "start": 74,
+          "end": 77,
+          "old": "has",
+          "new": "have",
+          "gain": 5.4836100000000005,
+          "target": true
+        }
+      ],
+      "text": "A belt of showers has moved out to sea. The two gauges nearest the water have each recorded less rain than the gauge at the school.",
+      "proposals": 4
+    },
+    {
+      "case": "weather-column",
+      "mode": "with-right",
+      "defects": 2,
+      "reachable": 2,
+      "correct": 2,
+      "other": 0,
+      "edits": [
+        {
+          "start": 18,
+          "end": 22,
+          "old": "have",
+          "new": "has",
+          "gain": 3.344100000000001,
+          "target": true
+        },
+        {
+          "start": 74,
+          "end": 77,
+          "old": "has",
+          "new": "have",
+          "gain": 7.5955999999999975,
+          "target": true
+        }
+      ],
+      "text": "A belt of showers has moved out to sea. The two gauges nearest the water have each recorded less rain than the gauge at the school.",
+      "proposals": 4
+    },
+    {
+      "case": "weather-column-clean",
+      "mode": "left-only",
+      "defects": 0,
+      "reachable": 0,
+      "correct": 0,
+      "other": 0,
+      "edits": [],
+      "text": "A belt of showers has moved out to sea. The two gauges nearest the water have each recorded less rain than the gauge at the school.",
+      "proposals": 4
+    },
+    {
+      "case": "weather-column-clean",
+      "mode": "with-right",
+      "defects": 0,
+      "reachable": 0,
+      "correct": 0,
+      "other": 0,
+      "edits": [],
+      "text": "A belt of showers has moved out to sea. The two gauges nearest the water have each recorded less rain than the gauge at the school.",
+      "proposals": 4
+    },
+    {
+      "case": "letterpress",
+      "mode": "left-only",
+      "defects": 2,
+      "reachable": 1,
+      "correct": 1,
+      "other": 0,
+      "edits": [
+        {
+          "start": 27,
+          "end": 30,
+          "old": "are",
+          "new": "is",
+          "gain": 4.589449999999999,
+          "target": true
+        }
+      ],
+      "text": "The first thing you notice is the smell. The men by the window do their best to work through it. Your asked to leave by the side door.",
+      "proposals": 6
+    },
+    {
+      "case": "letterpress",
+      "mode": "with-right",
+      "defects": 2,
+      "reachable": 1,
+      "correct": 1,
+      "other": 0,
+      "edits": [
+        {
+          "start": 27,
+          "end": 30,
+          "old": "are",
+          "new": "is",
+          "gain": 11.357899999999997,
+          "target": true
+        }
+      ],
+      "text": "The first thing you notice is the smell. The men by the window do their best to work through it. Your asked to leave by the side door.",
+      "proposals": 6
+    },
+    {
+      "case": "letterpress-clean",
+      "mode": "left-only",
+      "defects": 0,
+      "reachable": 0,
+      "correct": 0,
+      "other": 0,
+      "edits": [],
+      "text": "The first thing you notice is the smell. The men by the window do their best to work through it. You're asked to leave by the side door.",
+      "proposals": 5
+    },
+    {
+      "case": "letterpress-clean",
+      "mode": "with-right",
+      "defects": 0,
+      "reachable": 0,
+      "correct": 0,
+      "other": 0,
+      "edits": [],
+      "text": "The first thing you notice is the smell. The men by the window do their best to work through it. You're asked to leave by the side door.",
+      "proposals": 5
+    },
+    {
+      "case": "methods",
+      "mode": "left-only",
+      "defects": 2,
+      "reachable": 2,
+      "correct": 2,
+      "other": 0,
+      "edits": [
+        {
+          "start": 24,
+          "end": 30,
+          "old": "affect",
+          "new": "effect",
+          "gain": 5.373783,
+          "target": true
+        },
+        {
+          "start": 68,
+          "end": 73,
+          "old": "there",
+          "new": "their",
+          "gain": 6.299249999999999,
+          "target": true
+        }
+      ],
+      "text": "The evening dose had no effect on the reading. Two readers recorded their estimates before the sheet was turned over.",
+      "proposals": 3
+    },
+    {
+      "case": "methods",
+      "mode": "with-right",
+      "defects": 2,
+      "reachable": 2,
+      "correct": 2,
+      "other": 0,
+      "edits": [
+        {
+          "start": 24,
+          "end": 30,
+          "old": "affect",
+          "new": "effect",
+          "gain": 4.835199999999997,
+          "target": true
+        },
+        {
+          "start": 68,
+          "end": 73,
+          "old": "there",
+          "new": "their",
+          "gain": 9.3643,
+          "target": true
+        }
+      ],
+      "text": "The evening dose had no effect on the reading. Two readers recorded their estimates before the sheet was turned over.",
+      "proposals": 3
+    },
+    {
+      "case": "methods-clean",
+      "mode": "left-only",
+      "defects": 0,
+      "reachable": 0,
+      "correct": 0,
+      "other": 0,
+      "edits": [],
+      "text": "The evening dose had no effect on the reading. Two readers recorded their estimates before the sheet was turned over.",
+      "proposals": 3
+    },
+    {
+      "case": "methods-clean",
+      "mode": "with-right",
+      "defects": 0,
+      "reachable": 0,
+      "correct": 0,
+      "other": 0,
+      "edits": [],
+      "text": "The evening dose had no effect on the reading. Two readers recorded their estimates before the sheet was turned over.",
+      "proposals": 3
+    },
+    {
+      "case": "script",
+      "mode": "left-only",
+      "defects": 2,
+      "reachable": 1,
+      "correct": 1,
+      "other": 0,
+      "edits": [
+        {
+          "start": 30,
+          "end": 34,
+          "old": "goes",
+          "new": "go",
+          "gain": 5.43821,
+          "target": true
+        }
+      ],
+      "text": "In the last scene the sisters go down to the stream. Only one returns, carrying a shoe. Its the shoe we saw drying above the stove.",
+      "proposals": 3
+    },
+    {
+      "case": "script",
+      "mode": "with-right",
+      "defects": 2,
+      "reachable": 1,
+      "correct": 1,
+      "other": 0,
+      "edits": [
+        {
+          "start": 30,
+          "end": 34,
+          "old": "goes",
+          "new": "go",
+          "gain": 5.659800000000001,
+          "target": true
+        }
+      ],
+      "text": "In the last scene the sisters go down to the stream. Only one returns, carrying a shoe. Its the shoe we saw drying above the stove.",
+      "proposals": 3
+    },
+    {
+      "case": "script-clean",
+      "mode": "left-only",
+      "defects": 0,
+      "reachable": 0,
+      "correct": 0,
+      "other": 0,
+      "edits": [],
+      "text": "In the last scene the sisters go down to the stream. Only one returns, carrying a shoe. It's the shoe we saw drying above the stove.",
+      "proposals": 2
+    },
+    {
+      "case": "script-clean",
+      "mode": "with-right",
+      "defects": 0,
+      "reachable": 0,
+      "correct": 0,
+      "other": 0,
+      "edits": [],
+      "text": "In the last scene the sisters go down to the stream. Only one returns, carrying a shoe. It's the shoe we saw drying above the stove.",
+      "proposals": 2
+    },
+    {
+      "case": "permit",
+      "mode": "left-only",
+      "defects": 1,
+      "reachable": 1,
+      "correct": 0,
+      "other": 0,
+      "edits": [],
+      "text": "A list of rooms are attached to the permit. Where a room has two doors, the arrow on the drawing indicates which one is to be locked.",
+      "proposals": 5
+    },
+    {
+      "case": "permit",
+      "mode": "with-right",
+      "defects": 1,
+      "reachable": 1,
+      "correct": 1,
+      "other": 0,
+      "edits": [
+        {
+          "start": 16,
+          "end": 19,
+          "old": "are",
+          "new": "is",
+          "gain": 3.0208999999999975,
+          "target": true
+        }
+      ],
+      "text": "A list of rooms is attached to the permit. Where a room has two doors, the arrow on the drawing indicates which one is to be locked.",
+      "proposals": 5
+    },
+    {
+      "case": "permit-clean",
+      "mode": "left-only",
+      "defects": 0,
+      "reachable": 0,
+      "correct": 0,
+      "other": 0,
+      "edits": [],
+      "text": "A list of rooms is attached to the permit. Where a room has two doors, the arrow on the drawing indicates which one is to be locked.",
+      "proposals": 5
+    },
+    {
+      "case": "permit-clean",
+      "mode": "with-right",
+      "defects": 0,
+      "reachable": 0,
+      "correct": 0,
+      "other": 0,
+      "edits": [],
+      "text": "A list of rooms is attached to the permit. Where a room has two doors, the arrow on the drawing indicates which one is to be locked.",
+      "proposals": 5
+    },
+    {
+      "case": "postcard",
+      "mode": "left-only",
+      "defects": 2,
+      "reachable": 2,
+      "correct": 1,
+      "other": 0,
+      "edits": [
+        {
+          "start": 18,
+          "end": 22,
+          "old": "then",
+          "new": "than",
+          "gain": 6.099899000000001,
+          "target": true
+        }
+      ],
+      "text": "We walked farther than I remembered. By the time we saw the cottage its windows were dark. I was to tired to look for the spare key.",
+      "proposals": 6
+    },
+    {
+      "case": "postcard",
+      "mode": "with-right",
+      "defects": 2,
+      "reachable": 2,
+      "correct": 2,
+      "other": 0,
+      "edits": [
+        {
+          "start": 18,
+          "end": 22,
+          "old": "then",
+          "new": "than",
+          "gain": 7.854500000000002,
+          "target": true
+        },
+        {
+          "start": 97,
+          "end": 99,
+          "old": "to",
+          "new": "too",
+          "gain": 9.445100000000002,
+          "target": true
+        }
+      ],
+      "text": "We walked farther than I remembered. By the time we saw the cottage its windows were dark. I was too tired to look for the spare key.",
+      "proposals": 6
+    },
+    {
+      "case": "postcard-clean",
+      "mode": "left-only",
+      "defects": 0,
+      "reachable": 0,
+      "correct": 0,
+      "other": 0,
+      "edits": [],
+      "text": "We walked farther than I remembered. By the time we saw the cottage its windows were dark. I was too tired to look for the spare key.",
+      "proposals": 6
+    },
+    {
+      "case": "postcard-clean",
+      "mode": "with-right",
+      "defects": 0,
+      "reachable": 0,
+      "correct": 0,
+      "other": 0,
+      "edits": [],
+      "text": "We walked farther than I remembered. By the time we saw the cottage its windows were dark. I was too tired to look for the spare key.",
+      "proposals": 6
+    },
+    {
+      "case": "index",
+      "mode": "left-only",
+      "defects": 0,
+      "reachable": 0,
+      "correct": 0,
+      "other": 1,
+      "edits": [
+        {
+          "start": 117,
+          "end": 120,
+          "old": "was",
+          "new": "were",
+          "gain": 6.45552,
+          "target": false
+        }
+      ],
+      "text": "The indexer copied this sentence exactly as printed in the letter. On page six the child wrote, “Yesterday the birds were louder.” The error identifies the earlier printing.",
+      "proposals": 1
+    },
+    {
+      "case": "index",
+      "mode": "with-right",
+      "defects": 0,
+      "reachable": 0,
+      "correct": 0,
+      "other": 1,
+      "edits": [
+        {
+          "start": 117,
+          "end": 120,
+          "old": "was",
+          "new": "were",
+          "gain": 3.6469999999999985,
+          "target": false
+        }
+      ],
+      "text": "The indexer copied this sentence exactly as printed in the letter. On page six the child wrote, “Yesterday the birds were louder.” The error identifies the earlier printing.",
+      "proposals": 1
+    },
+    {
+      "case": "stage-voice",
+      "mode": "left-only",
+      "defects": 0,
+      "reachable": 0,
+      "correct": 0,
+      "other": 1,
+      "edits": [
+        {
+          "start": 50,
+          "end": 52,
+          "old": "is",
+          "new": "are",
+          "gain": 4.58902,
+          "target": false
+        }
+      ],
+      "text": "Mick says it the same way every night. “The boats are late,” he tells the empty quay. When somebody tried to correct his line the old actor put his coat on and went home.",
+      "proposals": 2
+    },
+    {
+      "case": "stage-voice",
+      "mode": "with-right",
+      "defects": 0,
+      "reachable": 0,
+      "correct": 0,
+      "other": 1,
+      "edits": [
+        {
+          "start": 50,
+          "end": 52,
+          "old": "is",
+          "new": "are",
+          "gain": 4.006499999999999,
+          "target": false
+        }
+      ],
+      "text": "Mick says it the same way every night. “The boats are late,” he tells the empty quay. When somebody tried to correct his line the old actor put his coat on and went home.",
+      "proposals": 2
+    },
+    {
+      "case": "clinical",
+      "mode": "left-only",
+      "defects": 0,
+      "reachable": 0,
+      "correct": 0,
+      "other": 2,
+      "edits": [
+        {
+          "start": 4,
+          "end": 10,
+          "old": "affect",
+          "new": "effect",
+          "gain": 4.23658,
+          "target": false
+        },
+        {
+          "start": 108,
+          "end": 114,
+          "old": "effect",
+          "new": "affect",
+          "gain": 3.8379299999999996,
+          "target": false
+        }
+      ],
+      "text": "Her effect was flat. The departure did little to affect the mood on the ward. The relief nurse knows how to affect a change without waking the other patients.",
+      "proposals": 6
+    },
+    {
+      "case": "clinical",
+      "mode": "with-right",
+      "defects": 0,
+      "reachable": 0,
+      "correct": 0,
+      "other": 1,
+      "edits": [
+        {
+          "start": 4,
+          "end": 10,
+          "old": "affect",
+          "new": "effect",
+          "gain": 4.3751999999999995,
+          "target": false
+        }
+      ],
+      "text": "Her effect was flat. The departure did little to affect the mood on the ward. The relief nurse knows how to effect a change without waking the other patients.",
+      "proposals": 6
+    },
+    {
+      "case": "subjunctive",
+      "mode": "left-only",
+      "defects": 0,
+      "reachable": 0,
+      "correct": 0,
+      "other": 1,
+      "edits": [
+        {
+          "start": 13,
+          "end": 17,
+          "old": "were",
+          "new": "was",
+          "gain": 3.50859,
+          "target": false
+        }
+      ],
+      "text": "If the watch was mine I would wear it. Its hands go round, and the little bird does sing, but neither of us has the key.",
+      "proposals": 5
+    },
+    {
+      "case": "subjunctive",
+      "mode": "with-right",
+      "defects": 0,
+      "reachable": 0,
+      "correct": 0,
+      "other": 1,
+      "edits": [
+        {
+          "start": 13,
+          "end": 17,
+          "old": "were",
+          "new": "was",
+          "gain": 8.752000000000002,
+          "target": false
+        }
+      ],
+      "text": "If the watch was mine I would wear it. Its hands go round, and the little bird does sing, but neither of us has the key.",
+      "proposals": 5
+    }
+  ],
+  "scores": [
+    {
+      "prefix": "A belt of showers",
+      "suffix": " have",
+      "logp": -8.15412,
+      "prefix_tokens": 4,
+      "scored_tokens": 1,
+      "seconds": 0.165409
+    },
+    {
+      "prefix": "A belt of showers",
+      "suffix": " have moved out to sea. The",
+      "logp": -28.8934,
+      "prefix_tokens": 4,
+      "scored_tokens": 7,
+      "seconds": 0.0832041
+    },
+    {
+      "prefix": "A belt of showers",
+      "suffix": " has",
+      "logp": -4.55594,
+      "prefix_tokens": 4,
+      "scored_tokens": 1,
+      "seconds": 0.0457603
+    },
+    {
+      "prefix": "A belt of showers",
+      "suffix": " has moved out to sea. The",
+      "logp": -25.5493,
+      "prefix_tokens": 4,
+      "scored_tokens": 7,
+      "seconds": 0.0566523
+    },
+    {
+      "prefix": "A belt of showers have moved out",
+      "suffix": " to",
+      "logp": -6.1971,
+      "prefix_tokens": 7,
+      "scored_tokens": 1,
+      "seconds": 0.0507686
+    },
+    {
+      "prefix": "A belt of showers have moved out",
+      "suffix": " to sea. The two gauges nearest",
+      "logp": -40.3108,
+      "prefix_tokens": 7,
+      "scored_tokens": 8,
+      "seconds": 0.0477144
+    },
+    {
+      "prefix": "A belt of showers have moved out",
+      "suffix": " too",
+      "logp": -13.8615,
+      "prefix_tokens": 7,
+      "scored_tokens": 1,
+      "seconds": 0.0287719
+    },
+    {
+      "prefix": "A belt of showers have moved out",
+      "suffix": " too sea. The two gauges nearest",
+      "logp": -55.516,
+      "prefix_tokens": 7,
+      "scored_tokens": 8,
+      "seconds": 0.0388873
+    },
+    {
+      "prefix": "A belt of showers have moved out to sea. The two gauges nearest the water",
+      "suffix": " has",
+      "logp": -7.69252,
+      "prefix_tokens": 17,
+      "scored_tokens": 1,
+      "seconds": 0.0240758
+    },
+    {
+      "prefix": "A belt of showers have moved out to sea. The two gauges nearest the water",
+      "suffix": " has each recorded less rain than",
+      "logp": -27.0556,
+      "prefix_tokens": 17,
+      "scored_tokens": 6,
+      "seconds": 0.0340321
+    },
+    {
+      "prefix": "A belt of showers have moved out to sea. The two gauges nearest the water",
+      "suffix": " have",
+      "logp": -2.20891,
+      "prefix_tokens": 17,
+      "scored_tokens": 1,
+      "seconds": 0.02261
+    },
+    {
+      "prefix": "A belt of showers have moved out to sea. The two gauges nearest the water",
+      "suffix": " have each recorded less rain than",
+      "logp": -19.46,
+      "prefix_tokens": 17,
+      "scored_tokens": 6,
+      "seconds": 0.0329443
+    },
+    {
+      "prefix": "A belt of showers have moved out to sea. The two gauges nearest the water has each recorded less rain",
+      "suffix": " than",
+      "logp": -0.749704,
+      "prefix_tokens": 22,
+      "scored_tokens": 1,
+      "seconds": 0.0261668
+    },
+    {
+      "prefix": "A belt of showers have moved out to sea. The two gauges nearest the water has each recorded less rain",
+      "suffix": " than the gauge at the school.",
+      "logp": -15.6682,
+      "prefix_tokens": 22,
+      "scored_tokens": 7,
+      "seconds": 0.0728948
+    },
+    {
+      "prefix": "A belt of showers have moved out to sea. The two gauges nearest the water has each recorded less rain",
+      "suffix": " then",
+      "logp": -4.83116,
+      "prefix_tokens": 22,
+      "scored_tokens": 1,
+      "seconds": 0.0260001
+    },
+    {
+      "prefix": "A belt of showers have moved out to sea. The two gauges nearest the water has each recorded less rain",
+      "suffix": " then the gauge at the school.",
+      "logp": -20.2068,
+      "prefix_tokens": 22,
+      "scored_tokens": 7,
+      "seconds": 0.0402563
+    },
+    {
+      "prefix": "A belt of showers has moved out",
+      "suffix": " to",
+      "logp": -6.71654,
+      "prefix_tokens": 7,
+      "scored_tokens": 1,
+      "seconds": 0.0235148
+    },
+    {
+      "prefix": "A belt of showers has moved out",
+      "suffix": " to sea. The two gauges nearest",
+      "logp": -40.1361,
+      "prefix_tokens": 7,
+      "scored_tokens": 8,
+      "seconds": 0.0385646
+    },
+    {
+      "prefix": "A belt of showers has moved out",
+      "suffix": " too",
+      "logp": -14.4525,
+      "prefix_tokens": 7,
+      "scored_tokens": 1,
+      "seconds": 0.0208711
+    },
+    {
+      "prefix": "A belt of showers has moved out",
+      "suffix": " too sea. The two gauges nearest",
+      "logp": -55.7637,
+      "prefix_tokens": 7,
+      "scored_tokens": 8,
+      "seconds": 0.0361015
+    },
+    {
+      "prefix": "A belt of showers has moved out to sea. The two gauges nearest the water",
+      "suffix": " have",
+      "logp": -2.50979,
+      "prefix_tokens": 17,
+      "scored_tokens": 1,
+      "seconds": 0.0234579
+    },
+    {
+      "prefix": "A belt of showers has moved out to sea. The two gauges nearest the water",
+      "suffix": " have each recorded less rain than",
+      "logp": -19.5778,
+      "prefix_tokens": 17,
+      "scored_tokens": 6,
+      "seconds": 0.0362821
+    },
+    {
+      "prefix": "A belt of showers has moved out to sea. The two gauges nearest the water",
+      "suffix": " has",
+      "logp": -8.39767,
+      "prefix_tokens": 17,
+      "scored_tokens": 1,
+      "seconds": 0.025197
+    },
+    {
+      "prefix": "A belt of showers has moved out to sea. The two gauges nearest the water",
+      "suffix": " has each recorded less rain than",
+      "logp": -27.7228,
+      "prefix_tokens": 17,
+      "scored_tokens": 6,
+      "seconds": 0.0433119
+    },
+    {
+      "prefix": "A belt of showers has moved out to sea. The two gauges nearest the water have each recorded less rain",
+      "suffix": " than",
+      "logp": -0.666779,
+      "prefix_tokens": 22,
+      "scored_tokens": 1,
+      "seconds": 0.0264574
+    },
+    {
+      "prefix": "A belt of showers has moved out to sea. The two gauges nearest the water have each recorded less rain",
+      "suffix": " than the gauge at the school.",
+      "logp": -16.6445,
+      "prefix_tokens": 22,
+      "scored_tokens": 7,
+      "seconds": 0.0518037
+    },
+    {
+      "prefix": "A belt of showers has moved out to sea. The two gauges nearest the water have each recorded less rain",
+      "suffix": " then",
+      "logp": -6.39334,
+      "prefix_tokens": 22,
+      "scored_tokens": 1,
+      "seconds": 0.0264613
+    },
+    {
+      "prefix": "A belt of showers has moved out to sea. The two gauges nearest the water have each recorded less rain",
+      "suffix": " then the gauge at the school.",
+      "logp": -22.4195,
+      "prefix_tokens": 22,
+      "scored_tokens": 7,
+      "seconds": 0.050119
+    },
+    {
+      "prefix": "The first thing you notice",
+      "suffix": " are",
+      "logp": -5.59038,
+      "prefix_tokens": 5,
+      "scored_tokens": 1,
+      "seconds": 0.0231597
+    },
+    {
+      "prefix": "The first thing you notice",
+      "suffix": " are the smell. The men by",
+      "logp": -38.6095,
+      "prefix_tokens": 5,
+      "scored_tokens": 7,
+      "seconds": 0.0345867
+    },
+    {
+      "prefix": "The first thing you notice",
+      "suffix": " is",
+      "logp": -1.00093,
+      "prefix_tokens": 5,
+      "scored_tokens": 1,
+      "seconds": 0.0236044
+    },
+    {
+      "prefix": "The first thing you notice",
+      "suffix": " is the smell. The men by",
+      "logp": -27.2516,
+      "prefix_tokens": 5,
+      "scored_tokens": 7,
+      "seconds": 0.0389219
+    },
+    {
+      "prefix": "The first thing you notice are the smell. The men by the window",
+      "suffix": " do",
+      "logp": -5.78088,
+      "prefix_tokens": 14,
+      "scored_tokens": 1,
+      "seconds": 0.0298929
+    },
+    {
+      "prefix": "The first thing you notice are the smell. The men by the window",
+      "suffix": " do their best to work through",
+      "logp": -19.4026,
+      "prefix_tokens": 14,
+      "scored_tokens": 6,
+      "seconds": 0.0417397
+    },
+    {
+      "prefix": "The first thing you notice are the smell. The men by the window",
+      "suffix": " does",
+      "logp": -10.8699,
+      "prefix_tokens": 14,
+      "scored_tokens": 1,
+      "seconds": 0.0308163
+    },
+    {
+      "prefix": "The first thing you notice are the smell. The men by the window",
+      "suffix": " does their best to work through",
+      "logp": -28.4354,
+      "prefix_tokens": 14,
+      "scored_tokens": 6,
+      "seconds": 0.0367665
+    },
+    {
+      "prefix": "The first thing you notice are the smell. The men by the window do",
+      "suffix": " their",
+      "logp": -3.28882,
+      "prefix_tokens": 15,
+      "scored_tokens": 1,
+      "seconds": 0.0229338
+    },
+    {
+      "prefix": "The first thing you notice are the smell. The men by the window do",
+      "suffix": " their best to work through it.",
+      "logp": -19.7849,
+      "prefix_tokens": 15,
+      "scored_tokens": 7,
+      "seconds": 0.0354603
+    },
+    {
+      "prefix": "The first thing you notice are the smell. The men by the window do",
+      "suffix": " there",
+      "logp": -10.1967,
+      "prefix_tokens": 15,
+      "scored_tokens": 1,
+      "seconds": 0.0238025
+    },
+    {
+      "prefix": "The first thing you notice are the smell. The men by the window do",
+      "suffix": " there best to work through it.",
+      "logp": -29.2293,
+      "prefix_tokens": 15,
+      "scored_tokens": 7,
+      "seconds": 0.0363605
+    },
+    {
+      "prefix": "The first thing you notice are the smell. The men by the window do their best",
+      "suffix": " to",
+      "logp": -0.0603333,
+      "prefix_tokens": 17,
+      "scored_tokens": 1,
+      "seconds": 0.0438419
+    },
+    {
+      "prefix": "The first thing you notice are the smell. The men by the window do their best",
+      "suffix": " to work through it. Your asked",
+      "logp": -36.1335,
+      "prefix_tokens": 17,
+      "scored_tokens": 7,
+      "seconds": 0.033946
+    },
+    {
+      "prefix": "The first thing you notice are the smell. The men by the window do their best",
+      "suffix": " too",
+      "logp": -12.3145,
+      "prefix_tokens": 17,
+      "scored_tokens": 1,
+      "seconds": 0.0250973
+    },
+    {
+      "prefix": "The first thing you notice are the smell. The men by the window do their best",
+      "suffix": " too work through it. Your asked",
+      "logp": -44.6809,
+      "prefix_tokens": 17,
+      "scored_tokens": 7,
+      "seconds": 0.0379649
+    },
+    {
+      "prefix": "The first thing you notice are the smell. The men by the window do their best to work through it.",
+      "suffix": " Your",
+      "logp": -7.26488,
+      "prefix_tokens": 22,
+      "scored_tokens": 1,
+      "seconds": 0.0262305
+    },
+    {
+      "prefix": "The first thing you notice are the smell. The men by the window do their best to work through it.",
+      "suffix": " Your asked to leave by the",
+      "logp": -31.2436,
+      "prefix_tokens": 22,
+      "scored_tokens": 6,
+      "seconds": 0.0434899
+    },
+    {
+      "prefix": "The first thing you notice are the smell. The men by the window do their best to work through it.",
+      "suffix": " You'Re",
+      "logp": -18.6308,
+      "prefix_tokens": 22,
+      "scored_tokens": 2,
+      "seconds": 0.0266514
+    },
+    {
+      "prefix": "The first thing you notice are the smell. The men by the window do their best to work through it.",
+      "suffix": " You'Re asked to leave by the",
+      "logp": -33.7346,
+      "prefix_tokens": 22,
+      "scored_tokens": 7,
+      "seconds": 0.0426382
+    },
+    {
+      "prefix": "The first thing you notice are the smell. The men by the window do their best to work through it. Your asked",
+      "suffix": " to",
+      "logp": -0.948789,
+      "prefix_tokens": 24,
+      "scored_tokens": 1,
+      "seconds": 0.0273469
+    },
+    {
+      "prefix": "The first thing you notice are the smell. The men by the window do their best to work through it. Your asked",
+      "suffix": " to leave by the side door.",
+      "logp": -17.9456,
+      "prefix_tokens": 24,
+      "scored_tokens": 7,
+      "seconds": 0.0421206
+    },
+    {
+      "prefix": "The first thing you notice are the smell. The men by the window do their best to work through it. Your asked",
+      "suffix": " too",
+      "logp": -8.54626,
+      "prefix_tokens": 24,
+      "scored_tokens": 1,
+      "seconds": 0.0254463
+    },
+    {
+      "prefix": "The first thing you notice are the smell. The men by the window do their best to work through it. Your asked",
+      "suffix": " too leave by the side door.",
+      "logp": -29.2193,
+      "prefix_tokens": 24,
+      "scored_tokens": 7,
+      "seconds": 0.0433366
+    },
+    {
+      "prefix": "The first thing you notice is the smell. The men by the window",
+      "suffix": " do",
+      "logp": -5.83086,
+      "prefix_tokens": 14,
+      "scored_tokens": 1,
+      "seconds": 0.0245274
+    },
+    {
+      "prefix": "The first thing you notice is the smell. The men by the window",
+      "suffix": " do their best to work through",
+      "logp": -20.1724,
+      "prefix_tokens": 14,
+      "scored_tokens": 6,
+      "seconds": 0.0339146
+    },
+    {
+      "prefix": "The first thing you notice is the smell. The men by the window",
+      "suffix": " does",
+      "logp": -11.7894,
+      "prefix_tokens": 14,
+      "scored_tokens": 1,
+      "seconds": 0.0243864
+    },
+    {
+      "prefix": "The first thing you notice is the smell. The men by the window",
+      "suffix": " does their best to work through",
+      "logp": -29.639,
+      "prefix_tokens": 14,
+      "scored_tokens": 6,
+      "seconds": 0.0341069
+    },
+    {
+      "prefix": "The first thing you notice is the smell. The men by the window do",
+      "suffix": " their",
+      "logp": -4.13658,
+      "prefix_tokens": 15,
+      "scored_tokens": 1,
+      "seconds": 0.0238142
+    },
+    {
+      "prefix": "The first thing you notice is the smell. The men by the window do",
+      "suffix": " their best to work through it.",
+      "logp": -20.3247,
+      "prefix_tokens": 15,
+      "scored_tokens": 7,
+      "seconds": 0.0354359
+    },
+    {
+      "prefix": "The first thing you notice is the smell. The men by the window do",
+      "suffix": " there",
+      "logp": -12.015,
+      "prefix_tokens": 15,
+      "scored_tokens": 1,
+      "seconds": 0.0240227
+    },
+    {
+      "prefix": "The first thing you notice is the smell. The men by the window do",
+      "suffix": " there best to work through it.",
+      "logp": -30.9104,
+      "prefix_tokens": 15,
+      "scored_tokens": 7,
+      "seconds": 0.0338111
+    },
+    {
+      "prefix": "The first thing you notice is the smell. The men by the window do their best",
+      "suffix": " to",
+      "logp": -0.0895377,
+      "prefix_tokens": 17,
+      "scored_tokens": 1,
+      "seconds": 0.0248547
+    },
+    {
+      "prefix": "The first thing you notice is the smell. The men by the window do their best",
+      "suffix": " to work through it. You're asked",
+      "logp": -29.8818,
+      "prefix_tokens": 17,
+      "scored_tokens": 8,
+      "seconds": 0.0369827
+    },
+    {
+      "prefix": "The first thing you notice is the smell. The men by the window do their best",
+      "suffix": " too",
+      "logp": -13.479,
+      "prefix_tokens": 17,
+      "scored_tokens": 1,
+      "seconds": 0.0273837
+    },
+    {
+      "prefix": "The first thing you notice is the smell. The men by the window do their best",
+      "suffix": " too work through it. You're asked",
+      "logp": -42.266,
+      "prefix_tokens": 17,
+      "scored_tokens": 8,
+      "seconds": 0.0391544
+    },
+    {
+      "prefix": "The first thing you notice is the smell. The men by the window do their best to work through it. You're asked",
+      "suffix": " to",
+      "logp": -0.134357,
+      "prefix_tokens": 25,
+      "scored_tokens": 1,
+      "seconds": 0.0424354
+    },
+    {
+      "prefix": "The first thing you notice is the smell. The men by the window do their best to work through it. You're asked",
+      "suffix": " to leave by the side door.",
+      "logp": -20.0871,
+      "prefix_tokens": 25,
+      "scored_tokens": 7,
+      "seconds": 0.0407785
+    },
+    {
+      "prefix": "The first thing you notice is the smell. The men by the window do their best to work through it. You're asked",
+      "suffix": " too",
+      "logp": -11.5607,
+      "prefix_tokens": 25,
+      "scored_tokens": 1,
+      "seconds": 0.029169
+    },
+    {
+      "prefix": "The first thing you notice is the smell. The men by the window do their best to work through it. You're asked",
+      "suffix": " too leave by the side door.",
+      "logp": -36.1791,
+      "prefix_tokens": 25,
+      "scored_tokens": 7,
+      "seconds": 0.0435209
+    },
+    {
+      "prefix": "The evening dose had no",
+      "suffix": " affect",
+      "logp": -5.85297,
+      "prefix_tokens": 5,
+      "scored_tokens": 1,
+      "seconds": 0.0246935
+    },
+    {
+      "prefix": "The evening dose had no",
+      "suffix": " affect on the reading. Two readers",
+      "logp": -30.7095,
+      "prefix_tokens": 5,
+      "scored_tokens": 7,
+      "seconds": 0.0352709
+    },
+    {
+      "prefix": "The evening dose had no",
+      "suffix": " effect",
+      "logp": -0.479187,
+      "prefix_tokens": 5,
+      "scored_tokens": 1,
+      "seconds": 0.0224715
+    },
+    {
+      "prefix": "The evening dose had no",
+      "suffix": " effect on the reading. Two readers",
+      "logp": -25.8743,
+      "prefix_tokens": 5,
+      "scored_tokens": 7,
+      "seconds": 0.0332934
+    },
+    {
+      "prefix": "The evening dose had no affect on the reading. Two readers recorded",
+      "suffix": " there",
+      "logp": -8.53183,
+      "prefix_tokens": 13,
+      "scored_tokens": 1,
+      "seconds": 0.0236037
+    },
+    {
+      "prefix": "The evening dose had no affect on the reading. Two readers recorded",
+      "suffix": " there estimates before the sheet was",
+      "logp": -37.4392,
+      "prefix_tokens": 13,
+      "scored_tokens": 6,
+      "seconds": 0.0329623
+    },
+    {
+      "prefix": "The evening dose had no affect on the reading. Two readers recorded",
+      "suffix": " their",
+      "logp": -2.23258,
+      "prefix_tokens": 13,
+      "scored_tokens": 1,
+      "seconds": 0.0237247
+    },
+    {
+      "prefix": "The evening dose had no affect on the reading. Two readers recorded",
+      "suffix": " their estimates before the sheet was",
+      "logp": -28.0749,
+      "prefix_tokens": 13,
+      "scored_tokens": 6,
+      "seconds": 0.0335836
+    },
+    {
+      "prefix": "The evening dose had no affect on the reading. Two readers recorded there estimates before the sheet",
+      "suffix": " was",
+      "logp": -0.172463,
+      "prefix_tokens": 18,
+      "scored_tokens": 1,
+      "seconds": 0.0242192
+    },
+    {
+      "prefix": "The evening dose had no affect on the reading. Two readers recorded there estimates before the sheet",
+      "suffix": " was turned over.",
+      "logp": -4.21801,
+      "prefix_tokens": 18,
+      "scored_tokens": 4,
+      "seconds": 0.0291173
+    },
+    {
+      "prefix": "The evening dose had no affect on the reading. Two readers recorded there estimates before the sheet",
+      "suffix": " were",
+      "logp": -5.65587,
+      "prefix_tokens": 18,
+      "scored_tokens": 1,
+      "seconds": 0.0246205
+    },
+    {
+      "prefix": "The evening dose had no affect on the reading. Two readers recorded there estimates before the sheet",
+      "suffix": " were turned over.",
+      "logp": -10.9644,
+      "prefix_tokens": 18,
+      "scored_tokens": 4,
+      "seconds": 0.0393521
+    },
+    {
+      "prefix": "The evening dose had no effect on the reading. Two readers recorded",
+      "suffix": " their",
+      "logp": -1.97303,
+      "prefix_tokens": 13,
+      "scored_tokens": 1,
+      "seconds": 0.0280982
+    },
+    {
+      "prefix": "The evening dose had no effect on the reading. Two readers recorded",
+      "suffix": " their estimates before the sheet was",
+      "logp": -26.8986,
+      "prefix_tokens": 13,
+      "scored_tokens": 6,
+      "seconds": 0.0415842
+    },
+    {
+      "prefix": "The evening dose had no effect on the reading. Two readers recorded",
+      "suffix": " there",
+      "logp": -9.13543,
+      "prefix_tokens": 13,
+      "scored_tokens": 1,
+      "seconds": 0.0232967
+    },
+    {
+      "prefix": "The evening dose had no effect on the reading. Two readers recorded",
+      "suffix": " there estimates before the sheet was",
+      "logp": -38.7917,
+      "prefix_tokens": 13,
+      "scored_tokens": 6,
+      "seconds": 0.0327735
+    },
+    {
+      "prefix": "The evening dose had no effect on the reading. Two readers recorded their estimates before the sheet",
+      "suffix": " was",
+      "logp": -0.131591,
+      "prefix_tokens": 18,
+      "scored_tokens": 1,
+      "seconds": 0.0296512
+    },
+    {
+      "prefix": "The evening dose had no effect on the reading. Two readers recorded their estimates before the sheet",
+      "suffix": " was turned over.",
+      "logp": -3.87789,
+      "prefix_tokens": 18,
+      "scored_tokens": 4,
+      "seconds": 0.0292088
+    },
+    {
+      "prefix": "The evening dose had no effect on the reading. Two readers recorded their estimates before the sheet",
+      "suffix": " were",
+      "logp": -7.15246,
+      "prefix_tokens": 18,
+      "scored_tokens": 1,
+      "seconds": 0.0245029
+    },
+    {
+      "prefix": "The evening dose had no effect on the reading. Two readers recorded their estimates before the sheet",
+      "suffix": " were turned over.",
+      "logp": -12.8964,
+      "prefix_tokens": 18,
+      "scored_tokens": 4,
+      "seconds": 0.0461525
+    },
+    {
+      "prefix": "In the last scene the sisters",
+      "suffix": " goes",
+      "logp": -10.35,
+      "prefix_tokens": 6,
+      "scored_tokens": 1,
+      "seconds": 0.0242537
+    },
+    {
+      "prefix": "In the last scene the sisters",
+      "suffix": " goes down to the stream. Only",
+      "logp": -32.8513,
+      "prefix_tokens": 6,
+      "scored_tokens": 7,
+      "seconds": 0.0342785
+    },
+    {
+      "prefix": "In the last scene the sisters",
+      "suffix": " go",
+      "logp": -4.91179,
+      "prefix_tokens": 6,
+      "scored_tokens": 1,
+      "seconds": 0.0231749
+    },
+    {
+      "prefix": "In the last scene the sisters",
+      "suffix": " go down to the stream. Only",
+      "logp": -27.1915,
+      "prefix_tokens": 6,
+      "scored_tokens": 7,
+      "seconds": 0.0349643
+    },
+    {
+      "prefix": "In the last scene the sisters goes down",
+      "suffix": " to",
+      "logp": -0.639513,
+      "prefix_tokens": 8,
+      "scored_tokens": 1,
+      "seconds": 0.0227211
+    },
+    {
+      "prefix": "In the last scene the sisters goes down",
+      "suffix": " to the stream. Only one returns,",
+      "logp": -27.039,
+      "prefix_tokens": 8,
+      "scored_tokens": 8,
+      "seconds": 0.0363633
+    },
+    {
+      "prefix": "In the last scene the sisters goes down",
+      "suffix": " too",
+      "logp": -12.3071,
+      "prefix_tokens": 8,
+      "scored_tokens": 1,
+      "seconds": 0.0247737
+    },
+    {
+      "prefix": "In the last scene the sisters goes down",
+      "suffix": " too the stream. Only one returns,",
+      "logp": -38.7545,
+      "prefix_tokens": 8,
+      "scored_tokens": 8,
+      "seconds": 0.0423954
+    },
+    {
+      "prefix": "In the last scene the sisters goes down to the stream. Only one returns, carrying a shoe.",
+      "suffix": " Its",
+      "logp": -8.64986,
+      "prefix_tokens": 20,
+      "scored_tokens": 1,
+      "seconds": 0.0260289
+    },
+    {
+      "prefix": "In the last scene the sisters goes down to the stream. Only one returns, carrying a shoe.",
+      "suffix": " Its the shoe we saw drying",
+      "logp": -36.3771,
+      "prefix_tokens": 20,
+      "scored_tokens": 6,
+      "seconds": 0.0408646
+    },
+    {
+      "prefix": "In the last scene the sisters goes down to the stream. Only one returns, carrying a shoe.",
+      "suffix": " It'S",
+      "logp": -17.6809,
+      "prefix_tokens": 20,
+      "scored_tokens": 2,
+      "seconds": 0.030459
+    },
+    {
+      "prefix": "In the last scene the sisters goes down to the stream. Only one returns, carrying a shoe.",
+      "suffix": " It'S the shoe we saw drying",
+      "logp": -42.8899,
+      "prefix_tokens": 20,
+      "scored_tokens": 7,
+      "seconds": 0.0399549
+    },
+    {
+      "prefix": "In the last scene the sisters go down",
+      "suffix": " to",
+      "logp": -0.387038,
+      "prefix_tokens": 8,
+      "scored_tokens": 1,
+      "seconds": 0.0246895
+    },
+    {
+      "prefix": "In the last scene the sisters go down",
+      "suffix": " to the stream. Only one returns,",
+      "logp": -26.7768,
+      "prefix_tokens": 8,
+      "scored_tokens": 8,
+      "seconds": 0.0340086
+    },
+    {
+      "prefix": "In the last scene the sisters go down",
+      "suffix": " too",
+      "logp": -13.3494,
+      "prefix_tokens": 8,
+      "scored_tokens": 1,
+      "seconds": 0.0223546
+    },
+    {
+      "prefix": "In the last scene the sisters go down",
+      "suffix": " too the stream. Only one returns,",
+      "logp": -43.1955,
+      "prefix_tokens": 8,
+      "scored_tokens": 8,
+      "seconds": 0.0376077
+    },
+    {
+      "prefix": "A list of rooms",
+      "suffix": " are",
+      "logp": -5.90469,
+      "prefix_tokens": 4,
+      "scored_tokens": 1,
+      "seconds": 0.0302666
+    },
+    {
+      "prefix": "A list of rooms",
+      "suffix": " are attached to the permit. Where",
+      "logp": -32.5873,
+      "prefix_tokens": 4,
+      "scored_tokens": 7,
+      "seconds": 0.0336334
+    },
+    {
+      "prefix": "A list of rooms",
+      "suffix": " is",
+      "logp": -3.00799,
+      "prefix_tokens": 4,
+      "scored_tokens": 1,
+      "seconds": 0.0257858
+    },
+    {
+      "prefix": "A list of rooms",
+      "suffix": " is attached to the permit. Where",
+      "logp": -29.5664,
+      "prefix_tokens": 4,
+      "scored_tokens": 7,
+      "seconds": 0.0337477
+    },
+    {
+      "prefix": "A list of rooms are attached",
+      "suffix": " to",
+      "logp": -0.472305,
+      "prefix_tokens": 6,
+      "scored_tokens": 1,
+      "seconds": 0.0230253
+    },
+    {
+      "prefix": "A list of rooms are attached",
+      "suffix": " to the permit. Where a room",
+      "logp": -23.7899,
+      "prefix_tokens": 6,
+      "scored_tokens": 7,
+      "seconds": 0.0352761
+    },
+    {
+      "prefix": "A list of rooms are attached",
+      "suffix": " too",
+      "logp": -13.1043,
+      "prefix_tokens": 6,
+      "scored_tokens": 1,
+      "seconds": 0.0221387
+    },
+    {
+      "prefix": "A list of rooms are attached",
+      "suffix": " too the permit. Where a room",
+      "logp": -39.1068,
+      "prefix_tokens": 6,
+      "scored_tokens": 7,
+      "seconds": 0.0325526
+    },
+    {
+      "prefix": "A list of rooms are attached to the permit. Where a room",
+      "suffix": " has",
+      "logp": -2.85691,
+      "prefix_tokens": 13,
+      "scored_tokens": 1,
+      "seconds": 0.0340838
+    },
+    {
+      "prefix": "A list of rooms are attached to the permit. Where a room",
+      "suffix": " has two doors, the arrow on",
+      "logp": -27.6925,
+      "prefix_tokens": 13,
+      "scored_tokens": 7,
+      "seconds": 0.0394244
+    },
+    {
+      "prefix": "A list of rooms are attached to the permit. Where a room",
+      "suffix": " have",
+      "logp": -11.22,
+      "prefix_tokens": 13,
+      "scored_tokens": 1,
+      "seconds": 0.0417719
+    },
+    {
+      "prefix": "A list of rooms are attached to the permit. Where a room",
+      "suffix": " have two doors, the arrow on",
+      "logp": -35.7377,
+      "prefix_tokens": 13,
+      "scored_tokens": 7,
+      "seconds": 0.0362668
+    },
+    {
+      "prefix": "A list of rooms are attached to the permit. Where a room has two doors, the arrow on the drawing indicates which one",
+      "suffix": " is",
+      "logp": -0.179647,
+      "prefix_tokens": 25,
+      "scored_tokens": 1,
+      "seconds": 0.0301202
+    },
+    {
+      "prefix": "A list of rooms are attached to the permit. Where a room has two doors, the arrow on the drawing indicates which one",
+      "suffix": " is to be locked.",
+      "logp": -11.3108,
+      "prefix_tokens": 25,
+      "scored_tokens": 5,
+      "seconds": 0.0601061
+    },
+    {
+      "prefix": "A list of rooms are attached to the permit. Where a room has two doors, the arrow on the drawing indicates which one",
+      "suffix": " are",
+      "logp": -10.929,
+      "prefix_tokens": 25,
+      "scored_tokens": 1,
+      "seconds": 0.0354295
+    },
+    {
+      "prefix": "A list of rooms are attached to the permit. Where a room has two doors, the arrow on the drawing indicates which one",
+      "suffix": " are to be locked.",
+      "logp": -22.0461,
+      "prefix_tokens": 25,
+      "scored_tokens": 5,
+      "seconds": 0.0771057
+    },
+    {
+      "prefix": "A list of rooms are attached to the permit. Where a room has two doors, the arrow on the drawing indicates which one is",
+      "suffix": " to",
+      "logp": -2.81886,
+      "prefix_tokens": 26,
+      "scored_tokens": 1,
+      "seconds": 0.0292266
+    },
+    {
+      "prefix": "A list of rooms are attached to the permit. Where a room has two doors, the arrow on the drawing indicates which one is",
+      "suffix": " to be locked.",
+      "logp": -11.1305,
+      "prefix_tokens": 26,
+      "scored_tokens": 4,
+      "seconds": 0.0381007
+    },
+    {
+      "prefix": "A list of rooms are attached to the permit. Where a room has two doors, the arrow on the drawing indicates which one is",
+      "suffix": " too",
+      "logp": -15.8713,
+      "prefix_tokens": 26,
+      "scored_tokens": 1,
+      "seconds": 0.0310832
+    },
+    {
+      "prefix": "A list of rooms are attached to the permit. Where a room has two doors, the arrow on the drawing indicates which one is",
+      "suffix": " too be locked.",
+      "logp": -24.6435,
+      "prefix_tokens": 26,
+      "scored_tokens": 4,
+      "seconds": 0.0361505
+    },
+    {
+      "prefix": "A list of rooms is attached",
+      "suffix": " to",
+      "logp": -1.25892,
+      "prefix_tokens": 6,
+      "scored_tokens": 1,
+      "seconds": 0.0222779
+    },
+    {
+      "prefix": "A list of rooms is attached",
+      "suffix": " to the permit. Where a room",
+      "logp": -24.742,
+      "prefix_tokens": 6,
+      "scored_tokens": 7,
+      "seconds": 0.0642598
+    },
+    {
+      "prefix": "A list of rooms is attached",
+      "suffix": " too",
+      "logp": -12.7016,
+      "prefix_tokens": 6,
+      "scored_tokens": 1,
+      "seconds": 0.023774
+    },
+    {
+      "prefix": "A list of rooms is attached",
+      "suffix": " too the permit. Where a room",
+      "logp": -39.33,
+      "prefix_tokens": 6,
+      "scored_tokens": 7,
+      "seconds": 0.0509309
+    },
+    {
+      "prefix": "A list of rooms is attached to the permit. Where a room",
+      "suffix": " has",
+      "logp": -2.78052,
+      "prefix_tokens": 13,
+      "scored_tokens": 1,
+      "seconds": 0.0223058
+    },
+    {
+      "prefix": "A list of rooms is attached to the permit. Where a room",
+      "suffix": " has two doors, the arrow on",
+      "logp": -27.4495,
+      "prefix_tokens": 13,
+      "scored_tokens": 7,
+      "seconds": 0.0353984
+    },
+    {
+      "prefix": "A list of rooms is attached to the permit. Where a room",
+      "suffix": " have",
+      "logp": -11.8849,
+      "prefix_tokens": 13,
+      "scored_tokens": 1,
+      "seconds": 0.0233824
+    },
+    {
+      "prefix": "A list of rooms is attached to the permit. Where a room",
+      "suffix": " have two doors, the arrow on",
+      "logp": -35.3223,
+      "prefix_tokens": 13,
+      "scored_tokens": 7,
+      "seconds": 0.0343708
+    },
+    {
+      "prefix": "A list of rooms is attached to the permit. Where a room has two doors, the arrow on the drawing indicates which one",
+      "suffix": " is",
+      "logp": -0.258201,
+      "prefix_tokens": 25,
+      "scored_tokens": 1,
+      "seconds": 0.0299991
+    },
+    {
+      "prefix": "A list of rooms is attached to the permit. Where a room has two doors, the arrow on the drawing indicates which one",
+      "suffix": " is to be locked.",
+      "logp": -11.7107,
+      "prefix_tokens": 25,
+      "scored_tokens": 5,
+      "seconds": 0.0372071
+    },
+    {
+      "prefix": "A list of rooms is attached to the permit. Where a room has two doors, the arrow on the drawing indicates which one",
+      "suffix": " are",
+      "logp": -11.1213,
+      "prefix_tokens": 25,
+      "scored_tokens": 1,
+      "seconds": 0.0306413
+    },
+    {
+      "prefix": "A list of rooms is attached to the permit. Where a room has two doors, the arrow on the drawing indicates which one",
+      "suffix": " are to be locked.",
+      "logp": -22.942,
+      "prefix_tokens": 25,
+      "scored_tokens": 5,
+      "seconds": 0.0378267
+    },
+    {
+      "prefix": "A list of rooms is attached to the permit. Where a room has two doors, the arrow on the drawing indicates which one is",
+      "suffix": " to",
+      "logp": -2.55153,
+      "prefix_tokens": 26,
+      "scored_tokens": 1,
+      "seconds": 0.0422609
+    },
+    {
+      "prefix": "A list of rooms is attached to the permit. Where a room has two doors, the arrow on the drawing indicates which one is",
+      "suffix": " to be locked.",
+      "logp": -11.4538,
+      "prefix_tokens": 26,
+      "scored_tokens": 4,
+      "seconds": 0.0345053
+    },
+    {
+      "prefix": "A list of rooms is attached to the permit. Where a room has two doors, the arrow on the drawing indicates which one is",
+      "suffix": " too",
+      "logp": -15.5678,
+      "prefix_tokens": 26,
+      "scored_tokens": 1,
+      "seconds": 0.0303577
+    },
+    {
+      "prefix": "A list of rooms is attached to the permit. Where a room has two doors, the arrow on the drawing indicates which one is",
+      "suffix": " too be locked.",
+      "logp": -25.09,
+      "prefix_tokens": 26,
+      "scored_tokens": 4,
+      "seconds": 0.0420164
+    },
+    {
+      "prefix": "We walked farther",
+      "suffix": " then",
+      "logp": -6.9057,
+      "prefix_tokens": 3,
+      "scored_tokens": 1,
+      "seconds": 0.0271146
+    },
+    {
+      "prefix": "We walked farther",
+      "suffix": " then I remembered. By the time",
+      "logp": -26.2282,
+      "prefix_tokens": 3,
+      "scored_tokens": 7,
+      "seconds": 0.0370344
+    },
+    {
+      "prefix": "We walked farther",
+      "suffix": " than",
+      "logp": -0.805801,
+      "prefix_tokens": 3,
+      "scored_tokens": 1,
+      "seconds": 0.0212254
+    },
+    {
+      "prefix": "We walked farther",
+      "suffix": " than I remembered. By the time",
+      "logp": -18.3737,
+      "prefix_tokens": 3,
+      "scored_tokens": 7,
+      "seconds": 0.0358205
+    },
+    {
+      "prefix": "We walked farther then I remembered. By the time we saw the cottage",
+      "suffix": " its",
+      "logp": -9.93483,
+      "prefix_tokens": 14,
+      "scored_tokens": 1,
+      "seconds": 0.0253278
+    },
+    {
+      "prefix": "We walked farther then I remembered. By the time we saw the cottage",
+      "suffix": " its windows were dark. I was",
+      "logp": -21.8352,
+      "prefix_tokens": 14,
+      "scored_tokens": 7,
+      "seconds": 0.0379917
+    },
+    {
+      "prefix": "We walked farther then I remembered. By the time we saw the cottage",
+      "suffix": " it's",
+      "logp": -12.9328,
+      "prefix_tokens": 14,
+      "scored_tokens": 2,
+      "seconds": 0.0279153
+    },
+    {
+      "prefix": "We walked farther then I remembered. By the time we saw the cottage",
+      "suffix": " it's windows were dark. I was",
+      "logp": -31.3197,
+      "prefix_tokens": 14,
+      "scored_tokens": 8,
+      "seconds": 0.0371173
+    },
+    {
+      "prefix": "We walked farther then I remembered. By the time we saw the cottage its windows",
+      "suffix": " were",
+      "logp": -0.345161,
+      "prefix_tokens": 16,
+      "scored_tokens": 1,
+      "seconds": 0.0242147
+    },
+    {
+      "prefix": "We walked farther then I remembered. By the time we saw the cottage its windows",
+      "suffix": " were dark. I was to tired",
+      "logp": -21.0466,
+      "prefix_tokens": 16,
+      "scored_tokens": 7,
+      "seconds": 0.0348557
+    },
+    {
+      "prefix": "We walked farther then I remembered. By the time we saw the cottage its windows",
+      "suffix": " was",
+      "logp": -6.46019,
+      "prefix_tokens": 16,
+      "scored_tokens": 1,
+      "seconds": 0.0232801
+    },
+    {
+      "prefix": "We walked farther then I remembered. By the time we saw the cottage its windows",
+      "suffix": " was dark. I was to tired",
+      "logp": -23.1632,
+      "prefix_tokens": 16,
+      "scored_tokens": 7,
+      "seconds": 0.0341798
+    },
+    {
+      "prefix": "We walked farther then I remembered. By the time we saw the cottage its windows were dark. I",
+      "suffix": " was",
+      "logp": -2.52642,
+      "prefix_tokens": 20,
+      "scored_tokens": 1,
+      "seconds": 0.0237004
+    },
+    {
+      "prefix": "We walked farther then I remembered. By the time we saw the cottage its windows were dark. I",
+      "suffix": " was to tired to look for",
+      "logp": -21.2656,
+      "prefix_tokens": 20,
+      "scored_tokens": 6,
+      "seconds": 0.0390479
+    },
+    {
+      "prefix": "We walked farther then I remembered. By the time we saw the cottage its windows were dark. I",
+      "suffix": " were",
+      "logp": -10.2447,
+      "prefix_tokens": 20,
+      "scored_tokens": 1,
+      "seconds": 0.0250986
+    },
+    {
+      "prefix": "We walked farther then I remembered. By the time we saw the cottage its windows were dark. I",
+      "suffix": " were to tired to look for",
+      "logp": -28.133,
+      "prefix_tokens": 20,
+      "scored_tokens": 6,
+      "seconds": 0.0397859
+    },
+    {
+      "prefix": "We walked farther then I remembered. By the time we saw the cottage its windows were dark. I was",
+      "suffix": " to",
+      "logp": -5.69861,
+      "prefix_tokens": 21,
+      "scored_tokens": 1,
+      "seconds": 0.0253321
+    },
+    {
+      "prefix": "We walked farther then I remembered. By the time we saw the cottage its windows were dark. I was",
+      "suffix": " to tired to look for the",
+      "logp": -19.4703,
+      "prefix_tokens": 21,
+      "scored_tokens": 6,
+      "seconds": 0.0409484
+    },
+    {
+      "prefix": "We walked farther then I remembered. By the time we saw the cottage its windows were dark. I was",
+      "suffix": " too",
+      "logp": -5.74864,
+      "prefix_tokens": 21,
+      "scored_tokens": 1,
+      "seconds": 0.023785
+    },
+    {
+      "prefix": "We walked farther then I remembered. By the time we saw the cottage its windows were dark. I was",
+      "suffix": " too tired to look for the",
+      "logp": -10.0252,
+      "prefix_tokens": 21,
+      "scored_tokens": 6,
+      "seconds": 0.0404106
+    },
+    {
+      "prefix": "We walked farther then I remembered. By the time we saw the cottage its windows were dark. I was to tired",
+      "suffix": " to",
+      "logp": -0.0261207,
+      "prefix_tokens": 23,
+      "scored_tokens": 1,
+      "seconds": 0.0242886
+    },
+    {
+      "prefix": "We walked farther then I remembered. By the time we saw the cottage its windows were dark. I was to tired",
+      "suffix": " to look for the spare key.",
+      "logp": -13.6741,
+      "prefix_tokens": 23,
+      "scored_tokens": 7,
+      "seconds": 0.0444436
+    },
+    {
+      "prefix": "We walked farther then I remembered. By the time we saw the cottage its windows were dark. I was to tired",
+      "suffix": " too",
+      "logp": -9.27174,
+      "prefix_tokens": 23,
+      "scored_tokens": 1,
+      "seconds": 0.0247111
+    },
+    {
+      "prefix": "We walked farther then I remembered. By the time we saw the cottage its windows were dark. I was to tired",
+      "suffix": " too look for the spare key.",
+      "logp": -22.9027,
+      "prefix_tokens": 23,
+      "scored_tokens": 7,
+      "seconds": 0.0394327
+    },
+    {
+      "prefix": "We walked farther than I remembered. By the time we saw the cottage",
+      "suffix": " its",
+      "logp": -9.81897,
+      "prefix_tokens": 14,
+      "scored_tokens": 1,
+      "seconds": 0.0226054
+    },
+    {
+      "prefix": "We walked farther than I remembered. By the time we saw the cottage",
+      "suffix": " its windows were dark. I was",
+      "logp": -22.3452,
+      "prefix_tokens": 14,
+      "scored_tokens": 7,
+      "seconds": 0.0347788
+    },
+    {
+      "prefix": "We walked farther than I remembered. By the time we saw the cottage",
+      "suffix": " it's",
+      "logp": -13.2374,
+      "prefix_tokens": 14,
+      "scored_tokens": 2,
+      "seconds": 0.0251601
+    },
+    {
+      "prefix": "We walked farther than I remembered. By the time we saw the cottage",
+      "suffix": " it's windows were dark. I was",
+      "logp": -35.5812,
+      "prefix_tokens": 14,
+      "scored_tokens": 8,
+      "seconds": 0.0439289
+    },
+    {
+      "prefix": "We walked farther than I remembered. By the time we saw the cottage its windows",
+      "suffix": " were",
+      "logp": -0.848985,
+      "prefix_tokens": 16,
+      "scored_tokens": 1,
+      "seconds": 0.0226399
+    },
+    {
+      "prefix": "We walked farther than I remembered. By the time we saw the cottage its windows",
+      "suffix": " were dark. I was too tired",
+      "logp": -13.2612,
+      "prefix_tokens": 16,
+      "scored_tokens": 7,
+      "seconds": 0.0379214
+    },
+    {
+      "prefix": "We walked farther than I remembered. By the time we saw the cottage its windows",
+      "suffix": " was",
+      "logp": -7.84467,
+      "prefix_tokens": 16,
+      "scored_tokens": 1,
+      "seconds": 0.0240164
+    },
+    {
+      "prefix": "We walked farther than I remembered. By the time we saw the cottage its windows",
+      "suffix": " was dark. I was too tired",
+      "logp": -20.4758,
+      "prefix_tokens": 16,
+      "scored_tokens": 7,
+      "seconds": 0.0357069
+    },
+    {
+      "prefix": "We walked farther than I remembered. By the time we saw the cottage its windows were dark. I",
+      "suffix": " was",
+      "logp": -2.62928,
+      "prefix_tokens": 20,
+      "scored_tokens": 1,
+      "seconds": 0.0241888
+    },
+    {
+      "prefix": "We walked farther than I remembered. By the time we saw the cottage its windows were dark. I",
+      "suffix": " was too tired to look for",
+      "logp": -11.1132,
+      "prefix_tokens": 20,
+      "scored_tokens": 6,
+      "seconds": 0.0384689
+    },
+    {
+      "prefix": "We walked farther than I remembered. By the time we saw the cottage its windows were dark. I",
+      "suffix": " were",
+      "logp": -10.4837,
+      "prefix_tokens": 20,
+      "scored_tokens": 1,
+      "seconds": 0.0429126
+    },
+    {
+      "prefix": "We walked farther than I remembered. By the time we saw the cottage its windows were dark. I",
+      "suffix": " were too tired to look for",
+      "logp": -19.6393,
+      "prefix_tokens": 20,
+      "scored_tokens": 6,
+      "seconds": 0.0458811
+    },
+    {
+      "prefix": "We walked farther than I remembered. By the time we saw the cottage its windows were dark. I was",
+      "suffix": " too",
+      "logp": -4.78474,
+      "prefix_tokens": 21,
+      "scored_tokens": 1,
+      "seconds": 0.0249141
+    },
+    {
+      "prefix": "We walked farther than I remembered. By the time we saw the cottage its windows were dark. I was",
+      "suffix": " too tired to look for the",
+      "logp": -9.28854,
+      "prefix_tokens": 21,
+      "scored_tokens": 6,
+      "seconds": 0.0479465
+    },
+    {
+      "prefix": "We walked farther than I remembered. By the time we saw the cottage its windows were dark. I was",
+      "suffix": " to",
+      "logp": -6.63415,
+      "prefix_tokens": 21,
+      "scored_tokens": 1,
+      "seconds": 0.0250051
+    },
+    {
+      "prefix": "We walked farther than I remembered. By the time we saw the cottage its windows were dark. I was",
+      "suffix": " to tired to look for the",
+      "logp": -21.785,
+      "prefix_tokens": 21,
+      "scored_tokens": 6,
+      "seconds": 0.0392713
+    },
+    {
+      "prefix": "We walked farther than I remembered. By the time we saw the cottage its windows were dark. I was too tired",
+      "suffix": " to",
+      "logp": -0.0297428,
+      "prefix_tokens": 23,
+      "scored_tokens": 1,
+      "seconds": 0.0275678
+    },
+    {
+      "prefix": "We walked farther than I remembered. By the time we saw the cottage its windows were dark. I was too tired",
+      "suffix": " to look for the spare key.",
+      "logp": -13.1462,
+      "prefix_tokens": 23,
+      "scored_tokens": 7,
+      "seconds": 0.0407776
+    },
+    {
+      "prefix": "We walked farther than I remembered. By the time we saw the cottage its windows were dark. I was too tired",
+      "suffix": " too",
+      "logp": -9.67666,
+      "prefix_tokens": 23,
+      "scored_tokens": 1,
+      "seconds": 0.025717
+    },
+    {
+      "prefix": "We walked farther than I remembered. By the time we saw the cottage its windows were dark. I was too tired",
+      "suffix": " too look for the spare key.",
+      "logp": -23.9509,
+      "prefix_tokens": 23,
+      "scored_tokens": 7,
+      "seconds": 0.0432394
+    },
+    {
+      "prefix": "The indexer copied this sentence exactly as printed in the letter. On page six the child wrote, “Yesterday the birds",
+      "suffix": " was",
+      "logp": -7.56185,
+      "prefix_tokens": 23,
+      "scored_tokens": 1,
+      "seconds": 0.0261862
+    },
+    {
+      "prefix": "The indexer copied this sentence exactly as printed in the letter. On page six the child wrote, “Yesterday the birds",
+      "suffix": " was louder.” The error identifies the",
+      "logp": -38.7138,
+      "prefix_tokens": 23,
+      "scored_tokens": 7,
+      "seconds": 0.0430605
+    },
+    {
+      "prefix": "The indexer copied this sentence exactly as printed in the letter. On page six the child wrote, “Yesterday the birds",
+      "suffix": " were",
+      "logp": -1.10633,
+      "prefix_tokens": 23,
+      "scored_tokens": 1,
+      "seconds": 0.0259081
+    },
+    {
+      "prefix": "The indexer copied this sentence exactly as printed in the letter. On page six the child wrote, “Yesterday the birds",
+      "suffix": " were louder.” The error identifies the",
+      "logp": -35.0668,
+      "prefix_tokens": 23,
+      "scored_tokens": 7,
+      "seconds": 0.0431089
+    },
+    {
+      "prefix": "Mick says it the same way every night. “The boats",
+      "suffix": " is",
+      "logp": -5.07304,
+      "prefix_tokens": 13,
+      "scored_tokens": 1,
+      "seconds": 0.0237971
+    },
+    {
+      "prefix": "Mick says it the same way every night. “The boats",
+      "suffix": " is late,” he tells the empty",
+      "logp": -22.839,
+      "prefix_tokens": 13,
+      "scored_tokens": 7,
+      "seconds": 0.0364832
+    },
+    {
+      "prefix": "Mick says it the same way every night. “The boats",
+      "suffix": " are",
+      "logp": -0.48402,
+      "prefix_tokens": 13,
+      "scored_tokens": 1,
+      "seconds": 0.0252792
+    },
+    {
+      "prefix": "Mick says it the same way every night. “The boats",
+      "suffix": " are late,” he tells the empty",
+      "logp": -18.8325,
+      "prefix_tokens": 13,
+      "scored_tokens": 7,
+      "seconds": 0.0352079
+    },
+    {
+      "prefix": "Mick says it the same way every night. “The boats is late,” he tells the empty quay. When somebody tried",
+      "suffix": " to",
+      "logp": -0.033458,
+      "prefix_tokens": 26,
+      "scored_tokens": 1,
+      "seconds": 0.0294287
+    },
+    {
+      "prefix": "Mick says it the same way every night. “The boats is late,” he tells the empty quay. When somebody tried",
+      "suffix": " to correct his line the old",
+      "logp": -31.5699,
+      "prefix_tokens": 26,
+      "scored_tokens": 6,
+      "seconds": 0.0395045
+    },
+    {
+      "prefix": "Mick says it the same way every night. “The boats is late,” he tells the empty quay. When somebody tried",
+      "suffix": " too",
+      "logp": -11.5242,
+      "prefix_tokens": 26,
+      "scored_tokens": 1,
+      "seconds": 0.029384
+    },
+    {
+      "prefix": "Mick says it the same way every night. “The boats is late,” he tells the empty quay. When somebody tried",
+      "suffix": " too correct his line the old",
+      "logp": -46.2123,
+      "prefix_tokens": 26,
+      "scored_tokens": 6,
+      "seconds": 0.0395125
+    },
+    {
+      "prefix": "Her",
+      "suffix": " affect",
+      "logp": -11.7814,
+      "prefix_tokens": 1,
+      "scored_tokens": 1,
+      "seconds": 0.0439708
+    },
+    {
+      "prefix": "Her",
+      "suffix": " affect was flat. The departure did",
+      "logp": -47.693,
+      "prefix_tokens": 1,
+      "scored_tokens": 7,
+      "seconds": 0.0345284
+    },
+    {
+      "prefix": "Her",
+      "suffix": " effect",
+      "logp": -7.54482,
+      "prefix_tokens": 1,
+      "scored_tokens": 1,
+      "seconds": 0.0511283
+    },
+    {
+      "prefix": "Her",
+      "suffix": " effect was flat. The departure did",
+      "logp": -43.3178,
+      "prefix_tokens": 1,
+      "scored_tokens": 7,
+      "seconds": 0.0339189
+    },
+    {
+      "prefix": "Her affect",
+      "suffix": " was",
+      "logp": -2.30521,
+      "prefix_tokens": 2,
+      "scored_tokens": 1,
+      "seconds": 0.0249845
+    },
+    {
+      "prefix": "Her affect",
+      "suffix": " was flat. The departure did little",
+      "logp": -42.2054,
+      "prefix_tokens": 2,
+      "scored_tokens": 7,
+      "seconds": 0.033801
+    },
+    {
+      "prefix": "Her affect",
+      "suffix": " were",
+      "logp": -10.4749,
+      "prefix_tokens": 2,
+      "scored_tokens": 1,
+      "seconds": 0.0259431
+    },
+    {
+      "prefix": "Her affect",
+      "suffix": " were flat. The departure did little",
+      "logp": -51.4203,
+      "prefix_tokens": 2,
+      "scored_tokens": 7,
+      "seconds": 0.0348496
+    },
+    {
+      "prefix": "Her affect was flat. The departure did little",
+      "suffix": " to",
+      "logp": -0.0285193,
+      "prefix_tokens": 9,
+      "scored_tokens": 1,
+      "seconds": 0.0235412
+    },
+    {
+      "prefix": "Her affect was flat. The departure did little",
+      "suffix": " to affect the mood on the",
+      "logp": -15.4567,
+      "prefix_tokens": 9,
+      "scored_tokens": 6,
+      "seconds": 0.0324027
+    },
+    {
+      "prefix": "Her affect was flat. The departure did little",
+      "suffix": " too",
+      "logp": -12.8647,
+      "prefix_tokens": 9,
+      "scored_tokens": 1,
+      "seconds": 0.0229904
+    },
+    {
+      "prefix": "Her affect was flat. The departure did little",
+      "suffix": " too affect the mood on the",
+      "logp": -27.55,
+      "prefix_tokens": 9,
+      "scored_tokens": 6,
+      "seconds": 0.0325482
+    },
+    {
+      "prefix": "Her affect was flat. The departure did little to",
+      "suffix": " affect",
+      "logp": -4.27528,
+      "prefix_tokens": 10,
+      "scored_tokens": 1,
+      "seconds": 0.0227073
+    },
+    {
+      "prefix": "Her affect was flat. The departure did little to",
+      "suffix": " affect the mood on the ward.",
+      "logp": -22.1362,
+      "prefix_tokens": 10,
+      "scored_tokens": 7,
+      "seconds": 0.0355697
+    },
+    {
+      "prefix": "Her affect was flat. The departure did little to",
+      "suffix": " effect",
+      "logp": -8.2861,
+      "prefix_tokens": 10,
+      "scored_tokens": 1,
+      "seconds": 0.0228901
+    },
+    {
+      "prefix": "Her affect was flat. The departure did little to",
+      "suffix": " effect the mood on the ward.",
+      "logp": -27.7717,
+      "prefix_tokens": 10,
+      "scored_tokens": 7,
+      "seconds": 0.0452715
+    },
+    {
+      "prefix": "Her affect was flat. The departure did little to affect the mood on the ward. The relief nurse knows how",
+      "suffix": " to",
+      "logp": -0.0610673,
+      "prefix_tokens": 22,
+      "scored_tokens": 1,
+      "seconds": 0.0277579
+    },
+    {
+      "prefix": "Her affect was flat. The departure did little to affect the mood on the ward. The relief nurse knows how",
+      "suffix": " to effect a change without waking",
+      "logp": -24.6128,
+      "prefix_tokens": 22,
+      "scored_tokens": 6,
+      "seconds": 0.0433573
+    },
+    {
+      "prefix": "Her affect was flat. The departure did little to affect the mood on the ward. The relief nurse knows how",
+      "suffix": " too",
+      "logp": -11.695,
+      "prefix_tokens": 22,
+      "scored_tokens": 1,
+      "seconds": 0.029032
+    },
+    {
+      "prefix": "Her affect was flat. The departure did little to affect the mood on the ward. The relief nurse knows how",
+      "suffix": " too effect a change without waking",
+      "logp": -41.0027,
+      "prefix_tokens": 22,
+      "scored_tokens": 6,
+      "seconds": 0.03966
+    },
+    {
+      "prefix": "Her affect was flat. The departure did little to affect the mood on the ward. The relief nurse knows how to",
+      "suffix": " effect",
+      "logp": -6.40518,
+      "prefix_tokens": 23,
+      "scored_tokens": 1,
+      "seconds": 0.0235186
+    },
+    {
+      "prefix": "Her affect was flat. The departure did little to affect the mood on the ward. The relief nurse knows how to",
+      "suffix": " effect a change without waking the",
+      "logp": -24.6191,
+      "prefix_tokens": 23,
+      "scored_tokens": 6,
+      "seconds": 0.0405192
+    },
+    {
+      "prefix": "Her affect was flat. The departure did little to affect the mood on the ward. The relief nurse knows how to",
+      "suffix": " affect",
+      "logp": -2.56725,
+      "prefix_tokens": 23,
+      "scored_tokens": 1,
+      "seconds": 0.0227382
+    },
+    {
+      "prefix": "Her affect was flat. The departure did little to affect the mood on the ward. The relief nurse knows how to",
+      "suffix": " affect a change without waking the",
+      "logp": -23.0778,
+      "prefix_tokens": 23,
+      "scored_tokens": 6,
+      "seconds": 0.0396078
+    },
+    {
+      "prefix": "If the watch",
+      "suffix": " were",
+      "logp": -6.63333,
+      "prefix_tokens": 3,
+      "scored_tokens": 1,
+      "seconds": 0.0267816
+    },
+    {
+      "prefix": "If the watch",
+      "suffix": " were mine I would wear it.",
+      "logp": -32.6734,
+      "prefix_tokens": 3,
+      "scored_tokens": 7,
+      "seconds": 0.0391083
+    },
+    {
+      "prefix": "If the watch",
+      "suffix": " was",
+      "logp": -3.12474,
+      "prefix_tokens": 3,
+      "scored_tokens": 1,
+      "seconds": 0.0242686
+    },
+    {
+      "prefix": "If the watch",
+      "suffix": " was mine I would wear it.",
+      "logp": -23.9214,
+      "prefix_tokens": 3,
+      "scored_tokens": 7,
+      "seconds": 0.033307
+    },
+    {
+      "prefix": "If the watch were mine I would wear it.",
+      "suffix": " Its",
+      "logp": -9.65833,
+      "prefix_tokens": 10,
+      "scored_tokens": 1,
+      "seconds": 0.024035
+    },
+    {
+      "prefix": "If the watch were mine I would wear it.",
+      "suffix": " Its hands go round, and the",
+      "logp": -28.5885,
+      "prefix_tokens": 10,
+      "scored_tokens": 7,
+      "seconds": 0.0328816
+    },
+    {
+      "prefix": "If the watch were mine I would wear it.",
+      "suffix": " It'S",
+      "logp": -18.1723,
+      "prefix_tokens": 10,
+      "scored_tokens": 2,
+      "seconds": 0.0333389
+    },
+    {
+      "prefix": "If the watch were mine I would wear it.",
+      "suffix": " It'S hands go round, and the",
+      "logp": -44.0091,
+      "prefix_tokens": 10,
+      "scored_tokens": 8,
+      "seconds": 0.0350379
+    },
+    {
+      "prefix": "If the watch were mine I would wear it. Its hands",
+      "suffix": " go",
+      "logp": -5.93386,
+      "prefix_tokens": 12,
+      "scored_tokens": 1,
+      "seconds": 0.0246646
+    },
+    {
+      "prefix": "If the watch were mine I would wear it. Its hands",
+      "suffix": " go round, and the little bird",
+      "logp": -24.8965,
+      "prefix_tokens": 12,
+      "scored_tokens": 7,
+      "seconds": 0.0346806
+    },
+    {
+      "prefix": "If the watch were mine I would wear it. Its hands",
+      "suffix": " goes",
+      "logp": -12.6046,
+      "prefix_tokens": 12,
+      "scored_tokens": 1,
+      "seconds": 0.0296426
+    },
+    {
+      "prefix": "If the watch were mine I would wear it. Its hands",
+      "suffix": " goes round, and the little bird",
+      "logp": -31.0051,
+      "prefix_tokens": 12,
+      "scored_tokens": 7,
+      "seconds": 0.0359231
+    },
+    {
+      "prefix": "If the watch were mine I would wear it. Its hands go round, and the little bird",
+      "suffix": " does",
+      "logp": -6.2403,
+      "prefix_tokens": 19,
+      "scored_tokens": 1,
+      "seconds": 0.0228566
+    },
+    {
+      "prefix": "If the watch were mine I would wear it. Its hands go round, and the little bird",
+      "suffix": " does sing, but neither of us",
+      "logp": -30.0171,
+      "prefix_tokens": 19,
+      "scored_tokens": 7,
+      "seconds": 0.0402073
+    },
+    {
+      "prefix": "If the watch were mine I would wear it. Its hands go round, and the little bird",
+      "suffix": " do",
+      "logp": -11.0968,
+      "prefix_tokens": 19,
+      "scored_tokens": 1,
+      "seconds": 0.0241468
+    },
+    {
+      "prefix": "If the watch were mine I would wear it. Its hands go round, and the little bird",
+      "suffix": " do sing, but neither of us",
+      "logp": -35.5691,
+      "prefix_tokens": 19,
+      "scored_tokens": 7,
+      "seconds": 0.0395948
+    },
+    {
+      "prefix": "If the watch were mine I would wear it. Its hands go round, and the little bird does sing, but neither of us",
+      "suffix": " has",
+      "logp": -3.42285,
+      "prefix_tokens": 26,
+      "scored_tokens": 1,
+      "seconds": 0.0290164
+    },
+    {
+      "prefix": "If the watch were mine I would wear it. Its hands go round, and the little bird does sing, but neither of us",
+      "suffix": " has the key.",
+      "logp": -9.10678,
+      "prefix_tokens": 26,
+      "scored_tokens": 4,
+      "seconds": 0.0358845
+    },
+    {
+      "prefix": "If the watch were mine I would wear it. Its hands go round, and the little bird does sing, but neither of us",
+      "suffix": " have",
+      "logp": -3.71386,
+      "prefix_tokens": 26,
+      "scored_tokens": 1,
+      "seconds": 0.0309675
+    },
+    {
+      "prefix": "If the watch were mine I would wear it. Its hands go round, and the little bird does sing, but neither of us",
+      "suffix": " have the key.",
+      "logp": -9.52477,
+      "prefix_tokens": 26,
+      "scored_tokens": 4,
+      "seconds": 0.0355354
+    }
+  ]
+}

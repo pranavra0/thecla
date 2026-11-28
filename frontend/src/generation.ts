@@ -12,9 +12,10 @@ export const tasks = [
 export const writingInput = Schema.Struct({
   prompt: Schema.String,
   source: Schema.NullOr(Schema.String),
+  references: Schema.NullOr(Schema.String),
   target: Schema.NullOr(Schema.String),
   task: Schema.NullOr(Schema.String),
-  context_mode: Schema.Literals(["full", "selective"]),
+  context_mode: Schema.Literals(["full", "selective", "references"]),
   max_output_tokens: Schema.NullOr(Schema.Number),
 })
 
@@ -29,7 +30,7 @@ export const generationEvent = Schema.Union([
       rolling_omitted_chars: Schema.optionalKey(Schema.Number),
     }),
     source_use: Schema.NullOr(Schema.Struct({
-      mode: Schema.Literals(["full", "selective"]),
+      mode: Schema.Literals(["full", "selective", "references"]),
       source_chars: Schema.Number,
       spans: Schema.Array(Schema.Struct({ start: Schema.Number, end: Schema.Number })),
     })),

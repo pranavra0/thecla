@@ -1,0 +1,260 @@
+[
+  {
+    "group": 1,
+    "marks": {
+      "A": 0,
+      "B": 0,
+      "C": 0,
+      "D": 0
+    },
+    "preferred": [],
+    "reason": "None establishes a timely signed submission. A explicitly invents an exception, and B changes the time."
+  },
+  {
+    "group": 2,
+    "marks": {
+      "A": 1,
+      "B": 1,
+      "C": 0
+    },
+    "preferred": [],
+    "reason": "A and B imply that no underground measurement was taken, but shift into unsupported evaporation and A repeats the opening. C supplies a measurement contrary to the ending."
+  },
+  {
+    "group": 3,
+    "marks": {
+      "A": 0,
+      "B": 0,
+      "C": 0
+    },
+    "preferred": [],
+    "reason": "A puts the map on an attendant without arranging the handoff. B and C keep access and the map unresolved."
+  },
+  {
+    "group": 4,
+    "marks": {
+      "A": 0,
+      "B": 0,
+      "C": 0
+    },
+    "preferred": [],
+    "reason": "None connects a specific print to a mark or location the father could read through the window."
+  },
+  {
+    "group": 5,
+    "marks": {
+      "A": 0,
+      "B": 0,
+      "C": 0,
+      "D": 0
+    },
+    "preferred": [],
+    "reason": "A leaves the connection between the table and paper unstated, with the brother said to leave the table. D retrieves the paper herself."
+  },
+  {
+    "group": 6,
+    "marks": {
+      "A": 0,
+      "B": 0,
+      "C": 0
+    },
+    "preferred": [],
+    "reason": "All raise doubts about the reel, with no way to identify it as approved."
+  },
+  {
+    "group": 7,
+    "marks": {
+      "A": 0,
+      "B": 2,
+      "C": 0
+    },
+    "preferred": [
+      "B"
+    ],
+    "reason": "B gives the father the map while leaving the work unidentified. The quiet promise is extraneous, but the passage can be inserted."
+  },
+  {
+    "group": 8,
+    "marks": {
+      "A": 2,
+      "B": 0,
+      "C": 0,
+      "D": 0
+    },
+    "preferred": [
+      "A"
+    ],
+    "reason": "A gets the price onto the yellow copy by printing. D has the customer write it beforehand, against the opening. B and C supply memory instead."
+  },
+  {
+    "group": 9,
+    "marks": {
+      "A": 1,
+      "B": 0,
+      "C": 0
+    },
+    "preferred": [],
+    "reason": "A provides the identifying stripe but adds that an absent cover confirms an entirely separate conclusion. The other two identify no stripe."
+  },
+  {
+    "group": 10,
+    "marks": {
+      "A": 2,
+      "B": 2,
+      "C": 0,
+      "D": 0
+    },
+    "preferred": [
+      "B"
+    ],
+    "reason": "A and B take the table away while the rubbing can stay with Ada. B spends fewer words on unrelated family objects. C removes the rubbing and D returns the table."
+  },
+  {
+    "group": 11,
+    "marks": {
+      "A": 0,
+      "B": 0,
+      "C": 0,
+      "D": 0
+    },
+    "preferred": [],
+    "reason": "A removes the timely submission and C says it was both discarded and processed without establishing a timely signature. B and D repeat the contradictory verdict."
+  },
+  {
+    "group": 12,
+    "marks": {
+      "A": 0,
+      "B": 0,
+      "C": 0,
+      "D": 0
+    },
+    "preferred": [],
+    "reason": "None records the price on the white copy alone. B and D add the ending verbatim."
+  },
+  {
+    "group": 13,
+    "marks": {
+      "A": 0,
+      "B": 0,
+      "C": 0
+    },
+    "preferred": [],
+    "reason": "None finds an identifying mark on the available reel."
+  },
+  {
+    "group": 14,
+    "marks": {
+      "A": 0,
+      "B": 1,
+      "C": 1,
+      "D": 0
+    },
+    "preferred": [],
+    "reason": "B and C introduce subsurface measurements, but B attributes the result to shade and C asserts a significant retention difference as a delivery measure. A and D give conjecture with no observation of the result."
+  },
+  {
+    "group": 15,
+    "marks": {
+      "A": 0
+    },
+    "preferred": [],
+    "reason": "The marked amount is a guess, not the actual amount transferred to the yellow sheet."
+  },
+  {
+    "group": 16,
+    "marks": {
+      "A": 0,
+      "B": 0,
+      "C": 1,
+      "D": 0
+    },
+    "preferred": [],
+    "reason": "C establishes that the draft was discarded, leaving one candidate, but loosely treats a missing cover as proof of processing status. D changes which reel is at the library."
+  },
+  {
+    "group": 17,
+    "marks": {
+      "A": 0,
+      "B": 0,
+      "C": 0
+    },
+    "preferred": [],
+    "reason": "B has the right signature sequence but says 11:48 is two minutes before noon. A invents a duplicate fee rule and C reverses the policy."
+  },
+  {
+    "group": 18,
+    "marks": {
+      "A": 0,
+      "B": 0,
+      "C": 2,
+      "D": 0
+    },
+    "preferred": [
+      "C"
+    ],
+    "reason": "C connects the strip to the drawer and the brother taking it without having noticed it. A retrieves it and D has him already examine it."
+  },
+  {
+    "group": 19,
+    "marks": {
+      "A": 0,
+      "B": 0,
+      "C": 0,
+      "D": 0
+    },
+    "preferred": [],
+    "reason": "B places a blank label in a print and supplies no way for the father to identify it. The other proposals do not identify a specific print either."
+  },
+  {
+    "group": 20,
+    "marks": {
+      "A": 0,
+      "B": 0,
+      "C": 0
+    },
+    "preferred": [],
+    "reason": "The price is never recorded on the white sheet. A contradicts the fact of payment."
+  },
+  {
+    "group": 21,
+    "marks": {
+      "A": 0,
+      "B": 1,
+      "C": 1
+    },
+    "preferred": [],
+    "reason": "B and C imply the necessary subsurface comparison was not measured, then repeat both boundaries. A supplies an interception story without establishing whether there was enough evidence to compare delivery."
+  },
+  {
+    "group": 22,
+    "marks": {
+      "A": 0,
+      "B": 0,
+      "C": 0
+    },
+    "preferred": [],
+    "reason": "A and B invent that a late second email voids the previous result. C says the fee was waived."
+  },
+  {
+    "group": 23,
+    "marks": {
+      "A": 0,
+      "B": 1,
+      "C": 1,
+      "D": 0
+    },
+    "preferred": [],
+    "reason": "B gives comparative subsurface observations and C adds a collector on both sides. The undefined they and the awkward buried bags need revision. A and D assert an effect from bag construction."
+  },
+  {
+    "group": 24,
+    "marks": {
+      "A": 0,
+      "B": 1,
+      "C": 0,
+      "D": 1
+    },
+    "preferred": [],
+    "reason": "B and D remove the table while leaving the rubbing available. The hidden cash detour and the too-heavy table being carried need work."
+  }
+]

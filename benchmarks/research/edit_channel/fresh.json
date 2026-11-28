@@ -1,0 +1,12 @@
+[
+  {"id":"weather-column","source":"A belt of showers have moved out to sea. The two gauges nearest the water has each recorded less rain than the gauge at the school.","edits":[["showers have moved","showers has moved"],["water has each","water have each"]]},
+  {"id":"letterpress","source":"The first thing you notice are the smell. The men by the window do their best to work through it. Your asked to leave by the side door.","edits":[["notice are the smell","notice is the smell"],["Your asked","You're asked"]]},
+  {"id":"methods","source":"The evening dose had no affect on the reading. Two readers recorded there estimates before the sheet was turned over.","edits":[["no affect","no effect"],["there estimates","their estimates"]]},
+  {"id":"script","source":"In the last scene the sisters goes down to the stream. Only one returns, carrying a shoe. Its the shoe we saw drying above the stove.","edits":[["sisters goes","sisters go"],["Its the shoe","It's the shoe"]]},
+  {"id":"permit","source":"A list of rooms are attached to the permit. Where a room has two doors, the arrow on the drawing indicates which one is to be locked.","edits":[["rooms are attached","rooms is attached"]]},
+  {"id":"postcard","source":"We walked farther then I remembered. By the time we saw the cottage its windows were dark. I was to tired to look for the spare key.","edits":[["farther then","farther than"],["was to tired","was too tired"]]},
+  {"id":"index","source":"The indexer copied this sentence exactly as printed in the letter. On page six the child wrote, “Yesterday the birds was louder.” The error identifies the earlier printing.","edits":[]},
+  {"id":"stage-voice","source":"Mick says it the same way every night. “The boats is late,” he tells the empty quay. When somebody tried to correct his line the old actor put his coat on and went home.","edits":[]},
+  {"id":"clinical","source":"Her affect was flat. The departure did little to affect the mood on the ward. The relief nurse knows how to effect a change without waking the other patients.","edits":[]},
+  {"id":"subjunctive","source":"If the watch were mine I would wear it. Its hands go round, and the little bird does sing, but neither of us has the key.","edits":[]}
+]

@@ -49,9 +49,11 @@ quantization, accelerator, cache policy, and comparable load when reproducing ti
 The harness hashes tokenizer files and stores provider checkpoint IDs and serving conditions.
 The inference server controls the weights actually loaded and the degree of determinism.
 
-An interrupted run keeps each completed trial in `generation/results.jsonl`. Keep the partial
-run and use a new directory for a full replication. Missing, failed, or unreviewed pairs
-block promotion. The new run records its own configuration and artifacts.
+An interrupted run keeps each completed trial in `generation/results.jsonl`. Use
+`python -m thecla.experiment generate RUN --resume` with the frozen source and the same
+serving setup. The harness checks the manifest and resumes at the first missing trial.
+Completed failures stay in the record. Use a fresh directory for a new attempt or a full
+replication. Missing, failed, and unreviewed pairs block promotion.
 
 ## Review and report
 

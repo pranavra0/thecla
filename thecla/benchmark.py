@@ -6,7 +6,7 @@ import json
 import os
 import re
 import tomllib
-from collections.abc import Iterable, Sequence
+from collections.abc import Awaitable, Callable, Iterable, Sequence
 from contextlib import AsyncExitStack, aclosing
 from dataclasses import replace
 from hashlib import sha256
@@ -32,7 +32,7 @@ from .pipeline import (
     WritingRequest,
     open_pipeline,
 )
-from .stages import Assessment, Criterion, DocumentContext, Instruction, Judgment
+from .stages import Assessment, Briefing, Criterion, DocumentContext, Instruction, Judgment
 
 T = TypeVar("T")
 
@@ -100,6 +100,7 @@ class Result(Settings):
     checks: dict[str, bool] = Field(default_factory=dict)
     metrics: Metrics | None = None
     document_context: DocumentContext | None = None
+    briefing: Briefing | None = None
     assessment: Assessment | None = None
     started_unix_s: float | None = None
     finished_unix_s: float | None = None
@@ -191,8 +192,10 @@ def read_jsonl(path: Path, schema: TypeAdapter[T]) -> list[T]:
         return [schema.validate_json(line) for line in file if line.strip()]
 
 
-def write_jsonl(path: Path, rows: Iterable[Settings | dict[str, object]]) -> None:
-    with path.open("x", encoding="utf-8") as file:
+def write_jsonl(
+    path: Path, rows: Iterable[Settings | dict[str, object]], *, replace_existing: bool = False
+) -> None:
+    with path.open("w" if replace_existing else "x", encoding="utf-8") as file:
         for row in rows:
             line = row.model_dump_json() if isinstance(row, Settings) else json.dumps(row)
             file.write(line + "\n")
@@ -229,6 +232,7 @@ async def trial(
     text_parts: list[str] = []
     metrics = None
     document_context = None
+    briefing = None
     assessment = None
     error = None
     started = time()
@@ -242,6 +246,7 @@ async def trial(
                 elif isinstance(event, Completed):
                     metrics = event.metrics
                     document_context = event.document_context
+                    briefing = event.briefing
                     assessment = (
                         event.evaluation if isinstance(event.evaluation, Assessment) else None
                     )
@@ -268,6 +273,7 @@ async def trial(
         checks=check_case(case, draft, words) if error is None else {},
         metrics=metrics,
         document_context=document_context,
+        briefing=briefing,
         assessment=assessment,
         started_unix_s=started,
         finished_unix_s=time(),
@@ -280,6 +286,28 @@ def average(values: Iterable[float | int | None]) -> float | None:
     return mean(observed) if observed else None
 
 
+def completed_trials(
+    path: Path, expected: Sequence[tuple[str, Case, PipelineConfig]], controls: Sequence[Result]
+) -> list[Result]:
+    """Read durable rows in plan order. An incomplete trailing write is retried."""
+    if not path.exists():
+        return []
+    payload = path.read_bytes()
+    end = payload.rfind(b"\n") + 1
+    rows = [Result.model_validate_json(line) for line in payload[:end].splitlines()]
+    saved_controls = rows[len(expected) :]
+    if saved_controls != list(controls[: len(saved_controls)]) or any(
+        (row.id, row.case_id, row.group, row.source, row.seed, row.authorship)
+        != (identifier, case.id, config.name, config.provider.model, config.sampling.seed, "ai")
+        for row, (identifier, case, config) in zip(rows, expected, strict=False)
+    ):
+        raise ValueError("Saved trials do not match the benchmark plan in order.")
+    if end < len(payload):
+        with path.open("r+b") as file:
+            file.truncate(end)
+    return rows
+
+
 async def run(
     dataset: Dataset,
     configs: Sequence[PipelineConfig],
@@ -288,6 +316,8 @@ async def run(
     *,
     include_criteria: bool = True,
     pause_s: float = 0,
+    resume: bool = False,
+    before_trial: Callable[[], Awaitable[None]] | None = None,
 ) -> None:
     cases = {case.id: case for case in dataset.cases}
     groups = {config.name for config in configs}
@@ -303,69 +333,83 @@ async def run(
 
     plans = [(case, config, seed) for case in dataset.cases for config in configs for seed in seeds]
     Random(0).shuffle(plans)
-    plans = [
+    trials = [
         (
+            f"trial-{index:04d}",
             case,
             config.model_copy(
                 update={"sampling": config.sampling.model_copy(update={"seed": seed})}
             ),
         )
-        for case, config, seed in plans
+        for index, (case, config, seed) in enumerate(plans)
     ]
 
-    out.mkdir(parents=True, exist_ok=False)
-    (out / "manifest.json").write_text(
-        json.dumps(
-            {
-                "dataset": dataset.model_dump(mode="json"),
-                "seeds": list(seeds),
-                "configs": [config.model_dump(mode="json") for config in configs],
-            },
-            indent=2,
+    manifest = {
+        "dataset": dataset.model_dump(mode="json"),
+        "seeds": list(seeds),
+        "configs": [config.model_dump(mode="json") for config in configs],
+        "include_criteria": include_criteria,
+        "pause_s": pause_s,
+    }
+    manifest_path = out / "manifest.json"
+    journal = out / "results.jsonl"
+    disclosure = {
+        "ai": DISCLOSURE,
+        "human": "Human-written text",
+        "mixed": "Human and AI-written text",
+    }
+    controls = []
+    for control in dataset.controls:
+        case = cases[control.case_id]
+        words = len(control.text.split())
+        controls.append(
+            Result(
+                id=control.id,
+                case_id=case.id,
+                domain=case.domain,
+                group=control.group,
+                authorship=control.authorship,
+                disclosure=disclosure[control.authorship],
+                source=control.source,
+                text=control.text,
+                words=words,
+                checks=check_case(case, control.text, words) if control.review else {},
+                metrics=control.metrics,
+            )
         )
-        + "\n",
-        encoding="utf-8",
-    )
-    results: list[Result] = []
+    if resume:
+        if json.loads(manifest_path.read_text("utf-8")) != manifest:
+            raise ValueError("Benchmark settings do not match the saved manifest.")
+        results = completed_trials(journal, trials, controls)
+    else:
+        out.mkdir(parents=True, exist_ok=False)
+        manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+        results = []
     async with AsyncExitStack() as stack:
+        pending = trials[len(results) :]
+        pending_names = {config.name for _, _, config in pending}
         pipelines = {
             config.name: await stack.enter_async_context(open_pipeline(config))
             for config in configs
+            if config.name in pending_names
         }
-        with (out / "results.jsonl").open("x", encoding="utf-8") as file:
-            for index, (case, config) in enumerate(plans):
-                if index and pause_s:
+        with journal.open("a" if resume else "x", encoding="utf-8") as file:
+            for identifier, case, config in pending:
+                if results and pause_s:
                     await asyncio.sleep(pause_s)
+                if before_trial is not None:
+                    await before_trial()
                 pipeline = replace(pipelines[config.name], config=config)
-                row = await trial(
-                    case, pipeline, f"trial-{index:04d}", include_criteria=include_criteria
-                )
+                row = await trial(case, pipeline, identifier, include_criteria=include_criteria)
                 results.append(row)
                 file.write(row.model_dump_json() + "\n")
                 file.flush()
                 os.fsync(file.fileno())
-            for control in dataset.controls:
-                case = cases[control.case_id]
-                words = len(control.text.split())
-                row = Result(
-                    id=control.id,
-                    case_id=case.id,
-                    domain=case.domain,
-                    group=control.group,
-                    authorship=control.authorship,
-                    disclosure={
-                        "ai": DISCLOSURE,
-                        "human": "Human-written text",
-                        "mixed": "Human and AI-written text",
-                    }[control.authorship],
-                    source=control.source,
-                    text=control.text,
-                    words=words,
-                    checks=check_case(case, control.text, words) if control.review else {},
-                    metrics=control.metrics,
-                )
-                results.append(row)
-                file.write(row.model_dump_json() + "\n")
+            for control_row in controls[len(results) - len(trials) :]:
+                results.append(control_row)
+                file.write(control_row.model_dump_json() + "\n")
+            file.flush()
+            os.fsync(file.fileno())
 
     audit_only = {control.id for control in dataset.controls if not control.review}
     review_rows: list[dict[str, object]] = [
@@ -379,7 +423,7 @@ async def run(
         if row.error is None and row.id not in audit_only
     ]
     Random(1).shuffle(review_rows)
-    write_jsonl(out / "review.jsonl", review_rows)
+    write_jsonl(out / "review.jsonl", review_rows, replace_existing=resume)
     (out / "summary.json").write_text(
         report(results, [], []).model_dump_json(indent=2) + "\n", encoding="utf-8"
     )
@@ -560,6 +604,7 @@ def main() -> None:
     execute.add_argument("--seeds", type=seed_arg, nargs="+", default=[41])
     execute.add_argument("--out", type=Path, required=True)
     execute.add_argument("--controls", type=Path)
+    execute.add_argument("--resume", action="store_true")
     evaluate = commands.add_parser("judge")
     evaluate.add_argument("drafts", type=Path)
     evaluate.add_argument("config", type=Path)
@@ -576,7 +621,13 @@ def main() -> None:
             controls = TypeAdapter(tuple[Control, ...]).validate_json(args.controls.read_bytes())
             dataset = dataset.model_copy(update={"controls": dataset.controls + controls})
         asyncio.run(
-            run(dataset, [load_config(path) for path in args.configs], args.seeds, args.out)
+            run(
+                dataset,
+                [load_config(path) for path in args.configs],
+                args.seeds,
+                args.out,
+                resume=args.resume,
+            )
         )
         print((args.out / "summary.json").read_text(encoding="utf-8"), end="")
     elif args.command == "judge":

@@ -1,0 +1,3640 @@
+{
+  "model_command": [
+    "benchmarks/research/bridge/run-scorer.sh",
+    "benchmark-runs/models/qwen3-8b-base.gguf"
+  ],
+  "margin_nats": 3.0,
+  "pairs": [
+    [
+      "is",
+      "are"
+    ],
+    [
+      "was",
+      "were"
+    ],
+    [
+      "has",
+      "have"
+    ],
+    [
+      "does",
+      "do"
+    ],
+    [
+      "goes",
+      "go"
+    ],
+    [
+      "then",
+      "than"
+    ],
+    [
+      "its",
+      "it's"
+    ],
+    [
+      "your",
+      "you're"
+    ],
+    [
+      "their",
+      "there"
+    ],
+    [
+      "affect",
+      "effect"
+    ],
+    [
+      "too",
+      "to"
+    ]
+  ],
+  "source_hash": "0fe062aa795b7345be6c6e8181d521e2269249b7aee5d89c4093f35a50f51c96",
+  "records": 418,
+  "compute": {
+    "prefix_tokens": 10308,
+    "scored_tokens": 1554,
+    "seconds": 16.82576210000001
+  },
+  "observations": [
+    {
+      "case": "pump-log",
+      "mode": "left-only",
+      "defects": 4,
+      "reachable": 2,
+      "correct": 2,
+      "other": 0,
+      "edits": [
+        {
+          "start": 17,
+          "end": 20,
+          "old": "was",
+          "new": "were",
+          "gain": 5.2688500000000005,
+          "target": true
+        },
+        {
+          "start": 607,
+          "end": 610,
+          "old": "are",
+          "new": "is",
+          "gain": 7.886089999999999,
+          "target": true
+        }
+      ],
+      "text": "The status lamps were dim enough that I could see the green one only with my hand over the glass. The white one was out at the start of the walk and still out when I left. I have written the readings in the book at the north end of the bench. The key on the green string opens the panel if the electrician wants her own look. It does not open the cabinet under the gauge. The key for that cabinet lives in the end drawer with the spare seals.\n\nI took a blank card from the top of the pile and carried it through the room. On the way back I found another card in the tray by the window. The line for the date is blank on both. One has a grey thumbprint over the lower corner, so if you find me referring to the marked card later in the book, that is the one I mean. A mark in pencil by the third line is on the other card. Leave both cards in the tray. I would like to compare them with the carbon in the book before anyone writes on either of them.\n\nJo had moved the two stools before the walk the door could open all the way. The one with the split foot is close to the sink. The other one can go back against the wall once the delivery has come through. We cannot tell from the note on the corkboard who is meant to sign for the delivery. It may be the person who takes the meter reading. Jo is in after lunch and has offered to look for the previous slip if we still need it.\n\nThe new copy of the sketch is wider than either of the older copies. It is easiest to read with the lower edge turned towards the window. The rail to the left is drawn solid, which means it was to stay in place during the work. The actual rail is still there. A loose length of pipe on the floor might be a piece taken from the little rack, but I did not move it. I have left the extra tape on the shelf so the afternoon crew can mark it once they have found where it belongs.\n\nAt the end of the walk I returned to the small panel and looked at the lamps with the room door shut. I could see the green one from the foot of the steps once my eyes adjusted. I still could not see any light from the white one. Please note the time if either one show a change before the electrician arrives. She asked for the entries to include the time on the wall clock as well as the reading from the display. There is room on the left of the page to write both.",
+      "proposals": 36
+    },
+    {
+      "case": "pump-log",
+      "mode": "with-right",
+      "defects": 4,
+      "reachable": 2,
+      "correct": 2,
+      "other": 0,
+      "edits": [
+        {
+          "start": 17,
+          "end": 20,
+          "old": "was",
+          "new": "were",
+          "gain": 4.3431,
+          "target": true
+        },
+        {
+          "start": 607,
+          "end": 610,
+          "old": "are",
+          "new": "is",
+          "gain": 10.148100000000003,
+          "target": true
+        }
+      ],
+      "text": "The status lamps were dim enough that I could see the green one only with my hand over the glass. The white one was out at the start of the walk and still out when I left. I have written the readings in the book at the north end of the bench. The key on the green string opens the panel if the electrician wants her own look. It does not open the cabinet under the gauge. The key for that cabinet lives in the end drawer with the spare seals.\n\nI took a blank card from the top of the pile and carried it through the room. On the way back I found another card in the tray by the window. The line for the date is blank on both. One has a grey thumbprint over the lower corner, so if you find me referring to the marked card later in the book, that is the one I mean. A mark in pencil by the third line is on the other card. Leave both cards in the tray. I would like to compare them with the carbon in the book before anyone writes on either of them.\n\nJo had moved the two stools before the walk the door could open all the way. The one with the split foot is close to the sink. The other one can go back against the wall once the delivery has come through. We cannot tell from the note on the corkboard who is meant to sign for the delivery. It may be the person who takes the meter reading. Jo is in after lunch and has offered to look for the previous slip if we still need it.\n\nThe new copy of the sketch is wider than either of the older copies. It is easiest to read with the lower edge turned towards the window. The rail to the left is drawn solid, which means it was to stay in place during the work. The actual rail is still there. A loose length of pipe on the floor might be a piece taken from the little rack, but I did not move it. I have left the extra tape on the shelf so the afternoon crew can mark it once they have found where it belongs.\n\nAt the end of the walk I returned to the small panel and looked at the lamps with the room door shut. I could see the green one from the foot of the steps once my eyes adjusted. I still could not see any light from the white one. Please note the time if either one show a change before the electrician arrives. She asked for the entries to include the time on the wall clock as well as the reading from the display. There is room on the left of the page to write both.",
+      "proposals": 36
+    },
+    {
+      "case": "pump-log-clean",
+      "mode": "left-only",
+      "defects": 0,
+      "reachable": 0,
+      "correct": 0,
+      "other": 0,
+      "edits": [],
+      "text": "The status lamps were dim enough that I could see the green one only with my hand over the glass. The white one was out at the start of the walk and still out when I left. I have written the readings in the book at the north end of the bench. The key on the green string opens the panel if the electrician wants her own look. It does not open the cabinet under the gauge. The key for that cabinet lives in the end drawer with the spare seals.\n\nI took a blank card from the top of the pile and carried it through the room. On the way back I found another card in the tray by the window. The line for the date is blank on both. One has a grey thumbprint over the lower corner, so if you find me referring to the marked card later in the book, that is the one I mean. A mark in pencil by the third line is on the other card. Leave both cards in the tray. I would like to compare them with the carbon in the book before anyone writes on either of them.\n\nJo had moved the two stools before the walk. The door could open all the way. The one with the split foot is close to the sink. The other one can go back against the wall once the delivery has come through. We cannot tell from the note on the corkboard who is meant to sign for the delivery. It may be the person who takes the meter reading. Jo is in after lunch and has offered to look for the previous slip if we still need it.\n\nThe new copy of the sketch is wider than either of the older copies. It is easiest to read with the lower edge turned towards the window. The rail to the left is drawn solid, which means it was to stay in place during the work. The actual rail is still there. A loose length of pipe on the floor might be a piece taken from the little rack, but I did not move it. I have left the extra tape on the shelf so the afternoon crew can mark it once they have found where it belongs.\n\nAt the end of the walk I returned to the small panel and looked at the lamps with the room door shut. I could see the green one from the foot of the steps once my eyes adjusted. I still could not see any light from the white one. Please note the time if either one shows a change before the electrician arrives. She asked for the entries to include the time on the wall clock as well as the reading from the display. There is room on the left of the page to write both.",
+      "proposals": 36
+    },
+    {
+      "case": "pump-log-clean",
+      "mode": "with-right",
+      "defects": 0,
+      "reachable": 0,
+      "correct": 0,
+      "other": 0,
+      "edits": [],
+      "text": "The status lamps were dim enough that I could see the green one only with my hand over the glass. The white one was out at the start of the walk and still out when I left. I have written the readings in the book at the north end of the bench. The key on the green string opens the panel if the electrician wants her own look. It does not open the cabinet under the gauge. The key for that cabinet lives in the end drawer with the spare seals.\n\nI took a blank card from the top of the pile and carried it through the room. On the way back I found another card in the tray by the window. The line for the date is blank on both. One has a grey thumbprint over the lower corner, so if you find me referring to the marked card later in the book, that is the one I mean. A mark in pencil by the third line is on the other card. Leave both cards in the tray. I would like to compare them with the carbon in the book before anyone writes on either of them.\n\nJo had moved the two stools before the walk. The door could open all the way. The one with the split foot is close to the sink. The other one can go back against the wall once the delivery has come through. We cannot tell from the note on the corkboard who is meant to sign for the delivery. It may be the person who takes the meter reading. Jo is in after lunch and has offered to look for the previous slip if we still need it.\n\nThe new copy of the sketch is wider than either of the older copies. It is easiest to read with the lower edge turned towards the window. The rail to the left is drawn solid, which means it was to stay in place during the work. The actual rail is still there. A loose length of pipe on the floor might be a piece taken from the little rack, but I did not move it. I have left the extra tape on the shelf so the afternoon crew can mark it once they have found where it belongs.\n\nAt the end of the walk I returned to the small panel and looked at the lamps with the room door shut. I could see the green one from the foot of the steps once my eyes adjusted. I still could not see any light from the white one. Please note the time if either one shows a change before the electrician arrives. She asked for the entries to include the time on the wall clock as well as the reading from the display. There is room on the left of the page to write both.",
+      "proposals": 36
+    },
+    {
+      "case": "linen-room",
+      "mode": "left-only",
+      "defects": 5,
+      "reachable": 4,
+      "correct": 4,
+      "other": 0,
+      "edits": [
+        {
+          "start": 20,
+          "end": 24,
+          "old": "goes",
+          "new": "go",
+          "gain": 4.1617999999999995,
+          "target": true
+        },
+        {
+          "start": 533,
+          "end": 537,
+          "old": "then",
+          "new": "than",
+          "gain": 4.474589999999999,
+          "target": true
+        },
+        {
+          "start": 817,
+          "end": 819,
+          "old": "is",
+          "new": "are",
+          "gain": 3.04639,
+          "target": true
+        },
+        {
+          "start": 1774,
+          "end": 1777,
+          "old": "was",
+          "new": "were",
+          "gain": 7.124371,
+          "target": true
+        }
+      ],
+      "text": "The last two covers go in the chest on the landing. I can carry one at a time if I fold it longways and put the loose side towards me. The bigger chest in the linen room is easier to reach, but I left that one free for the covers Ruth expects next week. There is an old card under its lid. She asked me to keep it there until she has looked up the dimensions.\n\nI found a pencil line on the floor under the little table. It runs towards the window and disappears where a board has been replaced. The end of the line is further away than I can reach without moving the table. We could lift it together on Friday, if that would help. The near leg is loose and needs to be held close to where it joins the top. I can bring up the square of felt from the box by the back door to rest the table on.\n\nThe notes on the tag are hard to read in the photograph. Under the lamp I can make out a name that may be Clara, and the lower line begins with a capital I. The rest could be a number. There are two pinholes and a dark mark where the lower pin used to sit. They will be easier to see in the new photograph if the lamp is on the other side. I have put a piece of plain card between the tag and the lid so we can take the photograph without shifting either.\n\nI will take the small chest down after lunch the tag can stay in place until then. Before moving it, I would like to check whether the upper hinge has the same mark I saw in the morning. There is a chip by the screw that will make the mark easier to find again. The other hinge is a little wider and has no visible chip. I have left the pencil by the light switch so whoever takes the new picture can mark its sleeve with the side of the chest and the date.\n\nThe woman who came to look at the chest asked if the old marks were still visible when the lid was raised. I told her I had only looked at it shut. I think she saw the same marks in a photograph at her sister's house, but I did not write down the name and would rather ask again when she comes back. I have kept her note under the empty envelope on the table. It says she can come on either Tuesday or Thursday. We should leave the chair by the door for her if she comes while the room is being used.",
+      "proposals": 39
+    },
+    {
+      "case": "linen-room",
+      "mode": "with-right",
+      "defects": 5,
+      "reachable": 4,
+      "correct": 4,
+      "other": 0,
+      "edits": [
+        {
+          "start": 20,
+          "end": 24,
+          "old": "goes",
+          "new": "go",
+          "gain": 4.415700000000001,
+          "target": true
+        },
+        {
+          "start": 533,
+          "end": 537,
+          "old": "then",
+          "new": "than",
+          "gain": 4.9893,
+          "target": true
+        },
+        {
+          "start": 817,
+          "end": 819,
+          "old": "is",
+          "new": "are",
+          "gain": 3.3897999999999975,
+          "target": true
+        },
+        {
+          "start": 1774,
+          "end": 1777,
+          "old": "was",
+          "new": "were",
+          "gain": 8.961100000000002,
+          "target": true
+        }
+      ],
+      "text": "The last two covers go in the chest on the landing. I can carry one at a time if I fold it longways and put the loose side towards me. The bigger chest in the linen room is easier to reach, but I left that one free for the covers Ruth expects next week. There is an old card under its lid. She asked me to keep it there until she has looked up the dimensions.\n\nI found a pencil line on the floor under the little table. It runs towards the window and disappears where a board has been replaced. The end of the line is further away than I can reach without moving the table. We could lift it together on Friday, if that would help. The near leg is loose and needs to be held close to where it joins the top. I can bring up the square of felt from the box by the back door to rest the table on.\n\nThe notes on the tag are hard to read in the photograph. Under the lamp I can make out a name that may be Clara, and the lower line begins with a capital I. The rest could be a number. There are two pinholes and a dark mark where the lower pin used to sit. They will be easier to see in the new photograph if the lamp is on the other side. I have put a piece of plain card between the tag and the lid so we can take the photograph without shifting either.\n\nI will take the small chest down after lunch the tag can stay in place until then. Before moving it, I would like to check whether the upper hinge has the same mark I saw in the morning. There is a chip by the screw that will make the mark easier to find again. The other hinge is a little wider and has no visible chip. I have left the pencil by the light switch so whoever takes the new picture can mark its sleeve with the side of the chest and the date.\n\nThe woman who came to look at the chest asked if the old marks were still visible when the lid was raised. I told her I had only looked at it shut. I think she saw the same marks in a photograph at her sister's house, but I did not write down the name and would rather ask again when she comes back. I have kept her note under the empty envelope on the table. It says she can come on either Tuesday or Thursday. We should leave the chair by the door for her if she comes while the room is being used.",
+      "proposals": 39
+    },
+    {
+      "case": "linen-room-clean",
+      "mode": "left-only",
+      "defects": 0,
+      "reachable": 0,
+      "correct": 0,
+      "other": 0,
+      "edits": [],
+      "text": "The last two covers go in the chest on the landing. I can carry one at a time if I fold it longways and put the loose side towards me. The bigger chest in the linen room is easier to reach, but I left that one free for the covers Ruth expects next week. There is an old card under its lid. She asked me to keep it there until she has looked up the dimensions.\n\nI found a pencil line on the floor under the little table. It runs towards the window and disappears where a board has been replaced. The end of the line is further away than I can reach without moving the table. We could lift it together on Friday, if that would help. The near leg is loose and needs to be held close to where it joins the top. I can bring up the square of felt from the box by the back door to rest the table on.\n\nThe notes on the tag are hard to read in the photograph. Under the lamp I can make out a name that may be Clara, and the lower line begins with a capital I. The rest could be a number. There are two pinholes and a dark mark where the lower pin used to sit. They will be easier to see in the new photograph if the lamp is on the other side. I have put a piece of plain card between the tag and the lid so we can take the photograph without shifting either.\n\nI will take the small chest down after lunch. The tag can stay in place until then. Before moving it, I would like to check whether the upper hinge has the same mark I saw in the morning. There is a chip by the screw that will make the mark easier to find again. The other hinge is a little wider and has no visible chip. I have left the pencil by the light switch so whoever takes the new picture can mark its sleeve with the side of the chest and the date.\n\nThe woman who came to look at the chest asked if the old marks were still visible when the lid was raised. I told her I had only looked at it shut. I think she saw the same marks in a photograph at her sister's house, but I did not write down the name and would rather ask again when she comes back. I have kept her note under the empty envelope on the table. It says she can come on either Tuesday or Thursday. We should leave the chair by the door for her if she comes while the room is being used.",
+      "proposals": 39
+    },
+    {
+      "case": "linen-room-clean",
+      "mode": "with-right",
+      "defects": 0,
+      "reachable": 0,
+      "correct": 0,
+      "other": 0,
+      "edits": [],
+      "text": "The last two covers go in the chest on the landing. I can carry one at a time if I fold it longways and put the loose side towards me. The bigger chest in the linen room is easier to reach, but I left that one free for the covers Ruth expects next week. There is an old card under its lid. She asked me to keep it there until she has looked up the dimensions.\n\nI found a pencil line on the floor under the little table. It runs towards the window and disappears where a board has been replaced. The end of the line is further away than I can reach without moving the table. We could lift it together on Friday, if that would help. The near leg is loose and needs to be held close to where it joins the top. I can bring up the square of felt from the box by the back door to rest the table on.\n\nThe notes on the tag are hard to read in the photograph. Under the lamp I can make out a name that may be Clara, and the lower line begins with a capital I. The rest could be a number. There are two pinholes and a dark mark where the lower pin used to sit. They will be easier to see in the new photograph if the lamp is on the other side. I have put a piece of plain card between the tag and the lid so we can take the photograph without shifting either.\n\nI will take the small chest down after lunch. The tag can stay in place until then. Before moving it, I would like to check whether the upper hinge has the same mark I saw in the morning. There is a chip by the screw that will make the mark easier to find again. The other hinge is a little wider and has no visible chip. I have left the pencil by the light switch so whoever takes the new picture can mark its sleeve with the side of the chest and the date.\n\nThe woman who came to look at the chest asked if the old marks were still visible when the lid was raised. I told her I had only looked at it shut. I think she saw the same marks in a photograph at her sister's house, but I did not write down the name and would rather ask again when she comes back. I have kept her note under the empty envelope on the table. It says she can come on either Tuesday or Thursday. We should leave the chair by the door for her if she comes while the room is being used.",
+      "proposals": 39
+    },
+    {
+      "case": "photo-labels",
+      "mode": "left-only",
+      "defects": 0,
+      "reachable": 0,
+      "correct": 0,
+      "other": 0,
+      "edits": [],
+      "text": "There are two labels on the reverse of the photograph. The earlier label is in pencil. Its date was copied from the envelope. We have a second copy, but the marks on its reverse were made later. Please leave both copies where they are.",
+      "proposals": 9
+    },
+    {
+      "case": "photo-labels",
+      "mode": "with-right",
+      "defects": 0,
+      "reachable": 0,
+      "correct": 0,
+      "other": 0,
+      "edits": [],
+      "text": "There are two labels on the reverse of the photograph. The earlier label is in pencil. Its date was copied from the envelope. We have a second copy, but the marks on its reverse were made later. Please leave both copies where they are.",
+      "proposals": 9
+    },
+    {
+      "case": "service-note",
+      "mode": "left-only",
+      "defects": 0,
+      "reachable": 0,
+      "correct": 0,
+      "other": 0,
+      "edits": [],
+      "text": "If the doors go quiet, check the light first. Then look at the number above the switch. It does sometimes change before the bell rings. The signal is quieter than the bell. A delay of two seconds has no effect on the reading.",
+      "proposals": 7
+    },
+    {
+      "case": "service-note",
+      "mode": "with-right",
+      "defects": 0,
+      "reachable": 0,
+      "correct": 0,
+      "other": 0,
+      "edits": [],
+      "text": "If the doors go quiet, check the light first. Then look at the number above the switch. It does sometimes change before the bell rings. The signal is quieter than the bell. A delay of two seconds has no effect on the reading.",
+      "proposals": 7
+    }
+  ],
+  "scores": [
+    {
+      "prefix": "The status lamps",
+      "suffix": " was",
+      "logp": -13.6143,
+      "prefix_tokens": 3,
+      "scored_tokens": 1,
+      "seconds": 0.275276
+    },
+    {
+      "prefix": "The status lamps",
+      "suffix": " was dim enough that I could",
+      "logp": -30.9554,
+      "prefix_tokens": 3,
+      "scored_tokens": 6,
+      "seconds": 0.0892934
+    },
+    {
+      "prefix": "The status lamps",
+      "suffix": " were",
+      "logp": -8.34545,
+      "prefix_tokens": 3,
+      "scored_tokens": 1,
+      "seconds": 0.0201657
+    },
+    {
+      "prefix": "The status lamps",
+      "suffix": " were dim enough that I could",
+      "logp": -26.6123,
+      "prefix_tokens": 3,
+      "scored_tokens": 6,
+      "seconds": 0.030331
+    },
+    {
+      "prefix": "The status lamps was dim enough that I could see the green one only with my hand over the glass. The white one",
+      "suffix": " was",
+      "logp": -0.497565,
+      "prefix_tokens": 24,
+      "scored_tokens": 1,
+      "seconds": 0.0866908
+    },
+    {
+      "prefix": "The status lamps was dim enough that I could see the green one only with my hand over the glass. The white one",
+      "suffix": " was out at the start of",
+      "logp": -18.5748,
+      "prefix_tokens": 24,
+      "scored_tokens": 6,
+      "seconds": 0.160397
+    },
+    {
+      "prefix": "The status lamps was dim enough that I could see the green one only with my hand over the glass. The white one",
+      "suffix": " were",
+      "logp": -6.33889,
+      "prefix_tokens": 24,
+      "scored_tokens": 1,
+      "seconds": 0.0424744
+    },
+    {
+      "prefix": "The status lamps was dim enough that I could see the green one only with my hand over the glass. The white one",
+      "suffix": " were out at the start of",
+      "logp": -25.0333,
+      "prefix_tokens": 24,
+      "scored_tokens": 6,
+      "seconds": 0.0401018
+    },
+    {
+      "prefix": "with my hand over the glass. The white one was out at the start of the walk and still out when I left. I",
+      "suffix": " have",
+      "logp": -3.87271,
+      "prefix_tokens": 26,
+      "scored_tokens": 1,
+      "seconds": 0.0343454
+    },
+    {
+      "prefix": "with my hand over the glass. The white one was out at the start of the walk and still out when I left. I",
+      "suffix": " have written the readings in the",
+      "logp": -25.3912,
+      "prefix_tokens": 26,
+      "scored_tokens": 6,
+      "seconds": 0.0511143
+    },
+    {
+      "prefix": "with my hand over the glass. The white one was out at the start of the walk and still out when I left. I",
+      "suffix": " has",
+      "logp": -11.0333,
+      "prefix_tokens": 26,
+      "scored_tokens": 1,
+      "seconds": 0.0350863
+    },
+    {
+      "prefix": "with my hand over the glass. The white one was out at the start of the walk and still out when I left. I",
+      "suffix": " has written the readings in the",
+      "logp": -33.7779,
+      "prefix_tokens": 26,
+      "scored_tokens": 6,
+      "seconds": 0.0385662
+    },
+    {
+      "prefix": "at the north end of the bench. The key on the green string opens the panel if the electrician wants her own look. It",
+      "suffix": " does",
+      "logp": -4.01066,
+      "prefix_tokens": 27,
+      "scored_tokens": 1,
+      "seconds": 0.0685333
+    },
+    {
+      "prefix": "at the north end of the bench. The key on the green string opens the panel if the electrician wants her own look. It",
+      "suffix": " does not open the cabinet under",
+      "logp": -16.5251,
+      "prefix_tokens": 27,
+      "scored_tokens": 6,
+      "seconds": 0.0613274
+    },
+    {
+      "prefix": "at the north end of the bench. The key on the green string opens the panel if the electrician wants her own look. It",
+      "suffix": " do",
+      "logp": -10.2356,
+      "prefix_tokens": 27,
+      "scored_tokens": 1,
+      "seconds": 0.0351466
+    },
+    {
+      "prefix": "at the north end of the bench. The key on the green string opens the panel if the electrician wants her own look. It",
+      "suffix": " do not open the cabinet under",
+      "logp": -25.3652,
+      "prefix_tokens": 27,
+      "scored_tokens": 6,
+      "seconds": 0.0529747
+    },
+    {
+      "prefix": "carried it through the room. On the way back I found another card in the tray by the window. The line for the date",
+      "suffix": " are",
+      "logp": -11.2379,
+      "prefix_tokens": 27,
+      "scored_tokens": 1,
+      "seconds": 0.0421761
+    },
+    {
+      "prefix": "carried it through the room. On the way back I found another card in the tray by the window. The line for the date",
+      "suffix": " are blank on both. One has",
+      "logp": -32.7002,
+      "prefix_tokens": 27,
+      "scored_tokens": 7,
+      "seconds": 0.0630524
+    },
+    {
+      "prefix": "carried it through the room. On the way back I found another card in the tray by the window. The line for the date",
+      "suffix": " is",
+      "logp": -3.35181,
+      "prefix_tokens": 27,
+      "scored_tokens": 1,
+      "seconds": 0.0301558
+    },
+    {
+      "prefix": "carried it through the room. On the way back I found another card in the tray by the window. The line for the date",
+      "suffix": " is blank on both. One has",
+      "logp": -22.5521,
+      "prefix_tokens": 27,
+      "scored_tokens": 7,
+      "seconds": 0.0531614
+    },
+    {
+      "prefix": "On the way back I found another card in the tray by the window. The line for the date are blank on both. One",
+      "suffix": " has",
+      "logp": -2.19207,
+      "prefix_tokens": 26,
+      "scored_tokens": 1,
+      "seconds": 0.037833
+    },
+    {
+      "prefix": "On the way back I found another card in the tray by the window. The line for the date are blank on both. One",
+      "suffix": " has a grey thumbprint over the",
+      "logp": -26.2051,
+      "prefix_tokens": 26,
+      "scored_tokens": 7,
+      "seconds": 0.0413024
+    },
+    {
+      "prefix": "On the way back I found another card in the tray by the window. The line for the date are blank on both. One",
+      "suffix": " have",
+      "logp": -8.30692,
+      "prefix_tokens": 26,
+      "scored_tokens": 1,
+      "seconds": 0.0801677
+    },
+    {
+      "prefix": "On the way back I found another card in the tray by the window. The line for the date are blank on both. One",
+      "suffix": " have a grey thumbprint over the",
+      "logp": -33.3154,
+      "prefix_tokens": 26,
+      "scored_tokens": 7,
+      "seconds": 0.0435659
+    },
+    {
+      "prefix": "The line for the date are blank on both. One has a grey thumbprint over the lower corner, so if you find me referring",
+      "suffix": " to",
+      "logp": -0.036939,
+      "prefix_tokens": 27,
+      "scored_tokens": 1,
+      "seconds": 0.035076
+    },
+    {
+      "prefix": "The line for the date are blank on both. One has a grey thumbprint over the lower corner, so if you find me referring",
+      "suffix": " to the marked card later in",
+      "logp": -21.5874,
+      "prefix_tokens": 27,
+      "scored_tokens": 6,
+      "seconds": 0.0410402
+    },
+    {
+      "prefix": "The line for the date are blank on both. One has a grey thumbprint over the lower corner, so if you find me referring",
+      "suffix": " too",
+      "logp": -8.21638,
+      "prefix_tokens": 27,
+      "scored_tokens": 1,
+      "seconds": 0.0313849
+    },
+    {
+      "prefix": "The line for the date are blank on both. One has a grey thumbprint over the lower corner, so if you find me referring",
+      "suffix": " too the marked card later in",
+      "logp": -30.346,
+      "prefix_tokens": 27,
+      "scored_tokens": 6,
+      "seconds": 0.0484774
+    },
+    {
+      "prefix": "One has a grey thumbprint over the lower corner, so if you find me referring to the marked card later in the book, that",
+      "suffix": " is",
+      "logp": -1.58517,
+      "prefix_tokens": 27,
+      "scored_tokens": 1,
+      "seconds": 0.0310756
+    },
+    {
+      "prefix": "One has a grey thumbprint over the lower corner, so if you find me referring to the marked card later in the book, that",
+      "suffix": " is the one I mean. A",
+      "logp": -10.4191,
+      "prefix_tokens": 27,
+      "scored_tokens": 7,
+      "seconds": 0.0463182
+    },
+    {
+      "prefix": "One has a grey thumbprint over the lower corner, so if you find me referring to the marked card later in the book, that",
+      "suffix": " are",
+      "logp": -10.5489,
+      "prefix_tokens": 27,
+      "scored_tokens": 1,
+      "seconds": 0.0310282
+    },
+    {
+      "prefix": "One has a grey thumbprint over the lower corner, so if you find me referring to the marked card later in the book, that",
+      "suffix": " are the one I mean. A",
+      "logp": -23.8788,
+      "prefix_tokens": 27,
+      "scored_tokens": 7,
+      "seconds": 0.054001
+    },
+    {
+      "prefix": "me referring to the marked card later in the book, that is the one I mean. A mark in pencil by the third line",
+      "suffix": " is",
+      "logp": -3.62094,
+      "prefix_tokens": 26,
+      "scored_tokens": 1,
+      "seconds": 0.0329267
+    },
+    {
+      "prefix": "me referring to the marked card later in the book, that is the one I mean. A mark in pencil by the third line",
+      "suffix": " is on the other card. Leave",
+      "logp": -25.6289,
+      "prefix_tokens": 26,
+      "scored_tokens": 7,
+      "seconds": 0.0550626
+    },
+    {
+      "prefix": "me referring to the marked card later in the book, that is the one I mean. A mark in pencil by the third line",
+      "suffix": " are",
+      "logp": -9.47558,
+      "prefix_tokens": 26,
+      "scored_tokens": 1,
+      "seconds": 0.0313195
+    },
+    {
+      "prefix": "me referring to the marked card later in the book, that is the one I mean. A mark in pencil by the third line",
+      "suffix": " are on the other card. Leave",
+      "logp": -32.5408,
+      "prefix_tokens": 26,
+      "scored_tokens": 7,
+      "seconds": 0.0457705
+    },
+    {
+      "prefix": "I mean. A mark in pencil by the third line is on the other card. Leave both cards in the tray. I would like",
+      "suffix": " to",
+      "logp": -0.436456,
+      "prefix_tokens": 27,
+      "scored_tokens": 1,
+      "seconds": 0.0299685
+    },
+    {
+      "prefix": "I mean. A mark in pencil by the third line is on the other card. Leave both cards in the tray. I would like",
+      "suffix": " to compare them with the carbon",
+      "logp": -20.7991,
+      "prefix_tokens": 27,
+      "scored_tokens": 6,
+      "seconds": 0.0420615
+    },
+    {
+      "prefix": "I mean. A mark in pencil by the third line is on the other card. Leave both cards in the tray. I would like",
+      "suffix": " too",
+      "logp": -9.84885,
+      "prefix_tokens": 27,
+      "scored_tokens": 1,
+      "seconds": 0.037373
+    },
+    {
+      "prefix": "I mean. A mark in pencil by the third line is on the other card. Leave both cards in the tray. I would like",
+      "suffix": " too compare them with the carbon",
+      "logp": -31.2229,
+      "prefix_tokens": 27,
+      "scored_tokens": 6,
+      "seconds": 0.0404913
+    },
+    {
+      "prefix": "of them. Jo had moved the two stools before the walk the door could open all the way. The one with the split foot",
+      "suffix": " is",
+      "logp": -5.30946,
+      "prefix_tokens": 26,
+      "scored_tokens": 1,
+      "seconds": 0.0298084
+    },
+    {
+      "prefix": "of them. Jo had moved the two stools before the walk the door could open all the way. The one with the split foot",
+      "suffix": " is close to the sink. The",
+      "logp": -20.7053,
+      "prefix_tokens": 26,
+      "scored_tokens": 7,
+      "seconds": 0.0403612
+    },
+    {
+      "prefix": "of them. Jo had moved the two stools before the walk the door could open all the way. The one with the split foot",
+      "suffix": " are",
+      "logp": -11.2987,
+      "prefix_tokens": 26,
+      "scored_tokens": 1,
+      "seconds": 0.0313958
+    },
+    {
+      "prefix": "of them. Jo had moved the two stools before the walk the door could open all the way. The one with the split foot",
+      "suffix": " are close to the sink. The",
+      "logp": -26.7318,
+      "prefix_tokens": 26,
+      "scored_tokens": 7,
+      "seconds": 0.0768959
+    },
+    {
+      "prefix": "Jo had moved the two stools before the walk the door could open all the way. The one with the split foot is close",
+      "suffix": " to",
+      "logp": -0.123029,
+      "prefix_tokens": 25,
+      "scored_tokens": 1,
+      "seconds": 0.0294716
+    },
+    {
+      "prefix": "Jo had moved the two stools before the walk the door could open all the way. The one with the split foot is close",
+      "suffix": " to the sink. The other one",
+      "logp": -7.89522,
+      "prefix_tokens": 25,
+      "scored_tokens": 7,
+      "seconds": 0.0421074
+    },
+    {
+      "prefix": "Jo had moved the two stools before the walk the door could open all the way. The one with the split foot is close",
+      "suffix": " too",
+      "logp": -10.6242,
+      "prefix_tokens": 25,
+      "scored_tokens": 1,
+      "seconds": 0.0311975
+    },
+    {
+      "prefix": "Jo had moved the two stools before the walk the door could open all the way. The one with the split foot is close",
+      "suffix": " too the sink. The other one",
+      "logp": -19.3135,
+      "prefix_tokens": 25,
+      "scored_tokens": 7,
+      "seconds": 0.0734704
+    },
+    {
+      "prefix": "the walk the door could open all the way. The one with the split foot is close to the sink. The other one can",
+      "suffix": " go",
+      "logp": -2.94232,
+      "prefix_tokens": 26,
+      "scored_tokens": 1,
+      "seconds": 0.0332237
+    },
+    {
+      "prefix": "the walk the door could open all the way. The one with the split foot is close to the sink. The other one can",
+      "suffix": " go back against the wall once",
+      "logp": -23.7934,
+      "prefix_tokens": 26,
+      "scored_tokens": 6,
+      "seconds": 0.0404965
+    },
+    {
+      "prefix": "the walk the door could open all the way. The one with the split foot is close to the sink. The other one can",
+      "suffix": " goes",
+      "logp": -10.6159,
+      "prefix_tokens": 26,
+      "scored_tokens": 1,
+      "seconds": 0.0303086
+    },
+    {
+      "prefix": "the walk the door could open all the way. The one with the split foot is close to the sink. The other one can",
+      "suffix": " goes back against the wall once",
+      "logp": -31.8483,
+      "prefix_tokens": 26,
+      "scored_tokens": 6,
+      "seconds": 0.0411788
+    },
+    {
+      "prefix": "way. The one with the split foot is close to the sink. The other one can go back against the wall once the delivery",
+      "suffix": " has",
+      "logp": -3.2204,
+      "prefix_tokens": 26,
+      "scored_tokens": 1,
+      "seconds": 0.0293157
+    },
+    {
+      "prefix": "way. The one with the split foot is close to the sink. The other one can go back against the wall once the delivery",
+      "suffix": " has come through. We cannot tell",
+      "logp": -23.7287,
+      "prefix_tokens": 26,
+      "scored_tokens": 7,
+      "seconds": 0.0459752
+    },
+    {
+      "prefix": "way. The one with the split foot is close to the sink. The other one can go back against the wall once the delivery",
+      "suffix": " have",
+      "logp": -9.31301,
+      "prefix_tokens": 26,
+      "scored_tokens": 1,
+      "seconds": 0.0290894
+    },
+    {
+      "prefix": "way. The one with the split foot is close to the sink. The other one can go back against the wall once the delivery",
+      "suffix": " have come through. We cannot tell",
+      "logp": -30.6904,
+      "prefix_tokens": 26,
+      "scored_tokens": 7,
+      "seconds": 0.0462553
+    },
+    {
+      "prefix": "other one can go back against the wall once the delivery has come through. We cannot tell from the note on the corkboard who",
+      "suffix": " is",
+      "logp": -1.58064,
+      "prefix_tokens": 26,
+      "scored_tokens": 1,
+      "seconds": 0.0327088
+    },
+    {
+      "prefix": "other one can go back against the wall once the delivery has come through. We cannot tell from the note on the corkboard who",
+      "suffix": " is meant to sign for the",
+      "logp": -18.4622,
+      "prefix_tokens": 26,
+      "scored_tokens": 6,
+      "seconds": 0.0402602
+    },
+    {
+      "prefix": "other one can go back against the wall once the delivery has come through. We cannot tell from the note on the corkboard who",
+      "suffix": " are",
+      "logp": -6.15553,
+      "prefix_tokens": 26,
+      "scored_tokens": 1,
+      "seconds": 0.0299754
+    },
+    {
+      "prefix": "other one can go back against the wall once the delivery has come through. We cannot tell from the note on the corkboard who",
+      "suffix": " are meant to sign for the",
+      "logp": -23.5953,
+      "prefix_tokens": 26,
+      "scored_tokens": 6,
+      "seconds": 0.0413612
+    },
+    {
+      "prefix": "can go back against the wall once the delivery has come through. We cannot tell from the note on the corkboard who is meant",
+      "suffix": " to",
+      "logp": -0.368044,
+      "prefix_tokens": 26,
+      "scored_tokens": 1,
+      "seconds": 0.0309998
+    },
+    {
+      "prefix": "can go back against the wall once the delivery has come through. We cannot tell from the note on the corkboard who is meant",
+      "suffix": " to sign for the delivery. It",
+      "logp": -14.7333,
+      "prefix_tokens": 26,
+      "scored_tokens": 7,
+      "seconds": 0.0443683
+    },
+    {
+      "prefix": "can go back against the wall once the delivery has come through. We cannot tell from the note on the corkboard who is meant",
+      "suffix": " too",
+      "logp": -11.9721,
+      "prefix_tokens": 26,
+      "scored_tokens": 1,
+      "seconds": 0.0294177
+    },
+    {
+      "prefix": "can go back against the wall once the delivery has come through. We cannot tell from the note on the corkboard who is meant",
+      "suffix": " too sign for the delivery. It",
+      "logp": -29.3366,
+      "prefix_tokens": 26,
+      "scored_tokens": 7,
+      "seconds": 0.0475949
+    },
+    {
+      "prefix": "the note on the corkboard who is meant to sign for the delivery. It may be the person who takes the meter reading. Jo",
+      "suffix": " is",
+      "logp": -3.44065,
+      "prefix_tokens": 27,
+      "scored_tokens": 1,
+      "seconds": 0.035413
+    },
+    {
+      "prefix": "the note on the corkboard who is meant to sign for the delivery. It may be the person who takes the meter reading. Jo",
+      "suffix": " is in after lunch and has",
+      "logp": -25.5875,
+      "prefix_tokens": 27,
+      "scored_tokens": 6,
+      "seconds": 0.0399634
+    },
+    {
+      "prefix": "the note on the corkboard who is meant to sign for the delivery. It may be the person who takes the meter reading. Jo",
+      "suffix": " are",
+      "logp": -8.85306,
+      "prefix_tokens": 27,
+      "scored_tokens": 1,
+      "seconds": 0.0312882
+    },
+    {
+      "prefix": "the note on the corkboard who is meant to sign for the delivery. It may be the person who takes the meter reading. Jo",
+      "suffix": " are in after lunch and has",
+      "logp": -37.9558,
+      "prefix_tokens": 27,
+      "scored_tokens": 6,
+      "seconds": 0.0441372
+    },
+    {
+      "prefix": "who is meant to sign for the delivery. It may be the person who takes the meter reading. Jo is in after lunch and",
+      "suffix": " has",
+      "logp": -3.5162,
+      "prefix_tokens": 26,
+      "scored_tokens": 1,
+      "seconds": 0.0289203
+    },
+    {
+      "prefix": "who is meant to sign for the delivery. It may be the person who takes the meter reading. Jo is in after lunch and",
+      "suffix": " has offered to look for the",
+      "logp": -20.5135,
+      "prefix_tokens": 26,
+      "scored_tokens": 6,
+      "seconds": 0.0396759
+    },
+    {
+      "prefix": "who is meant to sign for the delivery. It may be the person who takes the meter reading. Jo is in after lunch and",
+      "suffix": " have",
+      "logp": -8.06554,
+      "prefix_tokens": 26,
+      "scored_tokens": 1,
+      "seconds": 0.0303132
+    },
+    {
+      "prefix": "who is meant to sign for the delivery. It may be the person who takes the meter reading. Jo is in after lunch and",
+      "suffix": " have offered to look for the",
+      "logp": -26.5872,
+      "prefix_tokens": 26,
+      "scored_tokens": 6,
+      "seconds": 0.0440817
+    },
+    {
+      "prefix": "meant to sign for the delivery. It may be the person who takes the meter reading. Jo is in after lunch and has offered",
+      "suffix": " to",
+      "logp": -0.198013,
+      "prefix_tokens": 27,
+      "scored_tokens": 1,
+      "seconds": 0.0298881
+    },
+    {
+      "prefix": "meant to sign for the delivery. It may be the person who takes the meter reading. Jo is in after lunch and has offered",
+      "suffix": " to look for the previous slip",
+      "logp": -22.5702,
+      "prefix_tokens": 27,
+      "scored_tokens": 6,
+      "seconds": 0.0396155
+    },
+    {
+      "prefix": "meant to sign for the delivery. It may be the person who takes the meter reading. Jo is in after lunch and has offered",
+      "suffix": " too",
+      "logp": -9.86682,
+      "prefix_tokens": 27,
+      "scored_tokens": 1,
+      "seconds": 0.0371076
+    },
+    {
+      "prefix": "meant to sign for the delivery. It may be the person who takes the meter reading. Jo is in after lunch and has offered",
+      "suffix": " too look for the previous slip",
+      "logp": -34.4037,
+      "prefix_tokens": 27,
+      "scored_tokens": 6,
+      "seconds": 0.0394777
+    },
+    {
+      "prefix": "is in after lunch and has offered to look for the previous slip if we still need it. The new copy of the sketch",
+      "suffix": " is",
+      "logp": -1.3334,
+      "prefix_tokens": 25,
+      "scored_tokens": 1,
+      "seconds": 0.0383018
+    },
+    {
+      "prefix": "is in after lunch and has offered to look for the previous slip if we still need it. The new copy of the sketch",
+      "suffix": " is wider than either of the",
+      "logp": -21.2887,
+      "prefix_tokens": 25,
+      "scored_tokens": 6,
+      "seconds": 0.0427548
+    },
+    {
+      "prefix": "is in after lunch and has offered to look for the previous slip if we still need it. The new copy of the sketch",
+      "suffix": " are",
+      "logp": -8.13848,
+      "prefix_tokens": 25,
+      "scored_tokens": 1,
+      "seconds": 0.031041
+    },
+    {
+      "prefix": "is in after lunch and has offered to look for the previous slip if we still need it. The new copy of the sketch",
+      "suffix": " are wider than either of the",
+      "logp": -29.9462,
+      "prefix_tokens": 25,
+      "scored_tokens": 6,
+      "seconds": 0.0471262
+    },
+    {
+      "prefix": "after lunch and has offered to look for the previous slip if we still need it. The new copy of the sketch is wider",
+      "suffix": " than",
+      "logp": -1.0584,
+      "prefix_tokens": 25,
+      "scored_tokens": 1,
+      "seconds": 0.0529642
+    },
+    {
+      "prefix": "after lunch and has offered to look for the previous slip if we still need it. The new copy of the sketch is wider",
+      "suffix": " than either of the older copies.",
+      "logp": -15.9045,
+      "prefix_tokens": 25,
+      "scored_tokens": 7,
+      "seconds": 0.0397813
+    },
+    {
+      "prefix": "after lunch and has offered to look for the previous slip if we still need it. The new copy of the sketch is wider",
+      "suffix": " then",
+      "logp": -5.76494,
+      "prefix_tokens": 25,
+      "scored_tokens": 1,
+      "seconds": 0.0293709
+    },
+    {
+      "prefix": "after lunch and has offered to look for the previous slip if we still need it. The new copy of the sketch is wider",
+      "suffix": " then either of the older copies.",
+      "logp": -20.5484,
+      "prefix_tokens": 25,
+      "scored_tokens": 7,
+      "seconds": 0.0529062
+    },
+    {
+      "prefix": "for the previous slip if we still need it. The new copy of the sketch is wider than either of the older copies. It",
+      "suffix": " is",
+      "logp": -1.27944,
+      "prefix_tokens": 26,
+      "scored_tokens": 1,
+      "seconds": 0.0324479
+    },
+    {
+      "prefix": "for the previous slip if we still need it. The new copy of the sketch is wider than either of the older copies. It",
+      "suffix": " is easiest to read with the",
+      "logp": -17.3467,
+      "prefix_tokens": 26,
+      "scored_tokens": 6,
+      "seconds": 0.0469157
+    },
+    {
+      "prefix": "for the previous slip if we still need it. The new copy of the sketch is wider than either of the older copies. It",
+      "suffix": " are",
+      "logp": -12.458,
+      "prefix_tokens": 26,
+      "scored_tokens": 1,
+      "seconds": 0.0345431
+    },
+    {
+      "prefix": "for the previous slip if we still need it. The new copy of the sketch is wider than either of the older copies. It",
+      "suffix": " are easiest to read with the",
+      "logp": -29.9737,
+      "prefix_tokens": 26,
+      "scored_tokens": 6,
+      "seconds": 0.0435194
+    },
+    {
+      "prefix": "previous slip if we still need it. The new copy of the sketch is wider than either of the older copies. It is easiest",
+      "suffix": " to",
+      "logp": -0.107246,
+      "prefix_tokens": 26,
+      "scored_tokens": 1,
+      "seconds": 0.0307182
+    },
+    {
+      "prefix": "previous slip if we still need it. The new copy of the sketch is wider than either of the older copies. It is easiest",
+      "suffix": " to read with the lower edge",
+      "logp": -15.6221,
+      "prefix_tokens": 26,
+      "scored_tokens": 6,
+      "seconds": 0.0412318
+    },
+    {
+      "prefix": "previous slip if we still need it. The new copy of the sketch is wider than either of the older copies. It is easiest",
+      "suffix": " too",
+      "logp": -10.5969,
+      "prefix_tokens": 26,
+      "scored_tokens": 1,
+      "seconds": 0.028396
+    },
+    {
+      "prefix": "previous slip if we still need it. The new copy of the sketch is wider than either of the older copies. It is easiest",
+      "suffix": " too read with the lower edge",
+      "logp": -28.278,
+      "prefix_tokens": 26,
+      "scored_tokens": 6,
+      "seconds": 0.038799
+    },
+    {
+      "prefix": "sketch is wider than either of the older copies. It is easiest to read with the lower edge turned towards the window. The rail",
+      "suffix": " to",
+      "logp": -5.09006,
+      "prefix_tokens": 27,
+      "scored_tokens": 1,
+      "seconds": 0.035906
+    },
+    {
+      "prefix": "sketch is wider than either of the older copies. It is easiest to read with the lower edge turned towards the window. The rail",
+      "suffix": " to the left is drawn solid,",
+      "logp": -22.3358,
+      "prefix_tokens": 27,
+      "scored_tokens": 7,
+      "seconds": 0.0470926
+    },
+    {
+      "prefix": "sketch is wider than either of the older copies. It is easiest to read with the lower edge turned towards the window. The rail",
+      "suffix": " too",
+      "logp": -10.8352,
+      "prefix_tokens": 27,
+      "scored_tokens": 1,
+      "seconds": 0.0336512
+    },
+    {
+      "prefix": "sketch is wider than either of the older copies. It is easiest to read with the lower edge turned towards the window. The rail",
+      "suffix": " too the left is drawn solid,",
+      "logp": -36.9597,
+      "prefix_tokens": 27,
+      "scored_tokens": 7,
+      "seconds": 0.0472683
+    },
+    {
+      "prefix": "than either of the older copies. It is easiest to read with the lower edge turned towards the window. The rail to the left",
+      "suffix": " is",
+      "logp": -1.81821,
+      "prefix_tokens": 26,
+      "scored_tokens": 1,
+      "seconds": 0.0334177
+    },
+    {
+      "prefix": "than either of the older copies. It is easiest to read with the lower edge turned towards the window. The rail to the left",
+      "suffix": " is drawn solid, which means it",
+      "logp": -26.8333,
+      "prefix_tokens": 26,
+      "scored_tokens": 7,
+      "seconds": 0.041361
+    },
+    {
+      "prefix": "than either of the older copies. It is easiest to read with the lower edge turned towards the window. The rail to the left",
+      "suffix": " are",
+      "logp": -8.9517,
+      "prefix_tokens": 26,
+      "scored_tokens": 1,
+      "seconds": 0.0315707
+    },
+    {
+      "prefix": "than either of the older copies. It is easiest to read with the lower edge turned towards the window. The rail to the left",
+      "suffix": " are drawn solid, which means it",
+      "logp": -35.7903,
+      "prefix_tokens": 26,
+      "scored_tokens": 7,
+      "seconds": 0.0420516
+    },
+    {
+      "prefix": "It is easiest to read with the lower edge turned towards the window. The rail to the left is drawn solid, which means it",
+      "suffix": " was",
+      "logp": -5.12815,
+      "prefix_tokens": 26,
+      "scored_tokens": 1,
+      "seconds": 0.0309101
+    },
+    {
+      "prefix": "It is easiest to read with the lower edge turned towards the window. The rail to the left is drawn solid, which means it",
+      "suffix": " was to stay in place during",
+      "logp": -23.7885,
+      "prefix_tokens": 26,
+      "scored_tokens": 6,
+      "seconds": 0.0400202
+    },
+    {
+      "prefix": "It is easiest to read with the lower edge turned towards the window. The rail to the left is drawn solid, which means it",
+      "suffix": " were",
+      "logp": -10.7765,
+      "prefix_tokens": 26,
+      "scored_tokens": 1,
+      "seconds": 0.0321958
+    },
+    {
+      "prefix": "It is easiest to read with the lower edge turned towards the window. The rail to the left is drawn solid, which means it",
+      "suffix": " were to stay in place during",
+      "logp": -25.96,
+      "prefix_tokens": 26,
+      "scored_tokens": 6,
+      "seconds": 0.0395395
+    },
+    {
+      "prefix": "is easiest to read with the lower edge turned towards the window. The rail to the left is drawn solid, which means it was",
+      "suffix": " to",
+      "logp": -5.59135,
+      "prefix_tokens": 26,
+      "scored_tokens": 1,
+      "seconds": 0.033442
+    },
+    {
+      "prefix": "is easiest to read with the lower edge turned towards the window. The rail to the left is drawn solid, which means it was",
+      "suffix": " to stay in place during the",
+      "logp": -18.626,
+      "prefix_tokens": 26,
+      "scored_tokens": 6,
+      "seconds": 0.0401124
+    },
+    {
+      "prefix": "is easiest to read with the lower edge turned towards the window. The rail to the left is drawn solid, which means it was",
+      "suffix": " too",
+      "logp": -7.11314,
+      "prefix_tokens": 26,
+      "scored_tokens": 1,
+      "seconds": 0.0455592
+    },
+    {
+      "prefix": "is easiest to read with the lower edge turned towards the window. The rail to the left is drawn solid, which means it was",
+      "suffix": " too stay in place during the",
+      "logp": -27.6536,
+      "prefix_tokens": 26,
+      "scored_tokens": 6,
+      "seconds": 0.0393804
+    },
+    {
+      "prefix": "the window. The rail to the left is drawn solid, which means it was to stay in place during the work. The actual rail",
+      "suffix": " is",
+      "logp": -0.975384,
+      "prefix_tokens": 27,
+      "scored_tokens": 1,
+      "seconds": 0.0369635
+    },
+    {
+      "prefix": "the window. The rail to the left is drawn solid, which means it was to stay in place during the work. The actual rail",
+      "suffix": " is still there. A loose length",
+      "logp": -28.022,
+      "prefix_tokens": 27,
+      "scored_tokens": 7,
+      "seconds": 0.0443972
+    },
+    {
+      "prefix": "the window. The rail to the left is drawn solid, which means it was to stay in place during the work. The actual rail",
+      "suffix": " are",
+      "logp": -9.51244,
+      "prefix_tokens": 27,
+      "scored_tokens": 1,
+      "seconds": 0.0380306
+    },
+    {
+      "prefix": "the window. The rail to the left is drawn solid, which means it was to stay in place during the work. The actual rail",
+      "suffix": " are still there. A loose length",
+      "logp": -38.2528,
+      "prefix_tokens": 27,
+      "scored_tokens": 7,
+      "seconds": 0.0435198
+    },
+    {
+      "prefix": "The rail to the left is drawn solid, which means it was to stay in place during the work. The actual rail is still",
+      "suffix": " there",
+      "logp": -0.857429,
+      "prefix_tokens": 26,
+      "scored_tokens": 1,
+      "seconds": 0.0447368
+    },
+    {
+      "prefix": "The rail to the left is drawn solid, which means it was to stay in place during the work. The actual rail is still",
+      "suffix": " there. A loose length of pipe",
+      "logp": -25.9372,
+      "prefix_tokens": 26,
+      "scored_tokens": 7,
+      "seconds": 0.0406823
+    },
+    {
+      "prefix": "The rail to the left is drawn solid, which means it was to stay in place during the work. The actual rail is still",
+      "suffix": " their",
+      "logp": -9.60026,
+      "prefix_tokens": 26,
+      "scored_tokens": 1,
+      "seconds": 0.029268
+    },
+    {
+      "prefix": "The rail to the left is drawn solid, which means it was to stay in place during the work. The actual rail is still",
+      "suffix": " their. A loose length of pipe",
+      "logp": -35.2478,
+      "prefix_tokens": 26,
+      "scored_tokens": 7,
+      "seconds": 0.0420168
+    },
+    {
+      "prefix": "A loose length of pipe on the floor might be a piece taken from the little rack, but I did not move it. I",
+      "suffix": " have",
+      "logp": -4.20757,
+      "prefix_tokens": 26,
+      "scored_tokens": 1,
+      "seconds": 0.0346269
+    },
+    {
+      "prefix": "A loose length of pipe on the floor might be a piece taken from the little rack, but I did not move it. I",
+      "suffix": " have left the extra tape on",
+      "logp": -29.3236,
+      "prefix_tokens": 26,
+      "scored_tokens": 6,
+      "seconds": 0.0420903
+    },
+    {
+      "prefix": "A loose length of pipe on the floor might be a piece taken from the little rack, but I did not move it. I",
+      "suffix": " has",
+      "logp": -12.1394,
+      "prefix_tokens": 26,
+      "scored_tokens": 1,
+      "seconds": 0.0452354
+    },
+    {
+      "prefix": "A loose length of pipe on the floor might be a piece taken from the little rack, but I did not move it. I",
+      "suffix": " has left the extra tape on",
+      "logp": -39.9855,
+      "prefix_tokens": 26,
+      "scored_tokens": 6,
+      "seconds": 0.0394246
+    },
+    {
+      "prefix": "but I did not move it. I have left the extra tape on the shelf so the afternoon crew can mark it once they",
+      "suffix": " have",
+      "logp": -1.54829,
+      "prefix_tokens": 25,
+      "scored_tokens": 1,
+      "seconds": 0.0301185
+    },
+    {
+      "prefix": "but I did not move it. I have left the extra tape on the shelf so the afternoon crew can mark it once they",
+      "suffix": " have found where it belongs.\n\nAt",
+      "logp": -23.2461,
+      "prefix_tokens": 25,
+      "scored_tokens": 7,
+      "seconds": 0.0634273
+    },
+    {
+      "prefix": "but I did not move it. I have left the extra tape on the shelf so the afternoon crew can mark it once they",
+      "suffix": " has",
+      "logp": -11.2683,
+      "prefix_tokens": 25,
+      "scored_tokens": 1,
+      "seconds": 0.0300959
+    },
+    {
+      "prefix": "but I did not move it. I have left the extra tape on the shelf so the afternoon crew can mark it once they",
+      "suffix": " has found where it belongs.\n\nAt",
+      "logp": -33.3313,
+      "prefix_tokens": 25,
+      "scored_tokens": 7,
+      "seconds": 0.041918
+    },
+    {
+      "prefix": "the shelf so the afternoon crew can mark it once they have found where it belongs. At the end of the walk I returned",
+      "suffix": " to",
+      "logp": -0.859431,
+      "prefix_tokens": 25,
+      "scored_tokens": 1,
+      "seconds": 0.0296702
+    },
+    {
+      "prefix": "the shelf so the afternoon crew can mark it once they have found where it belongs. At the end of the walk I returned",
+      "suffix": " to the small panel and looked",
+      "logp": -24.3892,
+      "prefix_tokens": 25,
+      "scored_tokens": 6,
+      "seconds": 0.0377289
+    },
+    {
+      "prefix": "the shelf so the afternoon crew can mark it once they have found where it belongs. At the end of the walk I returned",
+      "suffix": " too",
+      "logp": -10.5065,
+      "prefix_tokens": 25,
+      "scored_tokens": 1,
+      "seconds": 0.0399463
+    },
+    {
+      "prefix": "the shelf so the afternoon crew can mark it once they have found where it belongs. At the end of the walk I returned",
+      "suffix": " too the small panel and looked",
+      "logp": -34.7088,
+      "prefix_tokens": 25,
+      "scored_tokens": 6,
+      "seconds": 0.0392394
+    },
+    {
+      "prefix": "light from the white one. Please note the time if either one show a change before the electrician arrives. She asked for the entries",
+      "suffix": " to",
+      "logp": -0.76108,
+      "prefix_tokens": 27,
+      "scored_tokens": 1,
+      "seconds": 0.0316197
+    },
+    {
+      "prefix": "light from the white one. Please note the time if either one show a change before the electrician arrives. She asked for the entries",
+      "suffix": " to include the time on the",
+      "logp": -14.4664,
+      "prefix_tokens": 27,
+      "scored_tokens": 6,
+      "seconds": 0.0406366
+    },
+    {
+      "prefix": "light from the white one. Please note the time if either one show a change before the electrician arrives. She asked for the entries",
+      "suffix": " too",
+      "logp": -7.95127,
+      "prefix_tokens": 27,
+      "scored_tokens": 1,
+      "seconds": 0.0295626
+    },
+    {
+      "prefix": "light from the white one. Please note the time if either one show a change before the electrician arrives. She asked for the entries",
+      "suffix": " too include the time on the",
+      "logp": -26.8379,
+      "prefix_tokens": 27,
+      "scored_tokens": 6,
+      "seconds": 0.0537627
+    },
+    {
+      "prefix": "the electrician arrives. She asked for the entries to include the time on the wall clock as well as the reading from the display.",
+      "suffix": " There",
+      "logp": -4.88165,
+      "prefix_tokens": 27,
+      "scored_tokens": 1,
+      "seconds": 0.0295286
+    },
+    {
+      "prefix": "the electrician arrives. She asked for the entries to include the time on the wall clock as well as the reading from the display.",
+      "suffix": " There is room on the left",
+      "logp": -20.2788,
+      "prefix_tokens": 27,
+      "scored_tokens": 6,
+      "seconds": 0.0424301
+    },
+    {
+      "prefix": "the electrician arrives. She asked for the entries to include the time on the wall clock as well as the reading from the display.",
+      "suffix": " Their",
+      "logp": -8.96477,
+      "prefix_tokens": 27,
+      "scored_tokens": 1,
+      "seconds": 0.0306778
+    },
+    {
+      "prefix": "the electrician arrives. She asked for the entries to include the time on the wall clock as well as the reading from the display.",
+      "suffix": " Their is room on the left",
+      "logp": -30.0754,
+      "prefix_tokens": 27,
+      "scored_tokens": 6,
+      "seconds": 0.0416244
+    },
+    {
+      "prefix": "electrician arrives. She asked for the entries to include the time on the wall clock as well as the reading from the display. There",
+      "suffix": " is",
+      "logp": -1.28376,
+      "prefix_tokens": 27,
+      "scored_tokens": 1,
+      "seconds": 0.0308102
+    },
+    {
+      "prefix": "electrician arrives. She asked for the entries to include the time on the wall clock as well as the reading from the display. There",
+      "suffix": " is room on the left of",
+      "logp": -16.8991,
+      "prefix_tokens": 27,
+      "scored_tokens": 6,
+      "seconds": 0.0434439
+    },
+    {
+      "prefix": "electrician arrives. She asked for the entries to include the time on the wall clock as well as the reading from the display. There",
+      "suffix": " are",
+      "logp": -1.3421,
+      "prefix_tokens": 27,
+      "scored_tokens": 1,
+      "seconds": 0.0336082
+    },
+    {
+      "prefix": "electrician arrives. She asked for the entries to include the time on the wall clock as well as the reading from the display. There",
+      "suffix": " are room on the left of",
+      "logp": -25.1867,
+      "prefix_tokens": 27,
+      "scored_tokens": 6,
+      "seconds": 0.0393644
+    },
+    {
+      "prefix": "include the time on the wall clock as well as the reading from the display. There is room on the left of the page",
+      "suffix": " to",
+      "logp": -1.81021,
+      "prefix_tokens": 25,
+      "scored_tokens": 1,
+      "seconds": 0.0293236
+    },
+    {
+      "prefix": "include the time on the wall clock as well as the reading from the display. There is room on the left of the page",
+      "suffix": " to write both.",
+      "logp": -12.431,
+      "prefix_tokens": 25,
+      "scored_tokens": 4,
+      "seconds": 0.0362739
+    },
+    {
+      "prefix": "include the time on the wall clock as well as the reading from the display. There is room on the left of the page",
+      "suffix": " too",
+      "logp": -8.14013,
+      "prefix_tokens": 25,
+      "scored_tokens": 1,
+      "seconds": 0.029805
+    },
+    {
+      "prefix": "include the time on the wall clock as well as the reading from the display. There is room on the left of the page",
+      "suffix": " too write both.",
+      "logp": -26.7781,
+      "prefix_tokens": 25,
+      "scored_tokens": 4,
+      "seconds": 0.0557692
+    },
+    {
+      "prefix": "The status lamps were dim enough that I could see the green one only with my hand over the glass. The white one",
+      "suffix": " was",
+      "logp": -0.596366,
+      "prefix_tokens": 24,
+      "scored_tokens": 1,
+      "seconds": 0.0251482
+    },
+    {
+      "prefix": "The status lamps were dim enough that I could see the green one only with my hand over the glass. The white one",
+      "suffix": " was out at the start of",
+      "logp": -18.5175,
+      "prefix_tokens": 24,
+      "scored_tokens": 6,
+      "seconds": 0.0486899
+    },
+    {
+      "prefix": "The status lamps were dim enough that I could see the green one only with my hand over the glass. The white one",
+      "suffix": " were",
+      "logp": -7.73823,
+      "prefix_tokens": 24,
+      "scored_tokens": 1,
+      "seconds": 0.0229492
+    },
+    {
+      "prefix": "The status lamps were dim enough that I could see the green one only with my hand over the glass. The white one",
+      "suffix": " were out at the start of",
+      "logp": -26.53,
+      "prefix_tokens": 24,
+      "scored_tokens": 6,
+      "seconds": 0.0412487
+    },
+    {
+      "prefix": "On the way back I found another card in the tray by the window. The line for the date is blank on both. One",
+      "suffix": " has",
+      "logp": -2.20041,
+      "prefix_tokens": 26,
+      "scored_tokens": 1,
+      "seconds": 0.0328879
+    },
+    {
+      "prefix": "On the way back I found another card in the tray by the window. The line for the date is blank on both. One",
+      "suffix": " has a grey thumbprint over the",
+      "logp": -25.8877,
+      "prefix_tokens": 26,
+      "scored_tokens": 7,
+      "seconds": 0.0434262
+    },
+    {
+      "prefix": "On the way back I found another card in the tray by the window. The line for the date is blank on both. One",
+      "suffix": " have",
+      "logp": -9.86004,
+      "prefix_tokens": 26,
+      "scored_tokens": 1,
+      "seconds": 0.028791
+    },
+    {
+      "prefix": "On the way back I found another card in the tray by the window. The line for the date is blank on both. One",
+      "suffix": " have a grey thumbprint over the",
+      "logp": -34.3959,
+      "prefix_tokens": 26,
+      "scored_tokens": 7,
+      "seconds": 0.0421534
+    },
+    {
+      "prefix": "The line for the date is blank on both. One has a grey thumbprint over the lower corner, so if you find me referring",
+      "suffix": " to",
+      "logp": -0.0310167,
+      "prefix_tokens": 27,
+      "scored_tokens": 1,
+      "seconds": 0.0378786
+    },
+    {
+      "prefix": "The line for the date is blank on both. One has a grey thumbprint over the lower corner, so if you find me referring",
+      "suffix": " to the marked card later in",
+      "logp": -21.0568,
+      "prefix_tokens": 27,
+      "scored_tokens": 6,
+      "seconds": 0.040077
+    },
+    {
+      "prefix": "The line for the date is blank on both. One has a grey thumbprint over the lower corner, so if you find me referring",
+      "suffix": " too",
+      "logp": -9.19223,
+      "prefix_tokens": 27,
+      "scored_tokens": 1,
+      "seconds": 0.031278
+    },
+    {
+      "prefix": "The line for the date is blank on both. One has a grey thumbprint over the lower corner, so if you find me referring",
+      "suffix": " too the marked card later in",
+      "logp": -30.8982,
+      "prefix_tokens": 27,
+      "scored_tokens": 6,
+      "seconds": 0.0378012
+    },
+    {
+      "prefix": "of them. Jo had moved the two stools before the walk. The door could open all the way. The one with the split foot",
+      "suffix": " is",
+      "logp": -6.15747,
+      "prefix_tokens": 27,
+      "scored_tokens": 1,
+      "seconds": 0.0316184
+    },
+    {
+      "prefix": "of them. Jo had moved the two stools before the walk. The door could open all the way. The one with the split foot",
+      "suffix": " is close to the sink. The",
+      "logp": -22.4381,
+      "prefix_tokens": 27,
+      "scored_tokens": 7,
+      "seconds": 0.0429172
+    },
+    {
+      "prefix": "of them. Jo had moved the two stools before the walk. The door could open all the way. The one with the split foot",
+      "suffix": " are",
+      "logp": -12.1307,
+      "prefix_tokens": 27,
+      "scored_tokens": 1,
+      "seconds": 0.0305313
+    },
+    {
+      "prefix": "of them. Jo had moved the two stools before the walk. The door could open all the way. The one with the split foot",
+      "suffix": " are close to the sink. The",
+      "logp": -27.8914,
+      "prefix_tokens": 27,
+      "scored_tokens": 7,
+      "seconds": 0.0429015
+    },
+    {
+      "prefix": "Jo had moved the two stools before the walk. The door could open all the way. The one with the split foot is close",
+      "suffix": " to",
+      "logp": -0.331862,
+      "prefix_tokens": 26,
+      "scored_tokens": 1,
+      "seconds": 0.0298987
+    },
+    {
+      "prefix": "Jo had moved the two stools before the walk. The door could open all the way. The one with the split foot is close",
+      "suffix": " to the sink. The other one",
+      "logp": -7.66947,
+      "prefix_tokens": 26,
+      "scored_tokens": 7,
+      "seconds": 0.0606844
+    },
+    {
+      "prefix": "Jo had moved the two stools before the walk. The door could open all the way. The one with the split foot is close",
+      "suffix": " too",
+      "logp": -8.94982,
+      "prefix_tokens": 26,
+      "scored_tokens": 1,
+      "seconds": 0.0294003
+    },
+    {
+      "prefix": "Jo had moved the two stools before the walk. The door could open all the way. The one with the split foot is close",
+      "suffix": " too the sink. The other one",
+      "logp": -18.1572,
+      "prefix_tokens": 26,
+      "scored_tokens": 7,
+      "seconds": 0.0391899
+    },
+    {
+      "prefix": "the walk. The door could open all the way. The one with the split foot is close to the sink. The other one can",
+      "suffix": " go",
+      "logp": -2.87105,
+      "prefix_tokens": 27,
+      "scored_tokens": 1,
+      "seconds": 0.0364635
+    },
+    {
+      "prefix": "the walk. The door could open all the way. The one with the split foot is close to the sink. The other one can",
+      "suffix": " go back against the wall once",
+      "logp": -22.1947,
+      "prefix_tokens": 27,
+      "scored_tokens": 6,
+      "seconds": 0.0449819
+    },
+    {
+      "prefix": "the walk. The door could open all the way. The one with the split foot is close to the sink. The other one can",
+      "suffix": " goes",
+      "logp": -11.2885,
+      "prefix_tokens": 27,
+      "scored_tokens": 1,
+      "seconds": 0.036422
+    },
+    {
+      "prefix": "the walk. The door could open all the way. The one with the split foot is close to the sink. The other one can",
+      "suffix": " goes back against the wall once",
+      "logp": -31.2642,
+      "prefix_tokens": 27,
+      "scored_tokens": 6,
+      "seconds": 0.0433256
+    },
+    {
+      "prefix": "light from the white one. Please note the time if either one shows a change before the electrician arrives. She asked for the entries",
+      "suffix": " to",
+      "logp": -0.554835,
+      "prefix_tokens": 27,
+      "scored_tokens": 1,
+      "seconds": 0.0301456
+    },
+    {
+      "prefix": "light from the white one. Please note the time if either one shows a change before the electrician arrives. She asked for the entries",
+      "suffix": " to include the time on the",
+      "logp": -14.0306,
+      "prefix_tokens": 27,
+      "scored_tokens": 6,
+      "seconds": 0.0412646
+    },
+    {
+      "prefix": "light from the white one. Please note the time if either one shows a change before the electrician arrives. She asked for the entries",
+      "suffix": " too",
+      "logp": -7.89426,
+      "prefix_tokens": 27,
+      "scored_tokens": 1,
+      "seconds": 0.030064
+    },
+    {
+      "prefix": "light from the white one. Please note the time if either one shows a change before the electrician arrives. She asked for the entries",
+      "suffix": " too include the time on the",
+      "logp": -27.2284,
+      "prefix_tokens": 27,
+      "scored_tokens": 6,
+      "seconds": 0.039131
+    },
+    {
+      "prefix": "The last two covers",
+      "suffix": " goes",
+      "logp": -12.132,
+      "prefix_tokens": 4,
+      "scored_tokens": 1,
+      "seconds": 0.0277566
+    },
+    {
+      "prefix": "The last two covers",
+      "suffix": " goes in the chest on the",
+      "logp": -31.6992,
+      "prefix_tokens": 4,
+      "scored_tokens": 6,
+      "seconds": 0.0363431
+    },
+    {
+      "prefix": "The last two covers",
+      "suffix": " go",
+      "logp": -7.9702,
+      "prefix_tokens": 4,
+      "scored_tokens": 1,
+      "seconds": 0.0273929
+    },
+    {
+      "prefix": "The last two covers",
+      "suffix": " go in the chest on the",
+      "logp": -27.2835,
+      "prefix_tokens": 4,
+      "scored_tokens": 6,
+      "seconds": 0.0339878
+    },
+    {
+      "prefix": "carry one at a time if I fold it longways and put the loose side towards me. The bigger chest in the linen room",
+      "suffix": " is",
+      "logp": -1.48918,
+      "prefix_tokens": 26,
+      "scored_tokens": 1,
+      "seconds": 0.0348541
+    },
+    {
+      "prefix": "carry one at a time if I fold it longways and put the loose side towards me. The bigger chest in the linen room",
+      "suffix": " is easier to reach, but I",
+      "logp": -14.2209,
+      "prefix_tokens": 26,
+      "scored_tokens": 7,
+      "seconds": 0.0422812
+    },
+    {
+      "prefix": "carry one at a time if I fold it longways and put the loose side towards me. The bigger chest in the linen room",
+      "suffix": " are",
+      "logp": -6.92851,
+      "prefix_tokens": 26,
+      "scored_tokens": 1,
+      "seconds": 0.0315322
+    },
+    {
+      "prefix": "carry one at a time if I fold it longways and put the loose side towards me. The bigger chest in the linen room",
+      "suffix": " are easier to reach, but I",
+      "logp": -21.3135,
+      "prefix_tokens": 26,
+      "scored_tokens": 7,
+      "seconds": 0.0500393
+    },
+    {
+      "prefix": "at a time if I fold it longways and put the loose side towards me. The bigger chest in the linen room is easier",
+      "suffix": " to",
+      "logp": -0.289825,
+      "prefix_tokens": 26,
+      "scored_tokens": 1,
+      "seconds": 0.0301937
+    },
+    {
+      "prefix": "at a time if I fold it longways and put the loose side towards me. The bigger chest in the linen room is easier",
+      "suffix": " to reach, but I left that",
+      "logp": -19.772,
+      "prefix_tokens": 26,
+      "scored_tokens": 7,
+      "seconds": 0.0420218
+    },
+    {
+      "prefix": "at a time if I fold it longways and put the loose side towards me. The bigger chest in the linen room is easier",
+      "suffix": " too",
+      "logp": -6.8107,
+      "prefix_tokens": 26,
+      "scored_tokens": 1,
+      "seconds": 0.0313159
+    },
+    {
+      "prefix": "at a time if I fold it longways and put the loose side towards me. The bigger chest in the linen room is easier",
+      "suffix": " too reach, but I left that",
+      "logp": -30.2929,
+      "prefix_tokens": 26,
+      "scored_tokens": 7,
+      "seconds": 0.0463794
+    },
+    {
+      "prefix": "The bigger chest in the linen room is easier to reach, but I left that one free for the covers Ruth expects next week.",
+      "suffix": " There",
+      "logp": -4.0926,
+      "prefix_tokens": 26,
+      "scored_tokens": 1,
+      "seconds": 0.0323864
+    },
+    {
+      "prefix": "The bigger chest in the linen room is easier to reach, but I left that one free for the covers Ruth expects next week.",
+      "suffix": " There is an old card under",
+      "logp": -23.8601,
+      "prefix_tokens": 26,
+      "scored_tokens": 6,
+      "seconds": 0.0511277
+    },
+    {
+      "prefix": "The bigger chest in the linen room is easier to reach, but I left that one free for the covers Ruth expects next week.",
+      "suffix": " Their",
+      "logp": -8.00888,
+      "prefix_tokens": 26,
+      "scored_tokens": 1,
+      "seconds": 0.0305941
+    },
+    {
+      "prefix": "The bigger chest in the linen room is easier to reach, but I left that one free for the covers Ruth expects next week.",
+      "suffix": " Their is an old card under",
+      "logp": -32.7221,
+      "prefix_tokens": 26,
+      "scored_tokens": 6,
+      "seconds": 0.0403122
+    },
+    {
+      "prefix": "bigger chest in the linen room is easier to reach, but I left that one free for the covers Ruth expects next week. There",
+      "suffix": " is",
+      "logp": -1.74532,
+      "prefix_tokens": 27,
+      "scored_tokens": 1,
+      "seconds": 0.0336821
+    },
+    {
+      "prefix": "bigger chest in the linen room is easier to reach, but I left that one free for the covers Ruth expects next week. There",
+      "suffix": " is an old card under its",
+      "logp": -26.4027,
+      "prefix_tokens": 27,
+      "scored_tokens": 6,
+      "seconds": 0.041742
+    },
+    {
+      "prefix": "bigger chest in the linen room is easier to reach, but I left that one free for the covers Ruth expects next week. There",
+      "suffix": " are",
+      "logp": -1.43612,
+      "prefix_tokens": 27,
+      "scored_tokens": 1,
+      "seconds": 0.0694442
+    },
+    {
+      "prefix": "bigger chest in the linen room is easier to reach, but I left that one free for the covers Ruth expects next week. There",
+      "suffix": " are an old card under its",
+      "logp": -35.3901,
+      "prefix_tokens": 27,
+      "scored_tokens": 6,
+      "seconds": 0.045373
+    },
+    {
+      "prefix": "room is easier to reach, but I left that one free for the covers Ruth expects next week. There is an old card under",
+      "suffix": " its",
+      "logp": -6.34058,
+      "prefix_tokens": 26,
+      "scored_tokens": 1,
+      "seconds": 0.0286334
+    },
+    {
+      "prefix": "room is easier to reach, but I left that one free for the covers Ruth expects next week. There is an old card under",
+      "suffix": " its lid. She asked me to",
+      "logp": -23.0788,
+      "prefix_tokens": 26,
+      "scored_tokens": 7,
+      "seconds": 0.0564372
+    },
+    {
+      "prefix": "room is easier to reach, but I left that one free for the covers Ruth expects next week. There is an old card under",
+      "suffix": " it's",
+      "logp": -10.8868,
+      "prefix_tokens": 26,
+      "scored_tokens": 2,
+      "seconds": 0.0333221
+    },
+    {
+      "prefix": "room is easier to reach, but I left that one free for the covers Ruth expects next week. There is an old card under",
+      "suffix": " it's lid. She asked me to",
+      "logp": -26.7089,
+      "prefix_tokens": 26,
+      "scored_tokens": 8,
+      "seconds": 0.0612251
+    },
+    {
+      "prefix": "but I left that one free for the covers Ruth expects next week. There is an old card under its lid. She asked me",
+      "suffix": " to",
+      "logp": -0.272867,
+      "prefix_tokens": 26,
+      "scored_tokens": 1,
+      "seconds": 0.0300186
+    },
+    {
+      "prefix": "but I left that one free for the covers Ruth expects next week. There is an old card under its lid. She asked me",
+      "suffix": " to keep it there until she",
+      "logp": -8.77282,
+      "prefix_tokens": 26,
+      "scored_tokens": 6,
+      "seconds": 0.0464294
+    },
+    {
+      "prefix": "but I left that one free for the covers Ruth expects next week. There is an old card under its lid. She asked me",
+      "suffix": " too",
+      "logp": -8.55099,
+      "prefix_tokens": 26,
+      "scored_tokens": 1,
+      "seconds": 0.0368408
+    },
+    {
+      "prefix": "but I left that one free for the covers Ruth expects next week. There is an old card under its lid. She asked me",
+      "suffix": " too keep it there until she",
+      "logp": -18.1818,
+      "prefix_tokens": 26,
+      "scored_tokens": 6,
+      "seconds": 0.0403591
+    },
+    {
+      "prefix": "that one free for the covers Ruth expects next week. There is an old card under its lid. She asked me to keep it",
+      "suffix": " there",
+      "logp": -2.9545,
+      "prefix_tokens": 26,
+      "scored_tokens": 1,
+      "seconds": 0.0317935
+    },
+    {
+      "prefix": "that one free for the covers Ruth expects next week. There is an old card under its lid. She asked me to keep it",
+      "suffix": " there until she has looked up",
+      "logp": -19.3757,
+      "prefix_tokens": 26,
+      "scored_tokens": 6,
+      "seconds": 0.0403647
+    },
+    {
+      "prefix": "that one free for the covers Ruth expects next week. There is an old card under its lid. She asked me to keep it",
+      "suffix": " their",
+      "logp": -11.328,
+      "prefix_tokens": 26,
+      "scored_tokens": 1,
+      "seconds": 0.031038
+    },
+    {
+      "prefix": "that one free for the covers Ruth expects next week. There is an old card under its lid. She asked me to keep it",
+      "suffix": " their until she has looked up",
+      "logp": -28.007,
+      "prefix_tokens": 26,
+      "scored_tokens": 6,
+      "seconds": 0.0395551
+    },
+    {
+      "prefix": "for the covers Ruth expects next week. There is an old card under its lid. She asked me to keep it there until she",
+      "suffix": " has",
+      "logp": -3.88197,
+      "prefix_tokens": 26,
+      "scored_tokens": 1,
+      "seconds": 0.0313095
+    },
+    {
+      "prefix": "for the covers Ruth expects next week. There is an old card under its lid. She asked me to keep it there until she",
+      "suffix": " has looked up the dimensions.\n\nI",
+      "logp": -31.9804,
+      "prefix_tokens": 26,
+      "scored_tokens": 7,
+      "seconds": 0.0431996
+    },
+    {
+      "prefix": "for the covers Ruth expects next week. There is an old card under its lid. She asked me to keep it there until she",
+      "suffix": " have",
+      "logp": -9.53741,
+      "prefix_tokens": 26,
+      "scored_tokens": 1,
+      "seconds": 0.0335874
+    },
+    {
+      "prefix": "for the covers Ruth expects next week. There is an old card under its lid. She asked me to keep it there until she",
+      "suffix": " have looked up the dimensions.\n\nI",
+      "logp": -38.5392,
+      "prefix_tokens": 26,
+      "scored_tokens": 7,
+      "seconds": 0.0431749
+    },
+    {
+      "prefix": "the dimensions. I found a pencil line on the floor under the little table. It runs towards the window and disappears where a board",
+      "suffix": " has",
+      "logp": -2.66174,
+      "prefix_tokens": 26,
+      "scored_tokens": 1,
+      "seconds": 0.0319092
+    },
+    {
+      "prefix": "the dimensions. I found a pencil line on the floor under the little table. It runs towards the window and disappears where a board",
+      "suffix": " has been replaced. The end of",
+      "logp": -17.4674,
+      "prefix_tokens": 26,
+      "scored_tokens": 7,
+      "seconds": 0.0453096
+    },
+    {
+      "prefix": "the dimensions. I found a pencil line on the floor under the little table. It runs towards the window and disappears where a board",
+      "suffix": " have",
+      "logp": -9.74786,
+      "prefix_tokens": 26,
+      "scored_tokens": 1,
+      "seconds": 0.0333392
+    },
+    {
+      "prefix": "the dimensions. I found a pencil line on the floor under the little table. It runs towards the window and disappears where a board",
+      "suffix": " have been replaced. The end of",
+      "logp": -23.8629,
+      "prefix_tokens": 26,
+      "scored_tokens": 7,
+      "seconds": 0.0414012
+    },
+    {
+      "prefix": "the floor under the little table. It runs towards the window and disappears where a board has been replaced. The end of the line",
+      "suffix": " is",
+      "logp": -0.986787,
+      "prefix_tokens": 26,
+      "scored_tokens": 1,
+      "seconds": 0.0334142
+    },
+    {
+      "prefix": "the floor under the little table. It runs towards the window and disappears where a board has been replaced. The end of the line",
+      "suffix": " is further away then I can",
+      "logp": -20.5854,
+      "prefix_tokens": 26,
+      "scored_tokens": 6,
+      "seconds": 0.0444795
+    },
+    {
+      "prefix": "the floor under the little table. It runs towards the window and disappears where a board has been replaced. The end of the line",
+      "suffix": " are",
+      "logp": -10.9444,
+      "prefix_tokens": 26,
+      "scored_tokens": 1,
+      "seconds": 0.0301465
+    },
+    {
+      "prefix": "the floor under the little table. It runs towards the window and disappears where a board has been replaced. The end of the line",
+      "suffix": " are further away then I can",
+      "logp": -30.7666,
+      "prefix_tokens": 26,
+      "scored_tokens": 6,
+      "seconds": 0.0390294
+    },
+    {
+      "prefix": "the little table. It runs towards the window and disappears where a board has been replaced. The end of the line is further away",
+      "suffix": " then",
+      "logp": -5.92085,
+      "prefix_tokens": 26,
+      "scored_tokens": 1,
+      "seconds": 0.0301507
+    },
+    {
+      "prefix": "the little table. It runs towards the window and disappears where a board has been replaced. The end of the line is further away",
+      "suffix": " then I can reach without moving",
+      "logp": -22.6857,
+      "prefix_tokens": 26,
+      "scored_tokens": 6,
+      "seconds": 0.0392495
+    },
+    {
+      "prefix": "the little table. It runs towards the window and disappears where a board has been replaced. The end of the line is further away",
+      "suffix": " than",
+      "logp": -1.44626,
+      "prefix_tokens": 26,
+      "scored_tokens": 1,
+      "seconds": 0.0319505
+    },
+    {
+      "prefix": "the little table. It runs towards the window and disappears where a board has been replaced. The end of the line is further away",
+      "suffix": " than I can reach without moving",
+      "logp": -17.6964,
+      "prefix_tokens": 26,
+      "scored_tokens": 6,
+      "seconds": 0.042872
+    },
+    {
+      "prefix": "further away then I can reach without moving the table. We could lift it together on Friday, if that would help. The near leg",
+      "suffix": " is",
+      "logp": -0.945204,
+      "prefix_tokens": 28,
+      "scored_tokens": 1,
+      "seconds": 0.030782
+    },
+    {
+      "prefix": "further away then I can reach without moving the table. We could lift it together on Friday, if that would help. The near leg",
+      "suffix": " is loose and needs to be",
+      "logp": -12.3762,
+      "prefix_tokens": 28,
+      "scored_tokens": 6,
+      "seconds": 0.0404603
+    },
+    {
+      "prefix": "further away then I can reach without moving the table. We could lift it together on Friday, if that would help. The near leg",
+      "suffix": " are",
+      "logp": -9.38999,
+      "prefix_tokens": 28,
+      "scored_tokens": 1,
+      "seconds": 0.030907
+    },
+    {
+      "prefix": "further away then I can reach without moving the table. We could lift it together on Friday, if that would help. The near leg",
+      "suffix": " are loose and needs to be",
+      "logp": -22.1793,
+      "prefix_tokens": 28,
+      "scored_tokens": 6,
+      "seconds": 0.041158
+    },
+    {
+      "prefix": "can reach without moving the table. We could lift it together on Friday, if that would help. The near leg is loose and needs",
+      "suffix": " to",
+      "logp": -0.576073,
+      "prefix_tokens": 27,
+      "scored_tokens": 1,
+      "seconds": 0.0319084
+    },
+    {
+      "prefix": "can reach without moving the table. We could lift it together on Friday, if that would help. The near leg is loose and needs",
+      "suffix": " to be held close to where",
+      "logp": -19.5405,
+      "prefix_tokens": 27,
+      "scored_tokens": 6,
+      "seconds": 0.0405342
+    },
+    {
+      "prefix": "can reach without moving the table. We could lift it together on Friday, if that would help. The near leg is loose and needs",
+      "suffix": " too",
+      "logp": -10.348,
+      "prefix_tokens": 27,
+      "scored_tokens": 1,
+      "seconds": 0.0331992
+    },
+    {
+      "prefix": "can reach without moving the table. We could lift it together on Friday, if that would help. The near leg is loose and needs",
+      "suffix": " too be held close to where",
+      "logp": -30.3939,
+      "prefix_tokens": 27,
+      "scored_tokens": 6,
+      "seconds": 0.0405876
+    },
+    {
+      "prefix": "the table. We could lift it together on Friday, if that would help. The near leg is loose and needs to be held close",
+      "suffix": " to",
+      "logp": -0.402146,
+      "prefix_tokens": 27,
+      "scored_tokens": 1,
+      "seconds": 0.030064
+    },
+    {
+      "prefix": "the table. We could lift it together on Friday, if that would help. The near leg is loose and needs to be held close",
+      "suffix": " to where it joins the top.",
+      "logp": -14.1296,
+      "prefix_tokens": 27,
+      "scored_tokens": 7,
+      "seconds": 0.0420259
+    },
+    {
+      "prefix": "the table. We could lift it together on Friday, if that would help. The near leg is loose and needs to be held close",
+      "suffix": " too",
+      "logp": -9.0335,
+      "prefix_tokens": 27,
+      "scored_tokens": 1,
+      "seconds": 0.0342412
+    },
+    {
+      "prefix": "the table. We could lift it together on Friday, if that would help. The near leg is loose and needs to be held close",
+      "suffix": " too where it joins the top.",
+      "logp": -27.0166,
+      "prefix_tokens": 27,
+      "scored_tokens": 7,
+      "seconds": 0.0428859
+    },
+    {
+      "prefix": "be held close to where it joins the top. I can bring up the square of felt from the box by the back door",
+      "suffix": " to",
+      "logp": -2.82489,
+      "prefix_tokens": 25,
+      "scored_tokens": 1,
+      "seconds": 0.0313849
+    },
+    {
+      "prefix": "be held close to where it joins the top. I can bring up the square of felt from the box by the back door",
+      "suffix": " to rest the table on.\n\nThe",
+      "logp": -25.0465,
+      "prefix_tokens": 25,
+      "scored_tokens": 7,
+      "seconds": 0.043206
+    },
+    {
+      "prefix": "be held close to where it joins the top. I can bring up the square of felt from the box by the back door",
+      "suffix": " too",
+      "logp": -8.16903,
+      "prefix_tokens": 25,
+      "scored_tokens": 1,
+      "seconds": 0.0438084
+    },
+    {
+      "prefix": "be held close to where it joins the top. I can bring up the square of felt from the box by the back door",
+      "suffix": " too rest the table on.\n\nThe",
+      "logp": -38.8719,
+      "prefix_tokens": 25,
+      "scored_tokens": 7,
+      "seconds": 0.0448691
+    },
+    {
+      "prefix": "can bring up the square of felt from the box by the back door to rest the table on. The notes on the tag",
+      "suffix": " is",
+      "logp": -5.81447,
+      "prefix_tokens": 25,
+      "scored_tokens": 1,
+      "seconds": 0.0304509
+    },
+    {
+      "prefix": "can bring up the square of felt from the box by the back door to rest the table on. The notes on the tag",
+      "suffix": " is hard to read in the",
+      "logp": -19.8113,
+      "prefix_tokens": 25,
+      "scored_tokens": 6,
+      "seconds": 0.0390595
+    },
+    {
+      "prefix": "can bring up the square of felt from the box by the back door to rest the table on. The notes on the tag",
+      "suffix": " are",
+      "logp": -2.76808,
+      "prefix_tokens": 25,
+      "scored_tokens": 1,
+      "seconds": 0.0298778
+    },
+    {
+      "prefix": "can bring up the square of felt from the box by the back door to rest the table on. The notes on the tag",
+      "suffix": " are hard to read in the",
+      "logp": -16.4215,
+      "prefix_tokens": 25,
+      "scored_tokens": 6,
+      "seconds": 0.0722904
+    },
+    {
+      "prefix": "up the square of felt from the box by the back door to rest the table on. The notes on the tag is hard",
+      "suffix": " to",
+      "logp": -0.158606,
+      "prefix_tokens": 25,
+      "scored_tokens": 1,
+      "seconds": 0.037357
+    },
+    {
+      "prefix": "up the square of felt from the box by the back door to rest the table on. The notes on the tag is hard",
+      "suffix": " to read in the photograph. Under",
+      "logp": -20.277,
+      "prefix_tokens": 25,
+      "scored_tokens": 7,
+      "seconds": 0.0433029
+    },
+    {
+      "prefix": "up the square of felt from the box by the back door to rest the table on. The notes on the tag is hard",
+      "suffix": " too",
+      "logp": -7.91696,
+      "prefix_tokens": 25,
+      "scored_tokens": 1,
+      "seconds": 0.0369839
+    },
+    {
+      "prefix": "up the square of felt from the box by the back door to rest the table on. The notes on the tag is hard",
+      "suffix": " too read in the photograph. Under",
+      "logp": -29.1689,
+      "prefix_tokens": 25,
+      "scored_tokens": 7,
+      "seconds": 0.0463063
+    },
+    {
+      "prefix": "can make out a name that may be Clara, and the lower line begins with a capital I. The rest could be a number.",
+      "suffix": " There",
+      "logp": -3.87779,
+      "prefix_tokens": 27,
+      "scored_tokens": 1,
+      "seconds": 0.0326932
+    },
+    {
+      "prefix": "can make out a name that may be Clara, and the lower line begins with a capital I. The rest could be a number.",
+      "suffix": " There are two pinholes and a",
+      "logp": -21.494,
+      "prefix_tokens": 27,
+      "scored_tokens": 7,
+      "seconds": 0.0429249
+    },
+    {
+      "prefix": "can make out a name that may be Clara, and the lower line begins with a capital I. The rest could be a number.",
+      "suffix": " Their",
+      "logp": -9.52057,
+      "prefix_tokens": 27,
+      "scored_tokens": 1,
+      "seconds": 0.0312896
+    },
+    {
+      "prefix": "can make out a name that may be Clara, and the lower line begins with a capital I. The rest could be a number.",
+      "suffix": " Their are two pinholes and a",
+      "logp": -31.035,
+      "prefix_tokens": 27,
+      "scored_tokens": 7,
+      "seconds": 0.0448837
+    },
+    {
+      "prefix": "make out a name that may be Clara, and the lower line begins with a capital I. The rest could be a number. There",
+      "suffix": " are",
+      "logp": -1.05881,
+      "prefix_tokens": 27,
+      "scored_tokens": 1,
+      "seconds": 0.0311515
+    },
+    {
+      "prefix": "make out a name that may be Clara, and the lower line begins with a capital I. The rest could be a number. There",
+      "suffix": " are two pinholes and a dark",
+      "logp": -28.0121,
+      "prefix_tokens": 27,
+      "scored_tokens": 7,
+      "seconds": 0.0441652
+    },
+    {
+      "prefix": "make out a name that may be Clara, and the lower line begins with a capital I. The rest could be a number. There",
+      "suffix": " is",
+      "logp": -1.53955,
+      "prefix_tokens": 27,
+      "scored_tokens": 1,
+      "seconds": 0.032229
+    },
+    {
+      "prefix": "make out a name that may be Clara, and the lower line begins with a capital I. The rest could be a number. There",
+      "suffix": " is two pinholes and a dark",
+      "logp": -31.9033,
+      "prefix_tokens": 27,
+      "scored_tokens": 7,
+      "seconds": 0.0523567
+    },
+    {
+      "prefix": "begins with a capital I. The rest could be a number. There are two pinholes and a dark mark where the lower pin used",
+      "suffix": " to",
+      "logp": -0.0232939,
+      "prefix_tokens": 28,
+      "scored_tokens": 1,
+      "seconds": 0.0293799
+    },
+    {
+      "prefix": "begins with a capital I. The rest could be a number. There are two pinholes and a dark mark where the lower pin used",
+      "suffix": " to sit. They will be easier",
+      "logp": -21.395,
+      "prefix_tokens": 28,
+      "scored_tokens": 7,
+      "seconds": 0.0425222
+    },
+    {
+      "prefix": "begins with a capital I. The rest could be a number. There are two pinholes and a dark mark where the lower pin used",
+      "suffix": " too",
+      "logp": -10.5702,
+      "prefix_tokens": 28,
+      "scored_tokens": 1,
+      "seconds": 0.0310217
+    },
+    {
+      "prefix": "begins with a capital I. The rest could be a number. There are two pinholes and a dark mark where the lower pin used",
+      "suffix": " too sit. They will be easier",
+      "logp": -32.218,
+      "prefix_tokens": 28,
+      "scored_tokens": 7,
+      "seconds": 0.045311
+    },
+    {
+      "prefix": "rest could be a number. There are two pinholes and a dark mark where the lower pin used to sit. They will be easier",
+      "suffix": " to",
+      "logp": -0.0650338,
+      "prefix_tokens": 27,
+      "scored_tokens": 1,
+      "seconds": 0.0561935
+    },
+    {
+      "prefix": "rest could be a number. There are two pinholes and a dark mark where the lower pin used to sit. They will be easier",
+      "suffix": " to see in the new photograph",
+      "logp": -17.5324,
+      "prefix_tokens": 27,
+      "scored_tokens": 6,
+      "seconds": 0.0643179
+    },
+    {
+      "prefix": "rest could be a number. There are two pinholes and a dark mark where the lower pin used to sit. They will be easier",
+      "suffix": " too",
+      "logp": -9.91061,
+      "prefix_tokens": 27,
+      "scored_tokens": 1,
+      "seconds": 0.0282334
+    },
+    {
+      "prefix": "rest could be a number. There are two pinholes and a dark mark where the lower pin used to sit. They will be easier",
+      "suffix": " too see in the new photograph",
+      "logp": -26.9778,
+      "prefix_tokens": 27,
+      "scored_tokens": 6,
+      "seconds": 0.0398904
+    },
+    {
+      "prefix": "and a dark mark where the lower pin used to sit. They will be easier to see in the new photograph if the lamp",
+      "suffix": " is",
+      "logp": -0.496357,
+      "prefix_tokens": 25,
+      "scored_tokens": 1,
+      "seconds": 0.0293062
+    },
+    {
+      "prefix": "and a dark mark where the lower pin used to sit. They will be easier to see in the new photograph if the lamp",
+      "suffix": " is on the other side. I",
+      "logp": -18.0526,
+      "prefix_tokens": 25,
+      "scored_tokens": 7,
+      "seconds": 0.0410479
+    },
+    {
+      "prefix": "and a dark mark where the lower pin used to sit. They will be easier to see in the new photograph if the lamp",
+      "suffix": " are",
+      "logp": -9.10079,
+      "prefix_tokens": 25,
+      "scored_tokens": 1,
+      "seconds": 0.0308463
+    },
+    {
+      "prefix": "and a dark mark where the lower pin used to sit. They will be easier to see in the new photograph if the lamp",
+      "suffix": " are on the other side. I",
+      "logp": -26.6369,
+      "prefix_tokens": 25,
+      "scored_tokens": 7,
+      "seconds": 0.04223
+    },
+    {
+      "prefix": "lower pin used to sit. They will be easier to see in the new photograph if the lamp is on the other side. I",
+      "suffix": " have",
+      "logp": -2.23441,
+      "prefix_tokens": 26,
+      "scored_tokens": 1,
+      "seconds": 0.0307759
+    },
+    {
+      "prefix": "lower pin used to sit. They will be easier to see in the new photograph if the lamp is on the other side. I",
+      "suffix": " have put a piece of plain",
+      "logp": -19.5949,
+      "prefix_tokens": 26,
+      "scored_tokens": 6,
+      "seconds": 0.0507058
+    },
+    {
+      "prefix": "lower pin used to sit. They will be easier to see in the new photograph if the lamp is on the other side. I",
+      "suffix": " has",
+      "logp": -9.56766,
+      "prefix_tokens": 26,
+      "scored_tokens": 1,
+      "seconds": 0.0314923
+    },
+    {
+      "prefix": "lower pin used to sit. They will be easier to see in the new photograph if the lamp is on the other side. I",
+      "suffix": " has put a piece of plain",
+      "logp": -28.286,
+      "prefix_tokens": 26,
+      "scored_tokens": 6,
+      "seconds": 0.0399337
+    },
+    {
+      "prefix": "we can take the photograph without shifting either. I will take the small chest down after lunch the tag can stay in place until",
+      "suffix": " then",
+      "logp": -0.711295,
+      "prefix_tokens": 25,
+      "scored_tokens": 1,
+      "seconds": 0.0678997
+    },
+    {
+      "prefix": "we can take the photograph without shifting either. I will take the small chest down after lunch the tag can stay in place until",
+      "suffix": " then. Before moving it, I would",
+      "logp": -22.0673,
+      "prefix_tokens": 25,
+      "scored_tokens": 8,
+      "seconds": 0.0434694
+    },
+    {
+      "prefix": "we can take the photograph without shifting either. I will take the small chest down after lunch the tag can stay in place until",
+      "suffix": " than",
+      "logp": -6.72244,
+      "prefix_tokens": 25,
+      "scored_tokens": 1,
+      "seconds": 0.0296541
+    },
+    {
+      "prefix": "we can take the photograph without shifting either. I will take the small chest down after lunch the tag can stay in place until",
+      "suffix": " than. Before moving it, I would",
+      "logp": -28.5565,
+      "prefix_tokens": 25,
+      "scored_tokens": 8,
+      "seconds": 0.0436732
+    },
+    {
+      "prefix": "either. I will take the small chest down after lunch the tag can stay in place until then. Before moving it, I would like",
+      "suffix": " to",
+      "logp": -0.200462,
+      "prefix_tokens": 27,
+      "scored_tokens": 1,
+      "seconds": 0.0408768
+    },
+    {
+      "prefix": "either. I will take the small chest down after lunch the tag can stay in place until then. Before moving it, I would like",
+      "suffix": " to check whether the upper hinge",
+      "logp": -21.1489,
+      "prefix_tokens": 27,
+      "scored_tokens": 6,
+      "seconds": 0.0403795
+    },
+    {
+      "prefix": "either. I will take the small chest down after lunch the tag can stay in place until then. Before moving it, I would like",
+      "suffix": " too",
+      "logp": -9.18317,
+      "prefix_tokens": 27,
+      "scored_tokens": 1,
+      "seconds": 0.0310485
+    },
+    {
+      "prefix": "either. I will take the small chest down after lunch the tag can stay in place until then. Before moving it, I would like",
+      "suffix": " too check whether the upper hinge",
+      "logp": -31.3601,
+      "prefix_tokens": 27,
+      "scored_tokens": 6,
+      "seconds": 0.0397722
+    },
+    {
+      "prefix": "chest down after lunch the tag can stay in place until then. Before moving it, I would like to check whether the upper hinge",
+      "suffix": " has",
+      "logp": -2.79988,
+      "prefix_tokens": 26,
+      "scored_tokens": 1,
+      "seconds": 0.0497853
+    },
+    {
+      "prefix": "chest down after lunch the tag can stay in place until then. Before moving it, I would like to check whether the upper hinge",
+      "suffix": " has the same mark I saw",
+      "logp": -20.9147,
+      "prefix_tokens": 26,
+      "scored_tokens": 6,
+      "seconds": 0.0390166
+    },
+    {
+      "prefix": "chest down after lunch the tag can stay in place until then. Before moving it, I would like to check whether the upper hinge",
+      "suffix": " have",
+      "logp": -7.56393,
+      "prefix_tokens": 26,
+      "scored_tokens": 1,
+      "seconds": 0.0481903
+    },
+    {
+      "prefix": "chest down after lunch the tag can stay in place until then. Before moving it, I would like to check whether the upper hinge",
+      "suffix": " have the same mark I saw",
+      "logp": -25.392,
+      "prefix_tokens": 26,
+      "scored_tokens": 6,
+      "seconds": 0.0594899
+    },
+    {
+      "prefix": "place until then. Before moving it, I would like to check whether the upper hinge has the same mark I saw in the morning.",
+      "suffix": " There",
+      "logp": -4.90093,
+      "prefix_tokens": 27,
+      "scored_tokens": 1,
+      "seconds": 0.0321014
+    },
+    {
+      "prefix": "place until then. Before moving it, I would like to check whether the upper hinge has the same mark I saw in the morning.",
+      "suffix": " There is a chip by the",
+      "logp": -23.1389,
+      "prefix_tokens": 27,
+      "scored_tokens": 6,
+      "seconds": 0.0429223
+    },
+    {
+      "prefix": "place until then. Before moving it, I would like to check whether the upper hinge has the same mark I saw in the morning.",
+      "suffix": " Their",
+      "logp": -11.1625,
+      "prefix_tokens": 27,
+      "scored_tokens": 1,
+      "seconds": 0.029223
+    },
+    {
+      "prefix": "place until then. Before moving it, I would like to check whether the upper hinge has the same mark I saw in the morning.",
+      "suffix": " Their is a chip by the",
+      "logp": -31.1298,
+      "prefix_tokens": 27,
+      "scored_tokens": 6,
+      "seconds": 0.0401767
+    },
+    {
+      "prefix": "until then. Before moving it, I would like to check whether the upper hinge has the same mark I saw in the morning. There",
+      "suffix": " is",
+      "logp": -0.843248,
+      "prefix_tokens": 27,
+      "scored_tokens": 1,
+      "seconds": 0.0509725
+    },
+    {
+      "prefix": "until then. Before moving it, I would like to check whether the upper hinge has the same mark I saw in the morning. There",
+      "suffix": " is a chip by the screw",
+      "logp": -22.4059,
+      "prefix_tokens": 27,
+      "scored_tokens": 6,
+      "seconds": 0.0388653
+    },
+    {
+      "prefix": "until then. Before moving it, I would like to check whether the upper hinge has the same mark I saw in the morning. There",
+      "suffix": " are",
+      "logp": -1.98442,
+      "prefix_tokens": 27,
+      "scored_tokens": 1,
+      "seconds": 0.044464
+    },
+    {
+      "prefix": "until then. Before moving it, I would like to check whether the upper hinge has the same mark I saw in the morning. There",
+      "suffix": " are a chip by the screw",
+      "logp": -30.838,
+      "prefix_tokens": 27,
+      "scored_tokens": 6,
+      "seconds": 0.0428737
+    },
+    {
+      "prefix": "upper hinge has the same mark I saw in the morning. There is a chip by the screw that will make the mark easier",
+      "suffix": " to",
+      "logp": -0.0661953,
+      "prefix_tokens": 25,
+      "scored_tokens": 1,
+      "seconds": 0.0460406
+    },
+    {
+      "prefix": "upper hinge has the same mark I saw in the morning. There is a chip by the screw that will make the mark easier",
+      "suffix": " to find again. The other hinge",
+      "logp": -15.192,
+      "prefix_tokens": 25,
+      "scored_tokens": 7,
+      "seconds": 0.0417845
+    },
+    {
+      "prefix": "upper hinge has the same mark I saw in the morning. There is a chip by the screw that will make the mark easier",
+      "suffix": " too",
+      "logp": -8.82967,
+      "prefix_tokens": 25,
+      "scored_tokens": 1,
+      "seconds": 0.0286705
+    },
+    {
+      "prefix": "upper hinge has the same mark I saw in the morning. There is a chip by the screw that will make the mark easier",
+      "suffix": " too find again. The other hinge",
+      "logp": -25.7581,
+      "prefix_tokens": 25,
+      "scored_tokens": 7,
+      "seconds": 0.0447137
+    },
+    {
+      "prefix": "I saw in the morning. There is a chip by the screw that will make the mark easier to find again. The other hinge",
+      "suffix": " is",
+      "logp": -1.42978,
+      "prefix_tokens": 26,
+      "scored_tokens": 1,
+      "seconds": 0.0342493
+    },
+    {
+      "prefix": "I saw in the morning. There is a chip by the screw that will make the mark easier to find again. The other hinge",
+      "suffix": " is a little wider and has",
+      "logp": -16.7433,
+      "prefix_tokens": 26,
+      "scored_tokens": 6,
+      "seconds": 0.0394264
+    },
+    {
+      "prefix": "I saw in the morning. There is a chip by the screw that will make the mark easier to find again. The other hinge",
+      "suffix": " are",
+      "logp": -7.4959,
+      "prefix_tokens": 26,
+      "scored_tokens": 1,
+      "seconds": 0.0515648
+    },
+    {
+      "prefix": "I saw in the morning. There is a chip by the screw that will make the mark easier to find again. The other hinge",
+      "suffix": " are a little wider and has",
+      "logp": -26.3124,
+      "prefix_tokens": 26,
+      "scored_tokens": 6,
+      "seconds": 0.0566587
+    },
+    {
+      "prefix": "There is a chip by the screw that will make the mark easier to find again. The other hinge is a little wider and",
+      "suffix": " has",
+      "logp": -2.31889,
+      "prefix_tokens": 25,
+      "scored_tokens": 1,
+      "seconds": 0.0563604
+    },
+    {
+      "prefix": "There is a chip by the screw that will make the mark easier to find again. The other hinge is a little wider and",
+      "suffix": " has no visible chip. I have",
+      "logp": -16.847,
+      "prefix_tokens": 25,
+      "scored_tokens": 7,
+      "seconds": 0.0862927
+    },
+    {
+      "prefix": "There is a chip by the screw that will make the mark easier to find again. The other hinge is a little wider and",
+      "suffix": " have",
+      "logp": -7.58992,
+      "prefix_tokens": 25,
+      "scored_tokens": 1,
+      "seconds": 0.0330196
+    },
+    {
+      "prefix": "There is a chip by the screw that will make the mark easier to find again. The other hinge is a little wider and",
+      "suffix": " have no visible chip. I have",
+      "logp": -23.0242,
+      "prefix_tokens": 25,
+      "scored_tokens": 7,
+      "seconds": 0.0448868
+    },
+    {
+      "prefix": "the screw that will make the mark easier to find again. The other hinge is a little wider and has no visible chip. I",
+      "suffix": " have",
+      "logp": -2.99752,
+      "prefix_tokens": 26,
+      "scored_tokens": 1,
+      "seconds": 0.0297628
+    },
+    {
+      "prefix": "the screw that will make the mark easier to find again. The other hinge is a little wider and has no visible chip. I",
+      "suffix": " have left the pencil by the",
+      "logp": -28.6249,
+      "prefix_tokens": 26,
+      "scored_tokens": 6,
+      "seconds": 0.0389331
+    },
+    {
+      "prefix": "the screw that will make the mark easier to find again. The other hinge is a little wider and has no visible chip. I",
+      "suffix": " has",
+      "logp": -10.7935,
+      "prefix_tokens": 26,
+      "scored_tokens": 1,
+      "seconds": 0.0327868
+    },
+    {
+      "prefix": "the screw that will make the mark easier to find again. The other hinge is a little wider and has no visible chip. I",
+      "suffix": " has left the pencil by the",
+      "logp": -38.4023,
+      "prefix_tokens": 26,
+      "scored_tokens": 6,
+      "seconds": 0.0530079
+    },
+    {
+      "prefix": "little wider and has no visible chip. I have left the pencil by the light switch so whoever takes the new picture can mark",
+      "suffix": " its",
+      "logp": -4.80038,
+      "prefix_tokens": 25,
+      "scored_tokens": 1,
+      "seconds": 0.0291058
+    },
+    {
+      "prefix": "little wider and has no visible chip. I have left the pencil by the light switch so whoever takes the new picture can mark",
+      "suffix": " its sleeve with the side of",
+      "logp": -30.899,
+      "prefix_tokens": 25,
+      "scored_tokens": 6,
+      "seconds": 0.0470664
+    },
+    {
+      "prefix": "little wider and has no visible chip. I have left the pencil by the light switch so whoever takes the new picture can mark",
+      "suffix": " it's",
+      "logp": -6.3943,
+      "prefix_tokens": 25,
+      "scored_tokens": 2,
+      "seconds": 0.0346858
+    },
+    {
+      "prefix": "little wider and has no visible chip. I have left the pencil by the light switch so whoever takes the new picture can mark",
+      "suffix": " it's sleeve with the side of",
+      "logp": -31.8354,
+      "prefix_tokens": 25,
+      "scored_tokens": 7,
+      "seconds": 0.0428164
+    },
+    {
+      "prefix": "switch so whoever takes the new picture can mark its sleeve with the side of the chest and the date. The woman who came",
+      "suffix": " to",
+      "logp": -1.73763,
+      "prefix_tokens": 25,
+      "scored_tokens": 1,
+      "seconds": 0.0325789
+    },
+    {
+      "prefix": "switch so whoever takes the new picture can mark its sleeve with the side of the chest and the date. The woman who came",
+      "suffix": " to look at the chest asked",
+      "logp": -15.9171,
+      "prefix_tokens": 25,
+      "scored_tokens": 6,
+      "seconds": 0.0599372
+    },
+    {
+      "prefix": "switch so whoever takes the new picture can mark its sleeve with the side of the chest and the date. The woman who came",
+      "suffix": " too",
+      "logp": -9.13308,
+      "prefix_tokens": 25,
+      "scored_tokens": 1,
+      "seconds": 0.0459639
+    },
+    {
+      "prefix": "switch so whoever takes the new picture can mark its sleeve with the side of the chest and the date. The woman who came",
+      "suffix": " too look at the chest asked",
+      "logp": -26.1785,
+      "prefix_tokens": 25,
+      "scored_tokens": 6,
+      "seconds": 0.0400564
+    },
+    {
+      "prefix": "sleeve with the side of the chest and the date. The woman who came to look at the chest asked if the old marks",
+      "suffix": " was",
+      "logp": -7.89888,
+      "prefix_tokens": 27,
+      "scored_tokens": 1,
+      "seconds": 0.0305365
+    },
+    {
+      "prefix": "sleeve with the side of the chest and the date. The woman who came to look at the chest asked if the old marks",
+      "suffix": " was still visible when the lid",
+      "logp": -24.7723,
+      "prefix_tokens": 27,
+      "scored_tokens": 6,
+      "seconds": 0.0579221
+    },
+    {
+      "prefix": "sleeve with the side of the chest and the date. The woman who came to look at the chest asked if the old marks",
+      "suffix": " were",
+      "logp": -0.774509,
+      "prefix_tokens": 27,
+      "scored_tokens": 1,
+      "seconds": 0.0365168
+    },
+    {
+      "prefix": "sleeve with the side of the chest and the date. The woman who came to look at the chest asked if the old marks",
+      "suffix": " were still visible when the lid",
+      "logp": -15.8112,
+      "prefix_tokens": 27,
+      "scored_tokens": 6,
+      "seconds": 0.0389524
+    },
+    {
+      "prefix": "chest and the date. The woman who came to look at the chest asked if the old marks was still visible when the lid",
+      "suffix": " was",
+      "logp": -0.186965,
+      "prefix_tokens": 25,
+      "scored_tokens": 1,
+      "seconds": 0.0323626
+    },
+    {
+      "prefix": "chest and the date. The woman who came to look at the chest asked if the old marks was still visible when the lid",
+      "suffix": " was raised. I told her I",
+      "logp": -9.85507,
+      "prefix_tokens": 25,
+      "scored_tokens": 7,
+      "seconds": 0.0456072
+    },
+    {
+      "prefix": "chest and the date. The woman who came to look at the chest asked if the old marks was still visible when the lid",
+      "suffix": " were",
+      "logp": -5.12844,
+      "prefix_tokens": 25,
+      "scored_tokens": 1,
+      "seconds": 0.0310158
+    },
+    {
+      "prefix": "chest and the date. The woman who came to look at the chest asked if the old marks was still visible when the lid",
+      "suffix": " were raised. I told her I",
+      "logp": -15.6832,
+      "prefix_tokens": 25,
+      "scored_tokens": 7,
+      "seconds": 0.0429483
+    },
+    {
+      "prefix": "a photograph at her sister's house, but I did not write down the name and would rather ask again when she comes back. I",
+      "suffix": " have",
+      "logp": -2.59148,
+      "prefix_tokens": 27,
+      "scored_tokens": 1,
+      "seconds": 0.0332226
+    },
+    {
+      "prefix": "a photograph at her sister's house, but I did not write down the name and would rather ask again when she comes back. I",
+      "suffix": " have kept her note under the",
+      "logp": -26.3572,
+      "prefix_tokens": 27,
+      "scored_tokens": 6,
+      "seconds": 0.0408999
+    },
+    {
+      "prefix": "a photograph at her sister's house, but I did not write down the name and would rather ask again when she comes back. I",
+      "suffix": " has",
+      "logp": -11.3857,
+      "prefix_tokens": 27,
+      "scored_tokens": 1,
+      "seconds": 0.0317347
+    },
+    {
+      "prefix": "a photograph at her sister's house, but I did not write down the name and would rather ask again when she comes back. I",
+      "suffix": " has kept her note under the",
+      "logp": -37.8195,
+      "prefix_tokens": 27,
+      "scored_tokens": 6,
+      "seconds": 0.0397305
+    },
+    {
+      "prefix": "she can come on either Tuesday or Thursday. We should leave the chair by the door for her if she comes while the room",
+      "suffix": " is",
+      "logp": -0.14165,
+      "prefix_tokens": 25,
+      "scored_tokens": 1,
+      "seconds": 0.0297956
+    },
+    {
+      "prefix": "she can come on either Tuesday or Thursday. We should leave the chair by the door for her if she comes while the room",
+      "suffix": " is being used.",
+      "logp": -5.04756,
+      "prefix_tokens": 25,
+      "scored_tokens": 4,
+      "seconds": 0.0381453
+    },
+    {
+      "prefix": "she can come on either Tuesday or Thursday. We should leave the chair by the door for her if she comes while the room",
+      "suffix": " are",
+      "logp": -6.30062,
+      "prefix_tokens": 25,
+      "scored_tokens": 1,
+      "seconds": 0.0306963
+    },
+    {
+      "prefix": "she can come on either Tuesday or Thursday. We should leave the chair by the door for her if she comes while the room",
+      "suffix": " are being used.",
+      "logp": -11.784,
+      "prefix_tokens": 25,
+      "scored_tokens": 4,
+      "seconds": 0.0351212
+    },
+    {
+      "prefix": "the floor under the little table. It runs towards the window and disappears where a board has been replaced. The end of the line",
+      "suffix": " is further away than I can",
+      "logp": -15.4109,
+      "prefix_tokens": 26,
+      "scored_tokens": 6,
+      "seconds": 0.0491104
+    },
+    {
+      "prefix": "the floor under the little table. It runs towards the window and disappears where a board has been replaced. The end of the line",
+      "suffix": " are further away than I can",
+      "logp": -26.7387,
+      "prefix_tokens": 26,
+      "scored_tokens": 6,
+      "seconds": 0.057162
+    },
+    {
+      "prefix": "further away than I can reach without moving the table. We could lift it together on Friday, if that would help. The near leg",
+      "suffix": " is",
+      "logp": -0.908413,
+      "prefix_tokens": 28,
+      "scored_tokens": 1,
+      "seconds": 0.0311829
+    },
+    {
+      "prefix": "further away than I can reach without moving the table. We could lift it together on Friday, if that would help. The near leg",
+      "suffix": " is loose and needs to be",
+      "logp": -11.7483,
+      "prefix_tokens": 28,
+      "scored_tokens": 6,
+      "seconds": 0.0417862
+    },
+    {
+      "prefix": "further away than I can reach without moving the table. We could lift it together on Friday, if that would help. The near leg",
+      "suffix": " are",
+      "logp": -10.0604,
+      "prefix_tokens": 28,
+      "scored_tokens": 1,
+      "seconds": 0.0285346
+    },
+    {
+      "prefix": "further away than I can reach without moving the table. We could lift it together on Friday, if that would help. The near leg",
+      "suffix": " are loose and needs to be",
+      "logp": -22.5119,
+      "prefix_tokens": 28,
+      "scored_tokens": 6,
+      "seconds": 0.0405612
+    },
+    {
+      "prefix": "up the square of felt from the box by the back door to rest the table on. The notes on the tag are hard",
+      "suffix": " to",
+      "logp": -0.109887,
+      "prefix_tokens": 25,
+      "scored_tokens": 1,
+      "seconds": 0.0487686
+    },
+    {
+      "prefix": "up the square of felt from the box by the back door to rest the table on. The notes on the tag are hard",
+      "suffix": " to read in the photograph. Under",
+      "logp": -21.9025,
+      "prefix_tokens": 25,
+      "scored_tokens": 7,
+      "seconds": 0.0411069
+    },
+    {
+      "prefix": "up the square of felt from the box by the back door to rest the table on. The notes on the tag are hard",
+      "suffix": " too",
+      "logp": -8.98628,
+      "prefix_tokens": 25,
+      "scored_tokens": 1,
+      "seconds": 0.030368
+    },
+    {
+      "prefix": "up the square of felt from the box by the back door to rest the table on. The notes on the tag are hard",
+      "suffix": " too read in the photograph. Under",
+      "logp": -31.2315,
+      "prefix_tokens": 25,
+      "scored_tokens": 7,
+      "seconds": 0.0440449
+    },
+    {
+      "prefix": "we can take the photograph without shifting either. I will take the small chest down after lunch. The tag can stay in place until",
+      "suffix": " then",
+      "logp": -0.684357,
+      "prefix_tokens": 26,
+      "scored_tokens": 1,
+      "seconds": 0.0436664
+    },
+    {
+      "prefix": "we can take the photograph without shifting either. I will take the small chest down after lunch. The tag can stay in place until",
+      "suffix": " then. Before moving it, I would",
+      "logp": -20.0084,
+      "prefix_tokens": 26,
+      "scored_tokens": 8,
+      "seconds": 0.0495854
+    },
+    {
+      "prefix": "we can take the photograph without shifting either. I will take the small chest down after lunch. The tag can stay in place until",
+      "suffix": " than",
+      "logp": -8.4089,
+      "prefix_tokens": 26,
+      "scored_tokens": 1,
+      "seconds": 0.0320073
+    },
+    {
+      "prefix": "we can take the photograph without shifting either. I will take the small chest down after lunch. The tag can stay in place until",
+      "suffix": " than. Before moving it, I would",
+      "logp": -27.761,
+      "prefix_tokens": 26,
+      "scored_tokens": 8,
+      "seconds": 0.0597037
+    },
+    {
+      "prefix": "either. I will take the small chest down after lunch. The tag can stay in place until then. Before moving it, I would like",
+      "suffix": " to",
+      "logp": -0.154695,
+      "prefix_tokens": 28,
+      "scored_tokens": 1,
+      "seconds": 0.0318451
+    },
+    {
+      "prefix": "either. I will take the small chest down after lunch. The tag can stay in place until then. Before moving it, I would like",
+      "suffix": " to check whether the upper hinge",
+      "logp": -19.3784,
+      "prefix_tokens": 28,
+      "scored_tokens": 6,
+      "seconds": 0.0456999
+    },
+    {
+      "prefix": "either. I will take the small chest down after lunch. The tag can stay in place until then. Before moving it, I would like",
+      "suffix": " too",
+      "logp": -11.3094,
+      "prefix_tokens": 28,
+      "scored_tokens": 1,
+      "seconds": 0.0357242
+    },
+    {
+      "prefix": "either. I will take the small chest down after lunch. The tag can stay in place until then. Before moving it, I would like",
+      "suffix": " too check whether the upper hinge",
+      "logp": -31.6252,
+      "prefix_tokens": 28,
+      "scored_tokens": 6,
+      "seconds": 0.0432753
+    },
+    {
+      "prefix": "chest down after lunch. The tag can stay in place until then. Before moving it, I would like to check whether the upper hinge",
+      "suffix": " has",
+      "logp": -2.899,
+      "prefix_tokens": 27,
+      "scored_tokens": 1,
+      "seconds": 0.0322581
+    },
+    {
+      "prefix": "chest down after lunch. The tag can stay in place until then. Before moving it, I would like to check whether the upper hinge",
+      "suffix": " has the same mark I saw",
+      "logp": -21.4095,
+      "prefix_tokens": 27,
+      "scored_tokens": 6,
+      "seconds": 0.0391542
+    },
+    {
+      "prefix": "chest down after lunch. The tag can stay in place until then. Before moving it, I would like to check whether the upper hinge",
+      "suffix": " have",
+      "logp": -8.24726,
+      "prefix_tokens": 27,
+      "scored_tokens": 1,
+      "seconds": 0.0321929
+    },
+    {
+      "prefix": "chest down after lunch. The tag can stay in place until then. Before moving it, I would like to check whether the upper hinge",
+      "suffix": " have the same mark I saw",
+      "logp": -26.0702,
+      "prefix_tokens": 27,
+      "scored_tokens": 6,
+      "seconds": 0.0397583
+    },
+    {
+      "prefix": "chest and the date. The woman who came to look at the chest asked if the old marks were still visible when the lid",
+      "suffix": " was",
+      "logp": -0.102671,
+      "prefix_tokens": 25,
+      "scored_tokens": 1,
+      "seconds": 0.0316429
+    },
+    {
+      "prefix": "chest and the date. The woman who came to look at the chest asked if the old marks were still visible when the lid",
+      "suffix": " was raised. I told her I",
+      "logp": -9.51076,
+      "prefix_tokens": 25,
+      "scored_tokens": 7,
+      "seconds": 0.0438602
+    },
+    {
+      "prefix": "chest and the date. The woman who came to look at the chest asked if the old marks were still visible when the lid",
+      "suffix": " were",
+      "logp": -7.10753,
+      "prefix_tokens": 25,
+      "scored_tokens": 1,
+      "seconds": 0.0315549
+    },
+    {
+      "prefix": "chest and the date. The woman who came to look at the chest asked if the old marks were still visible when the lid",
+      "suffix": " were raised. I told her I",
+      "logp": -16.3836,
+      "prefix_tokens": 25,
+      "scored_tokens": 7,
+      "seconds": 0.0593156
+    },
+    {
+      "prefix": "Document",
+      "suffix": " There",
+      "logp": -15.2113,
+      "prefix_tokens": 1,
+      "scored_tokens": 1,
+      "seconds": 0.0454875
+    },
+    {
+      "prefix": "Document",
+      "suffix": " There are two labels on the",
+      "logp": -30.8934,
+      "prefix_tokens": 1,
+      "scored_tokens": 6,
+      "seconds": 0.0323034
+    },
+    {
+      "prefix": "Document",
+      "suffix": " Their",
+      "logp": -16.6463,
+      "prefix_tokens": 1,
+      "scored_tokens": 1,
+      "seconds": 0.0203489
+    },
+    {
+      "prefix": "Document",
+      "suffix": " Their are two labels on the",
+      "logp": -40.9926,
+      "prefix_tokens": 1,
+      "scored_tokens": 6,
+      "seconds": 0.031225
+    },
+    {
+      "prefix": "There",
+      "suffix": " are",
+      "logp": -4.3605,
+      "prefix_tokens": 1,
+      "scored_tokens": 1,
+      "seconds": 0.0214278
+    },
+    {
+      "prefix": "There",
+      "suffix": " are two labels on the reverse",
+      "logp": -30.1224,
+      "prefix_tokens": 1,
+      "scored_tokens": 6,
+      "seconds": 0.031577
+    },
+    {
+      "prefix": "There",
+      "suffix": " is",
+      "logp": -2.44076,
+      "prefix_tokens": 1,
+      "scored_tokens": 1,
+      "seconds": 0.0231489
+    },
+    {
+      "prefix": "There",
+      "suffix": " is two labels on the reverse",
+      "logp": -34.8443,
+      "prefix_tokens": 1,
+      "scored_tokens": 6,
+      "seconds": 0.0319294
+    },
+    {
+      "prefix": "There are two labels on the reverse of the photograph. The earlier label",
+      "suffix": " is",
+      "logp": -1.64178,
+      "prefix_tokens": 14,
+      "scored_tokens": 1,
+      "seconds": 0.0237769
+    },
+    {
+      "prefix": "There are two labels on the reverse of the photograph. The earlier label",
+      "suffix": " is in pencil. Its date was",
+      "logp": -23.0703,
+      "prefix_tokens": 14,
+      "scored_tokens": 7,
+      "seconds": 0.0338588
+    },
+    {
+      "prefix": "There are two labels on the reverse of the photograph. The earlier label",
+      "suffix": " are",
+      "logp": -11.5473,
+      "prefix_tokens": 14,
+      "scored_tokens": 1,
+      "seconds": 0.0260227
+    },
+    {
+      "prefix": "There are two labels on the reverse of the photograph. The earlier label",
+      "suffix": " are in pencil. Its date was",
+      "logp": -34.0344,
+      "prefix_tokens": 14,
+      "scored_tokens": 7,
+      "seconds": 0.047101
+    },
+    {
+      "prefix": "There are two labels on the reverse of the photograph. The earlier label is in pencil.",
+      "suffix": " Its",
+      "logp": -5.95434,
+      "prefix_tokens": 18,
+      "scored_tokens": 1,
+      "seconds": 0.0404284
+    },
+    {
+      "prefix": "There are two labels on the reverse of the photograph. The earlier label is in pencil.",
+      "suffix": " Its date was copied from the",
+      "logp": -20.8717,
+      "prefix_tokens": 18,
+      "scored_tokens": 6,
+      "seconds": 0.0393238
+    },
+    {
+      "prefix": "There are two labels on the reverse of the photograph. The earlier label is in pencil.",
+      "suffix": " It'S",
+      "logp": -17.2576,
+      "prefix_tokens": 18,
+      "scored_tokens": 2,
+      "seconds": 0.0280797
+    },
+    {
+      "prefix": "There are two labels on the reverse of the photograph. The earlier label is in pencil.",
+      "suffix": " It'S date was copied from the",
+      "logp": -35.7128,
+      "prefix_tokens": 18,
+      "scored_tokens": 7,
+      "seconds": 0.0434852
+    },
+    {
+      "prefix": "There are two labels on the reverse of the photograph. The earlier label is in pencil. Its date",
+      "suffix": " was",
+      "logp": -4.24792,
+      "prefix_tokens": 20,
+      "scored_tokens": 1,
+      "seconds": 0.0256351
+    },
+    {
+      "prefix": "There are two labels on the reverse of the photograph. The earlier label is in pencil. Its date",
+      "suffix": " was copied from the envelope. We",
+      "logp": -23.9153,
+      "prefix_tokens": 20,
+      "scored_tokens": 7,
+      "seconds": 0.0457581
+    },
+    {
+      "prefix": "There are two labels on the reverse of the photograph. The earlier label is in pencil. Its date",
+      "suffix": " were",
+      "logp": -12.9349,
+      "prefix_tokens": 20,
+      "scored_tokens": 1,
+      "seconds": 0.0253461
+    },
+    {
+      "prefix": "There are two labels on the reverse of the photograph. The earlier label is in pencil. Its date",
+      "suffix": " were copied from the envelope. We",
+      "logp": -33.2182,
+      "prefix_tokens": 20,
+      "scored_tokens": 7,
+      "seconds": 0.0430748
+    },
+    {
+      "prefix": "There are two labels on the reverse of the photograph. The earlier label is in pencil. Its date was copied from the envelope. We",
+      "suffix": " have",
+      "logp": -1.99369,
+      "prefix_tokens": 27,
+      "scored_tokens": 1,
+      "seconds": 0.0313964
+    },
+    {
+      "prefix": "There are two labels on the reverse of the photograph. The earlier label is in pencil. Its date was copied from the envelope. We",
+      "suffix": " have a second copy, but the",
+      "logp": -22.8645,
+      "prefix_tokens": 27,
+      "scored_tokens": 7,
+      "seconds": 0.0437472
+    },
+    {
+      "prefix": "There are two labels on the reverse of the photograph. The earlier label is in pencil. Its date was copied from the envelope. We",
+      "suffix": " has",
+      "logp": -12.6341,
+      "prefix_tokens": 27,
+      "scored_tokens": 1,
+      "seconds": 0.0317228
+    },
+    {
+      "prefix": "There are two labels on the reverse of the photograph. The earlier label is in pencil. Its date was copied from the envelope. We",
+      "suffix": " has a second copy, but the",
+      "logp": -32.8335,
+      "prefix_tokens": 27,
+      "scored_tokens": 7,
+      "seconds": 0.0522946
+    },
+    {
+      "prefix": "the photograph. The earlier label is in pencil. Its date was copied from the envelope. We have a second copy, but the marks on",
+      "suffix": " its",
+      "logp": -3.87694,
+      "prefix_tokens": 28,
+      "scored_tokens": 1,
+      "seconds": 0.0304767
+    },
+    {
+      "prefix": "the photograph. The earlier label is in pencil. Its date was copied from the envelope. We have a second copy, but the marks on",
+      "suffix": " its reverse were made later. Please",
+      "logp": -24.5496,
+      "prefix_tokens": 28,
+      "scored_tokens": 7,
+      "seconds": 0.0446826
+    },
+    {
+      "prefix": "the photograph. The earlier label is in pencil. Its date was copied from the envelope. We have a second copy, but the marks on",
+      "suffix": " it's",
+      "logp": -11.5407,
+      "prefix_tokens": 28,
+      "scored_tokens": 2,
+      "seconds": 0.0415074
+    },
+    {
+      "prefix": "the photograph. The earlier label is in pencil. Its date was copied from the envelope. We have a second copy, but the marks on",
+      "suffix": " it's reverse were made later. Please",
+      "logp": -33.0222,
+      "prefix_tokens": 28,
+      "scored_tokens": 8,
+      "seconds": 0.0582256
+    },
+    {
+      "prefix": "The earlier label is in pencil. Its date was copied from the envelope. We have a second copy, but the marks on its reverse",
+      "suffix": " were",
+      "logp": -3.85956,
+      "prefix_tokens": 27,
+      "scored_tokens": 1,
+      "seconds": 0.0365326
+    },
+    {
+      "prefix": "The earlier label is in pencil. Its date was copied from the envelope. We have a second copy, but the marks on its reverse",
+      "suffix": " were made later. Please leave both",
+      "logp": -27.3699,
+      "prefix_tokens": 27,
+      "scored_tokens": 7,
+      "seconds": 0.0428353
+    },
+    {
+      "prefix": "The earlier label is in pencil. Its date was copied from the envelope. We have a second copy, but the marks on its reverse",
+      "suffix": " was",
+      "logp": -8.5284,
+      "prefix_tokens": 27,
+      "scored_tokens": 1,
+      "seconds": 0.0300049
+    },
+    {
+      "prefix": "The earlier label is in pencil. Its date was copied from the envelope. We have a second copy, but the marks on its reverse",
+      "suffix": " was made later. Please leave both",
+      "logp": -32.3803,
+      "prefix_tokens": 27,
+      "scored_tokens": 7,
+      "seconds": 0.045366
+    },
+    {
+      "prefix": "copied from the envelope. We have a second copy, but the marks on its reverse were made later. Please leave both copies where they",
+      "suffix": " are",
+      "logp": -0.203144,
+      "prefix_tokens": 28,
+      "scored_tokens": 1,
+      "seconds": 0.0350999
+    },
+    {
+      "prefix": "copied from the envelope. We have a second copy, but the marks on its reverse were made later. Please leave both copies where they",
+      "suffix": " are.",
+      "logp": -1.72706,
+      "prefix_tokens": 28,
+      "scored_tokens": 2,
+      "seconds": 0.0685021
+    },
+    {
+      "prefix": "copied from the envelope. We have a second copy, but the marks on its reverse were made later. Please leave both copies where they",
+      "suffix": " is",
+      "logp": -10.3782,
+      "prefix_tokens": 28,
+      "scored_tokens": 1,
+      "seconds": 0.0295567
+    },
+    {
+      "prefix": "copied from the envelope. We have a second copy, but the marks on its reverse were made later. Please leave both copies where they",
+      "suffix": " is.",
+      "logp": -11.8111,
+      "prefix_tokens": 28,
+      "scored_tokens": 2,
+      "seconds": 0.0316815
+    },
+    {
+      "prefix": "If the doors",
+      "suffix": " go",
+      "logp": -6.71799,
+      "prefix_tokens": 3,
+      "scored_tokens": 1,
+      "seconds": 0.0230265
+    },
+    {
+      "prefix": "If the doors",
+      "suffix": " go quiet, check the light first.",
+      "logp": -36.173,
+      "prefix_tokens": 3,
+      "scored_tokens": 8,
+      "seconds": 0.0445199
+    },
+    {
+      "prefix": "If the doors",
+      "suffix": " goes",
+      "logp": -12.7959,
+      "prefix_tokens": 3,
+      "scored_tokens": 1,
+      "seconds": 0.0231371
+    },
+    {
+      "prefix": "If the doors",
+      "suffix": " goes quiet, check the light first.",
+      "logp": -40.7686,
+      "prefix_tokens": 3,
+      "scored_tokens": 8,
+      "seconds": 0.0350868
+    },
+    {
+      "prefix": "If the doors go quiet, check the light first.",
+      "suffix": " Then",
+      "logp": -3.94226,
+      "prefix_tokens": 11,
+      "scored_tokens": 1,
+      "seconds": 0.0228394
+    },
+    {
+      "prefix": "If the doors go quiet, check the light first.",
+      "suffix": " Then look at the number above",
+      "logp": -21.4068,
+      "prefix_tokens": 11,
+      "scored_tokens": 6,
+      "seconds": 0.0318449
+    },
+    {
+      "prefix": "If the doors go quiet, check the light first.",
+      "suffix": " Than",
+      "logp": -12.8774,
+      "prefix_tokens": 11,
+      "scored_tokens": 1,
+      "seconds": 0.0230234
+    },
+    {
+      "prefix": "If the doors go quiet, check the light first.",
+      "suffix": " Than look at the number above",
+      "logp": -31.3324,
+      "prefix_tokens": 11,
+      "scored_tokens": 6,
+      "seconds": 0.038404
+    },
+    {
+      "prefix": "If the doors go quiet, check the light first. Then look at the number above the switch. It",
+      "suffix": " does",
+      "logp": -6.06449,
+      "prefix_tokens": 21,
+      "scored_tokens": 1,
+      "seconds": 0.0250552
+    },
+    {
+      "prefix": "If the doors go quiet, check the light first. Then look at the number above the switch. It",
+      "suffix": " does sometimes change before the bell",
+      "logp": -32.4779,
+      "prefix_tokens": 21,
+      "scored_tokens": 6,
+      "seconds": 0.0399558
+    },
+    {
+      "prefix": "If the doors go quiet, check the light first. Then look at the number above the switch. It",
+      "suffix": " do",
+      "logp": -12.4256,
+      "prefix_tokens": 21,
+      "scored_tokens": 1,
+      "seconds": 0.0245407
+    },
+    {
+      "prefix": "If the doors go quiet, check the light first. Then look at the number above the switch. It",
+      "suffix": " do sometimes change before the bell",
+      "logp": -40.3231,
+      "prefix_tokens": 21,
+      "scored_tokens": 6,
+      "seconds": 0.0397127
+    },
+    {
+      "prefix": "go quiet, check the light first. Then look at the number above the switch. It does sometimes change before the bell rings. The signal",
+      "suffix": " is",
+      "logp": -1.79828,
+      "prefix_tokens": 28,
+      "scored_tokens": 1,
+      "seconds": 0.0300155
+    },
+    {
+      "prefix": "go quiet, check the light first. Then look at the number above the switch. It does sometimes change before the bell rings. The signal",
+      "suffix": " is quieter than the bell. A",
+      "logp": -20.8923,
+      "prefix_tokens": 28,
+      "scored_tokens": 7,
+      "seconds": 0.0430821
+    },
+    {
+      "prefix": "go quiet, check the light first. Then look at the number above the switch. It does sometimes change before the bell rings. The signal",
+      "suffix": " are",
+      "logp": -8.1432,
+      "prefix_tokens": 28,
+      "scored_tokens": 1,
+      "seconds": 0.0300008
+    },
+    {
+      "prefix": "go quiet, check the light first. Then look at the number above the switch. It does sometimes change before the bell rings. The signal",
+      "suffix": " are quieter than the bell. A",
+      "logp": -28.0415,
+      "prefix_tokens": 28,
+      "scored_tokens": 7,
+      "seconds": 0.0444849
+    },
+    {
+      "prefix": "check the light first. Then look at the number above the switch. It does sometimes change before the bell rings. The signal is quieter",
+      "suffix": " than",
+      "logp": -1.2501,
+      "prefix_tokens": 27,
+      "scored_tokens": 1,
+      "seconds": 0.03051
+    },
+    {
+      "prefix": "check the light first. Then look at the number above the switch. It does sometimes change before the bell rings. The signal is quieter",
+      "suffix": " than the bell. A delay of",
+      "logp": -17.8726,
+      "prefix_tokens": 27,
+      "scored_tokens": 7,
+      "seconds": 0.0781449
+    },
+    {
+      "prefix": "check the light first. Then look at the number above the switch. It does sometimes change before the bell rings. The signal is quieter",
+      "suffix": " then",
+      "logp": -4.82146,
+      "prefix_tokens": 27,
+      "scored_tokens": 1,
+      "seconds": 0.0303296
+    },
+    {
+      "prefix": "check the light first. Then look at the number above the switch. It does sometimes change before the bell rings. The signal is quieter",
+      "suffix": " then the bell. A delay of",
+      "logp": -21.5875,
+      "prefix_tokens": 27,
+      "scored_tokens": 7,
+      "seconds": 0.0612288
+    },
+    {
+      "prefix": "number above the switch. It does sometimes change before the bell rings. The signal is quieter than the bell. A delay of two seconds",
+      "suffix": " has",
+      "logp": -5.14553,
+      "prefix_tokens": 27,
+      "scored_tokens": 1,
+      "seconds": 0.0307962
+    },
+    {
+      "prefix": "number above the switch. It does sometimes change before the bell rings. The signal is quieter than the bell. A delay of two seconds",
+      "suffix": " has no effect on the reading.",
+      "logp": -20.5882,
+      "prefix_tokens": 27,
+      "scored_tokens": 7,
+      "seconds": 0.0424742
+    },
+    {
+      "prefix": "number above the switch. It does sometimes change before the bell rings. The signal is quieter than the bell. A delay of two seconds",
+      "suffix": " have",
+      "logp": -10.9905,
+      "prefix_tokens": 27,
+      "scored_tokens": 1,
+      "seconds": 0.0292713
+    },
+    {
+      "prefix": "number above the switch. It does sometimes change before the bell rings. The signal is quieter than the bell. A delay of two seconds",
+      "suffix": " have no effect on the reading.",
+      "logp": -26.6851,
+      "prefix_tokens": 27,
+      "scored_tokens": 7,
+      "seconds": 0.0424356
+    },
+    {
+      "prefix": "the switch. It does sometimes change before the bell rings. The signal is quieter than the bell. A delay of two seconds has no",
+      "suffix": " effect",
+      "logp": -0.650899,
+      "prefix_tokens": 27,
+      "scored_tokens": 1,
+      "seconds": 0.0320094
+    },
+    {
+      "prefix": "the switch. It does sometimes change before the bell rings. The signal is quieter than the bell. A delay of two seconds has no",
+      "suffix": " effect on the reading.",
+      "logp": -10.6545,
+      "prefix_tokens": 27,
+      "scored_tokens": 5,
+      "seconds": 0.0374894
+    },
+    {
+      "prefix": "the switch. It does sometimes change before the bell rings. The signal is quieter than the bell. A delay of two seconds has no",
+      "suffix": " affect",
+      "logp": -5.37359,
+      "prefix_tokens": 27,
+      "scored_tokens": 1,
+      "seconds": 0.03416
+    },
+    {
+      "prefix": "the switch. It does sometimes change before the bell rings. The signal is quieter than the bell. A delay of two seconds has no",
+      "suffix": " affect on the reading.",
+      "logp": -15.1463,
+      "prefix_tokens": 27,
+      "scored_tokens": 5,
+      "seconds": 0.0383816
+    }
+  ]
+}

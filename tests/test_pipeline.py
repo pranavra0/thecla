@@ -17,7 +17,32 @@ from thecla.pipeline import (
     WritingRequest,
     build_pipeline,
 )
-from thecla.stages import Assessment, Criterion, Instruction
+from thecla.stages import Assessment, Criterion, DraftPatch, Instruction, TextEdit
+
+
+def test_patch_uses_original_offsets_and_preserves_other_text() -> None:
+    patch = DraftPatch(
+        edits=(
+            TextEdit(old="workers was", new="workers were"),
+            TextEdit(old="The the", new="The"),
+        )
+    )
+    assert patch.apply("The the tray is here.\n\nThe workers was late.\n") == (
+        "The tray is here.\n\nThe workers were late.\n"
+    )
+
+
+@pytest.mark.parametrize(
+    "edits",
+    [
+        (TextEdit(old="one", new="two"), TextEdit(old="missing", new="found")),
+        (TextEdit(old="one", new="two"), TextEdit(old="aa", new="a")),
+        (TextEdit(old="one", new="two"), TextEdit(old="one aaa", new="two a")),
+        (TextEdit(old="one aaa", new=""),),
+    ],
+)
+def test_invalid_patch_leaves_entire_draft_intact(edits: tuple[TextEdit, ...]) -> None:
+    assert DraftPatch(edits=edits).apply("one aaa") == "one aaa"
 
 
 def test_rolling_preserves_text_and_measures_every_call() -> None:

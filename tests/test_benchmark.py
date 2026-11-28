@@ -1,6 +1,15 @@
+import asyncio
+from collections.abc import AsyncGenerator
+from contextlib import asynccontextmanager
+from pathlib import Path
+
 import pytest
 
+from thecla import benchmark
 from thecla.benchmark import Case, DetectorProtocol, Prediction, Result, Review, check_case, report
+from thecla.config import PipelineConfig
+from thecla.inference import CompletionDelta, CompletionRequest, Usage
+from thecla.pipeline import Pipeline, build_pipeline
 from thecla.stages import Assessment, Criterion, Judgment, validate_assessment
 
 
@@ -23,6 +32,44 @@ def test_audit_uses_provenance_and_version() -> None:
         ("false_negative_rate", 1.0, 2),
         ("false_negative_rate", 0.0, 2),
     ]
+
+
+def test_resume_preserves_finished_trials_and_retries_a_partial_write(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    calls = 0
+
+    async def generate(_request: CompletionRequest) -> AsyncGenerator[CompletionDelta, None]:
+        nonlocal calls
+        calls += 1
+        yield CompletionDelta(text="The draft.")
+        yield CompletionDelta(finish="stop", usage=Usage(12, 4))
+
+    @asynccontextmanager
+    async def open_pipeline(config: PipelineConfig) -> AsyncGenerator[Pipeline, None]:
+        yield build_pipeline(config, generate)
+
+    async def stop_after_first() -> None:
+        if calls:
+            raise RuntimeError("interrupted")
+
+    monkeypatch.setattr(benchmark, "open_pipeline", open_pipeline)
+    config = PipelineConfig()
+    case = Case(id="letter", domain="correspondence", prompt="Write a letter.")
+    dataset = benchmark.Dataset(cases=(case, case.model_copy(update={"id": "memo"})))
+    out = tmp_path / "run"
+    with pytest.raises(RuntimeError, match="interrupted"):
+        asyncio.run(benchmark.run(dataset, [config], [41], out, before_trial=stop_after_first))
+    path = out / "results.jsonl"
+    first = path.read_bytes()
+    with path.open("ab") as file:
+        file.write(b'{"id":')
+
+    for _ in range(2):
+        asyncio.run(benchmark.run(dataset, [config], [41], out, resume=True))
+    assert calls == 2
+    assert path.read_bytes().startswith(first)
+    assert len(path.read_bytes().splitlines()) == 2
 
 
 def test_detector_keeps_eligible_abstentions_and_excludes_short_documents() -> None:

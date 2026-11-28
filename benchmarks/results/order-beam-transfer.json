@@ -1,0 +1,9026 @@
+{
+  "model": [
+    "Qwen/Qwen2.5-0.5B",
+    "060db6499f32faf8b98477b0a26969ef7d8b9987"
+  ],
+  "source_hash": "e3e1ef09b5c3473ec6e8030463efd3ac788301c6b6c5d5bb526e4fe3163ee574",
+  "seconds": 21.076646382003673,
+  "rows": [
+    {
+      "id": "museum-account",
+      "location": 0,
+      "group": "qwen-direct",
+      "spans": [
+        "In the dim glow of a single overhead light, the Red Basin Museum\u2019s archive room hums with the quiet tension of discovery.",
+        "Shelves lined with yellowed folders and brittle paperbacks hold the stories of a region shaped by time, labor, and the quiet persistence of memory.",
+        "Among these artifacts is a map, donated in 2019 by Mira Voss, that has become a focal point for curiosity and reflection.",
+        "It is a small, unassuming object\u2014just 12 by 18 inches, with a faint, uneven fold that suggests it has been handled over decades, perhaps even centuries.",
+        "Yet, its presence in the archive speaks volumes about the power of objects to hold stories not yet fully told.",
+        "The map, unsigned and undated, shows a river, a rail spur, and two penciled arrows."
+      ],
+      "gold": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "optimum": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "methods": [
+        {
+          "width": 1,
+          "mode": "raw",
+          "chosen": [
+            0,
+            4,
+            2,
+            3,
+            1,
+            5
+          ],
+          "n_queries": 10,
+          "prefill_tokens": 863,
+          "regret": 28.542999267578125
+        },
+        {
+          "width": 1,
+          "mode": "average",
+          "chosen": [
+            0,
+            3,
+            4,
+            2,
+            1,
+            5
+          ],
+          "n_queries": 10,
+          "prefill_tokens": 902,
+          "regret": 29.8009033203125
+        },
+        {
+          "width": 1,
+          "mode": "opening",
+          "chosen": [
+            0,
+            4,
+            2,
+            3,
+            1,
+            5
+          ],
+          "n_queries": 10,
+          "prefill_tokens": 863,
+          "regret": 28.542999267578125
+        },
+        {
+          "width": 1,
+          "mode": "neutral",
+          "chosen": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "n_queries": 14,
+          "prefill_tokens": 1012,
+          "regret": 0.0
+        },
+        {
+          "width": 2,
+          "mode": "raw",
+          "chosen": [
+            0,
+            2,
+            4,
+            3,
+            1,
+            5
+          ],
+          "n_queries": 16,
+          "prefill_tokens": 1519,
+          "regret": 25.0220947265625
+        },
+        {
+          "width": 2,
+          "mode": "average",
+          "chosen": [
+            0,
+            2,
+            3,
+            4,
+            1,
+            5
+          ],
+          "n_queries": 16,
+          "prefill_tokens": 1574,
+          "regret": 13.098907470703125
+        },
+        {
+          "width": 2,
+          "mode": "opening",
+          "chosen": [
+            0,
+            2,
+            3,
+            4,
+            1,
+            5
+          ],
+          "n_queries": 16,
+          "prefill_tokens": 1535,
+          "regret": 13.098907470703125
+        },
+        {
+          "width": 2,
+          "mode": "neutral",
+          "chosen": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "n_queries": 20,
+          "prefill_tokens": 1697,
+          "regret": 0.0
+        },
+        {
+          "width": 4,
+          "mode": "raw",
+          "chosen": [
+            0,
+            1,
+            4,
+            2,
+            3,
+            5
+          ],
+          "n_queries": 28,
+          "prefill_tokens": 2849,
+          "regret": 15.0003662109375
+        },
+        {
+          "width": 4,
+          "mode": "average",
+          "chosen": [
+            0,
+            2,
+            3,
+            4,
+            1,
+            5
+          ],
+          "n_queries": 28,
+          "prefill_tokens": 2889,
+          "regret": 13.098907470703125
+        },
+        {
+          "width": 4,
+          "mode": "opening",
+          "chosen": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "n_queries": 28,
+          "prefill_tokens": 2874,
+          "regret": 0.0
+        },
+        {
+          "width": 4,
+          "mode": "neutral",
+          "chosen": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "n_queries": 32,
+          "prefill_tokens": 3005,
+          "regret": 0.0
+        }
+      ],
+      "exhaustive_tokens": 4056,
+      "seconds_oracle": 2.11559904099704,
+      "queries": [
+        {
+          "path": [
+            0,
+            4
+          ],
+          "logp": -76.45683288574219
+        },
+        {
+          "path": [
+            0,
+            1
+          ],
+          "logp": -101.54085540771484
+        },
+        {
+          "path": [
+            0,
+            2
+          ],
+          "logp": -92.57597351074219
+        },
+        {
+          "path": [
+            0,
+            3
+          ],
+          "logp": -102.65943908691406
+        },
+        {
+          "path": [
+            0,
+            4,
+            1
+          ],
+          "logp": -180.51687622070312
+        },
+        {
+          "path": [
+            0,
+            4,
+            2
+          ],
+          "logp": -165.3326873779297
+        },
+        {
+          "path": [
+            0,
+            4,
+            3
+          ],
+          "logp": -176.48294067382812
+        },
+        {
+          "path": [
+            0,
+            1,
+            4
+          ],
+          "logp": -176.24212646484375
+        },
+        {
+          "path": [
+            0,
+            1,
+            2
+          ],
+          "logp": -188.51744079589844
+        },
+        {
+          "path": [
+            0,
+            1,
+            3
+          ],
+          "logp": -203.11331176757812
+        },
+        {
+          "path": [
+            0,
+            2,
+            4
+          ],
+          "logp": -160.2628173828125
+        },
+        {
+          "path": [
+            0,
+            2,
+            1
+          ],
+          "logp": -198.8701934814453
+        },
+        {
+          "path": [
+            0,
+            2,
+            3
+          ],
+          "logp": -183.2422637939453
+        },
+        {
+          "path": [
+            0,
+            3,
+            4
+          ],
+          "logp": -168.42071533203125
+        },
+        {
+          "path": [
+            0,
+            3,
+            1
+          ],
+          "logp": -206.24942016601562
+        },
+        {
+          "path": [
+            0,
+            3,
+            2
+          ],
+          "logp": -197.1942138671875
+        },
+        {
+          "path": [
+            0,
+            4,
+            1,
+            2
+          ],
+          "logp": -268.1043701171875
+        },
+        {
+          "path": [
+            0,
+            4,
+            1,
+            3
+          ],
+          "logp": -279.7073974609375
+        },
+        {
+          "path": [
+            0,
+            4,
+            2,
+            1
+          ],
+          "logp": -272.57855224609375
+        },
+        {
+          "path": [
+            0,
+            4,
+            2,
+            3
+          ],
+          "logp": -255.72280883789062
+        },
+        {
+          "path": [
+            0,
+            4,
+            3,
+            1
+          ],
+          "logp": -282.7413330078125
+        },
+        {
+          "path": [
+            0,
+            4,
+            3,
+            2
+          ],
+          "logp": -270.58404541015625
+        },
+        {
+          "path": [
+            0,
+            1,
+            4,
+            2
+          ],
+          "logp": -263.65057373046875
+        },
+        {
+          "path": [
+            0,
+            1,
+            4,
+            3
+          ],
+          "logp": -274.74932861328125
+        },
+        {
+          "path": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "logp": -254.72088623046875
+        },
+        {
+          "path": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "logp": -277.5914611816406
+        },
+        {
+          "path": [
+            0,
+            1,
+            3,
+            4
+          ],
+          "logp": -266.62689208984375
+        },
+        {
+          "path": [
+            0,
+            1,
+            3,
+            2
+          ],
+          "logp": -294.90643310546875
+        },
+        {
+          "path": [
+            0,
+            2,
+            4,
+            1
+          ],
+          "logp": -265.9299011230469
+        },
+        {
+          "path": [
+            0,
+            2,
+            4,
+            3
+          ],
+          "logp": -253.00338745117188
+        },
+        {
+          "path": [
+            0,
+            2,
+            1,
+            4
+          ],
+          "logp": -269.58709716796875
+        },
+        {
+          "path": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "logp": -294.84576416015625
+        },
+        {
+          "path": [
+            0,
+            2,
+            3,
+            4
+          ],
+          "logp": -243.3485565185547
+        },
+        {
+          "path": [
+            0,
+            2,
+            3,
+            1
+          ],
+          "logp": -292.0562744140625
+        },
+        {
+          "path": [
+            0,
+            3,
+            4,
+            1
+          ],
+          "logp": -272.0579833984375
+        },
+        {
+          "path": [
+            0,
+            3,
+            4,
+            2
+          ],
+          "logp": -259.3768615722656
+        },
+        {
+          "path": [
+            0,
+            3,
+            1,
+            4
+          ],
+          "logp": -276.8787841796875
+        },
+        {
+          "path": [
+            0,
+            3,
+            1,
+            2
+          ],
+          "logp": -295.03399658203125
+        },
+        {
+          "path": [
+            0,
+            3,
+            2,
+            4
+          ],
+          "logp": -263.55938720703125
+        },
+        {
+          "path": [
+            0,
+            3,
+            2,
+            1
+          ],
+          "logp": -303.77850341796875
+        },
+        {
+          "path": [
+            0,
+            4,
+            1,
+            2,
+            3,
+            5
+          ],
+          "logp": -427.01971435546875
+        },
+        {
+          "path": [
+            0,
+            4,
+            1,
+            3,
+            2,
+            5
+          ],
+          "logp": -438.54278564453125
+        },
+        {
+          "path": [
+            0,
+            4,
+            2,
+            1,
+            3,
+            5
+          ],
+          "logp": -437.63751220703125
+        },
+        {
+          "path": [
+            0,
+            4,
+            2,
+            3,
+            1,
+            5
+          ],
+          "logp": -434.8444519042969
+        },
+        {
+          "path": [
+            0,
+            4,
+            3,
+            1,
+            2,
+            5
+          ],
+          "logp": -438.70208740234375
+        },
+        {
+          "path": [
+            0,
+            4,
+            3,
+            2,
+            1,
+            5
+          ],
+          "logp": -447.15313720703125
+        },
+        {
+          "path": [
+            0,
+            1,
+            4,
+            2,
+            3,
+            5
+          ],
+          "logp": -421.30181884765625
+        },
+        {
+          "path": [
+            0,
+            1,
+            4,
+            3,
+            2,
+            5
+          ],
+          "logp": -433.51116943359375
+        },
+        {
+          "path": [
+            0,
+            1,
+            2,
+            4,
+            3,
+            5
+          ],
+          "logp": -415.6065979003906
+        },
+        {
+          "path": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "logp": -406.30145263671875
+        },
+        {
+          "path": [
+            0,
+            1,
+            3,
+            4,
+            2,
+            5
+          ],
+          "logp": -423.28424072265625
+        },
+        {
+          "path": [
+            0,
+            1,
+            3,
+            2,
+            4,
+            5
+          ],
+          "logp": -429.73419189453125
+        },
+        {
+          "path": [
+            0,
+            2,
+            4,
+            1,
+            3,
+            5
+          ],
+          "logp": -432.5367736816406
+        },
+        {
+          "path": [
+            0,
+            2,
+            4,
+            3,
+            1,
+            5
+          ],
+          "logp": -431.32354736328125
+        },
+        {
+          "path": [
+            0,
+            2,
+            1,
+            4,
+            3,
+            5
+          ],
+          "logp": -435.33099365234375
+        },
+        {
+          "path": [
+            0,
+            2,
+            1,
+            3,
+            4,
+            5
+          ],
+          "logp": -426.14483642578125
+        },
+        {
+          "path": [
+            0,
+            2,
+            3,
+            4,
+            1,
+            5
+          ],
+          "logp": -419.4003601074219
+        },
+        {
+          "path": [
+            0,
+            2,
+            3,
+            1,
+            4,
+            5
+          ],
+          "logp": -428.9212646484375
+        },
+        {
+          "path": [
+            0,
+            3,
+            4,
+            1,
+            2,
+            5
+          ],
+          "logp": -427.63006591796875
+        },
+        {
+          "path": [
+            0,
+            3,
+            4,
+            2,
+            1,
+            5
+          ],
+          "logp": -436.10235595703125
+        },
+        {
+          "path": [
+            0,
+            3,
+            1,
+            4,
+            2,
+            5
+          ],
+          "logp": -432.881103515625
+        },
+        {
+          "path": [
+            0,
+            3,
+            1,
+            2,
+            4,
+            5
+          ],
+          "logp": -430.9086608886719
+        },
+        {
+          "path": [
+            0,
+            3,
+            2,
+            4,
+            1,
+            5
+          ],
+          "logp": -439.67718505859375
+        },
+        {
+          "path": [
+            0,
+            3,
+            2,
+            1,
+            4,
+            5
+          ],
+          "logp": -445.74853515625
+        },
+        {
+          "path": [
+            -1,
+            4
+          ],
+          "logp": -95.50292205810547
+        },
+        {
+          "path": [
+            -1,
+            1
+          ],
+          "logp": -137.66213989257812
+        },
+        {
+          "path": [
+            -1,
+            2
+          ],
+          "logp": -111.14732360839844
+        },
+        {
+          "path": [
+            -1,
+            3
+          ],
+          "logp": -123.32295227050781
+        }
+      ]
+    },
+    {
+      "id": "tentative-findings",
+      "location": 0,
+      "group": "qwen-direct",
+      "spans": [
+        "In our initial test with eight volunteers, six were able to complete the form without help.",
+        "This result might be due to the reordered questions, even though the same version also included new button labels.",
+        "No repeat test is planned at this time.",
+        "We\u2019re thinking about running a separate label test if we have the time."
+      ],
+      "gold": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "optimum": [
+        0,
+        2,
+        1,
+        3
+      ],
+      "methods": [
+        {
+          "width": 1,
+          "mode": "raw",
+          "chosen": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "n_queries": 3,
+          "prefill_tokens": 129,
+          "regret": 0.0
+        },
+        {
+          "width": 1,
+          "mode": "average",
+          "chosen": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "n_queries": 3,
+          "prefill_tokens": 129,
+          "regret": 0.0
+        },
+        {
+          "width": 1,
+          "mode": "opening",
+          "chosen": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "n_queries": 3,
+          "prefill_tokens": 129,
+          "regret": 0.0
+        },
+        {
+          "width": 1,
+          "mode": "neutral",
+          "chosen": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "n_queries": 5,
+          "prefill_tokens": 161,
+          "regret": 0.0
+        },
+        {
+          "width": 2,
+          "mode": "raw",
+          "chosen": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "n_queries": 4,
+          "prefill_tokens": 192,
+          "regret": 0.0
+        },
+        {
+          "width": 2,
+          "mode": "average",
+          "chosen": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "n_queries": 4,
+          "prefill_tokens": 192,
+          "regret": 0.0
+        },
+        {
+          "width": 2,
+          "mode": "opening",
+          "chosen": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "n_queries": 4,
+          "prefill_tokens": 192,
+          "regret": 0.0
+        },
+        {
+          "width": 2,
+          "mode": "neutral",
+          "chosen": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "n_queries": 6,
+          "prefill_tokens": 224,
+          "regret": 0.0
+        },
+        {
+          "width": 4,
+          "mode": "raw",
+          "chosen": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "n_queries": 4,
+          "prefill_tokens": 192,
+          "regret": 0.0
+        },
+        {
+          "width": 4,
+          "mode": "average",
+          "chosen": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "n_queries": 4,
+          "prefill_tokens": 192,
+          "regret": 0.0
+        },
+        {
+          "width": 4,
+          "mode": "opening",
+          "chosen": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "n_queries": 4,
+          "prefill_tokens": 192,
+          "regret": 0.0
+        },
+        {
+          "width": 4,
+          "mode": "neutral",
+          "chosen": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "n_queries": 6,
+          "prefill_tokens": 224,
+          "regret": 0.0
+        }
+      ],
+      "exhaustive_tokens": 126,
+      "seconds_oracle": 0.13314800100488355,
+      "queries": [
+        {
+          "path": [
+            0,
+            1
+          ],
+          "logp": -99.54582214355469
+        },
+        {
+          "path": [
+            0,
+            2
+          ],
+          "logp": -34.15807342529297
+        },
+        {
+          "path": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "logp": -186.83551025390625
+        },
+        {
+          "path": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "logp": -186.34188842773438
+        },
+        {
+          "path": [
+            -1,
+            1
+          ],
+          "logp": -110.95985412597656
+        },
+        {
+          "path": [
+            -1,
+            2
+          ],
+          "logp": -49.92945861816406
+        }
+      ]
+    },
+    {
+      "id": "spare-light",
+      "location": 0,
+      "group": "qwen-direct",
+      "spans": [
+        "The bell above the door of *Tinker\u2019s Touch* jingled as the teenager pushed through the threshold, her sneakers scraping against the linoleum.",
+        "The shop was quiet, save for the low hum of the air conditioner and the occasional creak of the floorboards.",
+        "The mechanic, Mira, was wiping down a set of wrenches when she looked up and saw the girl standing in the doorway.",
+        "The girl\u2019s eyes were wide, her hands clutching a bike that looked like it had been through a war.",
+        "The frame was dented, the spokes bent, and the wheels were off.",
+        "Mira had seen this kind of damage before\u2014usually from kids who thought they could ride like they were on a skateboard."
+      ],
+      "gold": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "optimum": [
+        0,
+        3,
+        4,
+        2,
+        1,
+        5
+      ],
+      "methods": [
+        {
+          "width": 1,
+          "mode": "raw",
+          "chosen": [
+            0,
+            1,
+            4,
+            3,
+            2,
+            5
+          ],
+          "n_queries": 10,
+          "prefill_tokens": 793,
+          "regret": 18.355743408203125
+        },
+        {
+          "width": 1,
+          "mode": "average",
+          "chosen": [
+            0,
+            1,
+            3,
+            4,
+            2,
+            5
+          ],
+          "n_queries": 10,
+          "prefill_tokens": 800,
+          "regret": 9.62176513671875
+        },
+        {
+          "width": 1,
+          "mode": "opening",
+          "chosen": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "n_queries": 10,
+          "prefill_tokens": 804,
+          "regret": 12.25714111328125
+        },
+        {
+          "width": 1,
+          "mode": "neutral",
+          "chosen": [
+            0,
+            3,
+            4,
+            2,
+            1,
+            5
+          ],
+          "n_queries": 14,
+          "prefill_tokens": 884,
+          "regret": 0.0
+        },
+        {
+          "width": 2,
+          "mode": "raw",
+          "chosen": [
+            0,
+            1,
+            4,
+            3,
+            2,
+            5
+          ],
+          "n_queries": 16,
+          "prefill_tokens": 1352,
+          "regret": 18.355743408203125
+        },
+        {
+          "width": 2,
+          "mode": "average",
+          "chosen": [
+            0,
+            3,
+            1,
+            4,
+            2,
+            5
+          ],
+          "n_queries": 16,
+          "prefill_tokens": 1380,
+          "regret": 9.305145263671875
+        },
+        {
+          "width": 2,
+          "mode": "opening",
+          "chosen": [
+            0,
+            4,
+            3,
+            2,
+            1,
+            5
+          ],
+          "n_queries": 16,
+          "prefill_tokens": 1354,
+          "regret": 12.541229248046875
+        },
+        {
+          "width": 2,
+          "mode": "neutral",
+          "chosen": [
+            0,
+            3,
+            4,
+            2,
+            1,
+            5
+          ],
+          "n_queries": 20,
+          "prefill_tokens": 1466,
+          "regret": 0.0
+        },
+        {
+          "width": 4,
+          "mode": "raw",
+          "chosen": [
+            0,
+            3,
+            4,
+            1,
+            2,
+            5
+          ],
+          "n_queries": 28,
+          "prefill_tokens": 2512,
+          "regret": 8.934600830078125
+        },
+        {
+          "width": 4,
+          "mode": "average",
+          "chosen": [
+            0,
+            3,
+            1,
+            4,
+            2,
+            5
+          ],
+          "n_queries": 28,
+          "prefill_tokens": 2531,
+          "regret": 9.305145263671875
+        },
+        {
+          "width": 4,
+          "mode": "opening",
+          "chosen": [
+            0,
+            3,
+            4,
+            2,
+            1,
+            5
+          ],
+          "n_queries": 28,
+          "prefill_tokens": 2521,
+          "regret": 0.0
+        },
+        {
+          "width": 4,
+          "mode": "neutral",
+          "chosen": [
+            0,
+            3,
+            4,
+            2,
+            1,
+            5
+          ],
+          "n_queries": 32,
+          "prefill_tokens": 2623,
+          "regret": 0.0
+        }
+      ],
+      "exhaustive_tokens": 3528,
+      "seconds_oracle": 1.1714746299985563,
+      "queries": [
+        {
+          "path": [
+            0,
+            4
+          ],
+          "logp": -49.75114440917969
+        },
+        {
+          "path": [
+            0,
+            1
+          ],
+          "logp": -38.84174346923828
+        },
+        {
+          "path": [
+            0,
+            2
+          ],
+          "logp": -76.41954803466797
+        },
+        {
+          "path": [
+            0,
+            3
+          ],
+          "logp": -59.55284118652344
+        },
+        {
+          "path": [
+            0,
+            4,
+            1
+          ],
+          "logp": -91.13224792480469
+        },
+        {
+          "path": [
+            0,
+            4,
+            2
+          ],
+          "logp": -122.82342529296875
+        },
+        {
+          "path": [
+            0,
+            4,
+            3
+          ],
+          "logp": -108.847412109375
+        },
+        {
+          "path": [
+            0,
+            1,
+            4
+          ],
+          "logp": -95.08699798583984
+        },
+        {
+          "path": [
+            0,
+            1,
+            2
+          ],
+          "logp": -116.26671600341797
+        },
+        {
+          "path": [
+            0,
+            1,
+            3
+          ],
+          "logp": -99.48167419433594
+        },
+        {
+          "path": [
+            0,
+            2,
+            4
+          ],
+          "logp": -123.10438537597656
+        },
+        {
+          "path": [
+            0,
+            2,
+            1
+          ],
+          "logp": -115.17282104492188
+        },
+        {
+          "path": [
+            0,
+            2,
+            3
+          ],
+          "logp": -131.07015991210938
+        },
+        {
+          "path": [
+            0,
+            3,
+            4
+          ],
+          "logp": -97.55474853515625
+        },
+        {
+          "path": [
+            0,
+            3,
+            1
+          ],
+          "logp": -100.72062683105469
+        },
+        {
+          "path": [
+            0,
+            3,
+            2
+          ],
+          "logp": -133.73599243164062
+        },
+        {
+          "path": [
+            0,
+            4,
+            1,
+            2
+          ],
+          "logp": -168.86199951171875
+        },
+        {
+          "path": [
+            0,
+            4,
+            1,
+            3
+          ],
+          "logp": -151.30528259277344
+        },
+        {
+          "path": [
+            0,
+            4,
+            2,
+            1
+          ],
+          "logp": -163.36985778808594
+        },
+        {
+          "path": [
+            0,
+            4,
+            2,
+            3
+          ],
+          "logp": -178.37481689453125
+        },
+        {
+          "path": [
+            0,
+            4,
+            3,
+            1
+          ],
+          "logp": -149.60528564453125
+        },
+        {
+          "path": [
+            0,
+            4,
+            3,
+            2
+          ],
+          "logp": -182.33226013183594
+        },
+        {
+          "path": [
+            0,
+            1,
+            4,
+            2
+          ],
+          "logp": -171.75296020507812
+        },
+        {
+          "path": [
+            0,
+            1,
+            4,
+            3
+          ],
+          "logp": -153.74282836914062
+        },
+        {
+          "path": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "logp": -164.64959716796875
+        },
+        {
+          "path": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "logp": -174.03970336914062
+        },
+        {
+          "path": [
+            0,
+            1,
+            3,
+            4
+          ],
+          "logp": -139.675048828125
+        },
+        {
+          "path": [
+            0,
+            1,
+            3,
+            2
+          ],
+          "logp": -175.81005859375
+        },
+        {
+          "path": [
+            0,
+            2,
+            4,
+            1
+          ],
+          "logp": -165.6729278564453
+        },
+        {
+          "path": [
+            0,
+            2,
+            4,
+            3
+          ],
+          "logp": -181.91229248046875
+        },
+        {
+          "path": [
+            0,
+            2,
+            1,
+            4
+          ],
+          "logp": -172.2627410888672
+        },
+        {
+          "path": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "logp": -175.0066375732422
+        },
+        {
+          "path": [
+            0,
+            2,
+            3,
+            4
+          ],
+          "logp": -167.07215881347656
+        },
+        {
+          "path": [
+            0,
+            2,
+            3,
+            1
+          ],
+          "logp": -174.99197387695312
+        },
+        {
+          "path": [
+            0,
+            3,
+            4,
+            1
+          ],
+          "logp": -141.24246215820312
+        },
+        {
+          "path": [
+            0,
+            3,
+            4,
+            2
+          ],
+          "logp": -169.88369750976562
+        },
+        {
+          "path": [
+            0,
+            3,
+            1,
+            4
+          ],
+          "logp": -149.3679962158203
+        },
+        {
+          "path": [
+            0,
+            3,
+            1,
+            2
+          ],
+          "logp": -176.19125366210938
+        },
+        {
+          "path": [
+            0,
+            3,
+            2,
+            4
+          ],
+          "logp": -178.49017333984375
+        },
+        {
+          "path": [
+            0,
+            3,
+            2,
+            1
+          ],
+          "logp": -175.40097045898438
+        },
+        {
+          "path": [
+            0,
+            4,
+            1,
+            2,
+            3,
+            5
+          ],
+          "logp": -321.12957763671875
+        },
+        {
+          "path": [
+            0,
+            4,
+            1,
+            3,
+            2,
+            5
+          ],
+          "logp": -320.46978759765625
+        },
+        {
+          "path": [
+            0,
+            4,
+            2,
+            1,
+            3,
+            5
+          ],
+          "logp": -318.8956604003906
+        },
+        {
+          "path": [
+            0,
+            4,
+            2,
+            3,
+            1,
+            5
+          ],
+          "logp": -321.3406677246094
+        },
+        {
+          "path": [
+            0,
+            4,
+            3,
+            1,
+            2,
+            5
+          ],
+          "logp": -317.1957092285156
+        },
+        {
+          "path": [
+            0,
+            4,
+            3,
+            2,
+            1,
+            5
+          ],
+          "logp": -314.4659729003906
+        },
+        {
+          "path": [
+            0,
+            1,
+            4,
+            2,
+            3,
+            5
+          ],
+          "logp": -319.80255126953125
+        },
+        {
+          "path": [
+            0,
+            1,
+            4,
+            3,
+            2,
+            5
+          ],
+          "logp": -320.2804870605469
+        },
+        {
+          "path": [
+            0,
+            1,
+            2,
+            4,
+            3,
+            5
+          ],
+          "logp": -323.850830078125
+        },
+        {
+          "path": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "logp": -314.181884765625
+        },
+        {
+          "path": [
+            0,
+            1,
+            3,
+            4,
+            2,
+            5
+          ],
+          "logp": -311.5465087890625
+        },
+        {
+          "path": [
+            0,
+            1,
+            3,
+            2,
+            4,
+            5
+          ],
+          "logp": -318.85107421875
+        },
+        {
+          "path": [
+            0,
+            2,
+            4,
+            1,
+            3,
+            5
+          ],
+          "logp": -323.0367431640625
+        },
+        {
+          "path": [
+            0,
+            2,
+            4,
+            3,
+            1,
+            5
+          ],
+          "logp": -317.3988952636719
+        },
+        {
+          "path": [
+            0,
+            2,
+            1,
+            4,
+            3,
+            5
+          ],
+          "logp": -328.17486572265625
+        },
+        {
+          "path": [
+            0,
+            2,
+            1,
+            3,
+            4,
+            5
+          ],
+          "logp": -317.8643493652344
+        },
+        {
+          "path": [
+            0,
+            2,
+            3,
+            4,
+            1,
+            5
+          ],
+          "logp": -304.473876953125
+        },
+        {
+          "path": [
+            0,
+            2,
+            3,
+            1,
+            4,
+            5
+          ],
+          "logp": -314.86090087890625
+        },
+        {
+          "path": [
+            0,
+            3,
+            4,
+            1,
+            2,
+            5
+          ],
+          "logp": -310.8593444824219
+        },
+        {
+          "path": [
+            0,
+            3,
+            4,
+            2,
+            1,
+            5
+          ],
+          "logp": -301.92474365234375
+        },
+        {
+          "path": [
+            0,
+            3,
+            1,
+            4,
+            2,
+            5
+          ],
+          "logp": -311.2298889160156
+        },
+        {
+          "path": [
+            0,
+            3,
+            1,
+            2,
+            4,
+            5
+          ],
+          "logp": -315.7014465332031
+        },
+        {
+          "path": [
+            0,
+            3,
+            2,
+            4,
+            1,
+            5
+          ],
+          "logp": -307.65447998046875
+        },
+        {
+          "path": [
+            0,
+            3,
+            2,
+            1,
+            4,
+            5
+          ],
+          "logp": -313.195068359375
+        },
+        {
+          "path": [
+            -1,
+            4
+          ],
+          "logp": -60.4998893737793
+        },
+        {
+          "path": [
+            -1,
+            1
+          ],
+          "logp": -58.281219482421875
+        },
+        {
+          "path": [
+            -1,
+            2
+          ],
+          "logp": -89.96910095214844
+        },
+        {
+          "path": [
+            -1,
+            3
+          ],
+          "logp": -80.45704650878906
+        }
+      ]
+    },
+    {
+      "id": "tighten-email",
+      "location": 0,
+      "group": "qwen-direct",
+      "spans": [
+        "I'm writing about the shelf plans I said I'd send on Tuesday.",
+        "I didn't leave myself enough time to check the measurements, so they'll be late, and I'm sorry.",
+        "I can get you the drawings by Thursday at noon and bring the sample hinge on Friday.",
+        "Would you be able to hold off ordering the timber until you have the measurements?"
+      ],
+      "gold": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "optimum": [
+        0,
+        2,
+        1,
+        3
+      ],
+      "methods": [
+        {
+          "width": 1,
+          "mode": "raw",
+          "chosen": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "n_queries": 3,
+          "prefill_tokens": 143,
+          "regret": 1.840301513671875
+        },
+        {
+          "width": 1,
+          "mode": "average",
+          "chosen": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "n_queries": 3,
+          "prefill_tokens": 143,
+          "regret": 1.840301513671875
+        },
+        {
+          "width": 1,
+          "mode": "opening",
+          "chosen": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "n_queries": 3,
+          "prefill_tokens": 143,
+          "regret": 1.840301513671875
+        },
+        {
+          "width": 1,
+          "mode": "neutral",
+          "chosen": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "n_queries": 5,
+          "prefill_tokens": 186,
+          "regret": 0.0
+        },
+        {
+          "width": 2,
+          "mode": "raw",
+          "chosen": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "n_queries": 4,
+          "prefill_tokens": 215,
+          "regret": 0.0
+        },
+        {
+          "width": 2,
+          "mode": "average",
+          "chosen": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "n_queries": 4,
+          "prefill_tokens": 215,
+          "regret": 0.0
+        },
+        {
+          "width": 2,
+          "mode": "opening",
+          "chosen": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "n_queries": 4,
+          "prefill_tokens": 215,
+          "regret": 0.0
+        },
+        {
+          "width": 2,
+          "mode": "neutral",
+          "chosen": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "n_queries": 6,
+          "prefill_tokens": 258,
+          "regret": 0.0
+        },
+        {
+          "width": 4,
+          "mode": "raw",
+          "chosen": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "n_queries": 4,
+          "prefill_tokens": 215,
+          "regret": 0.0
+        },
+        {
+          "width": 4,
+          "mode": "average",
+          "chosen": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "n_queries": 4,
+          "prefill_tokens": 215,
+          "regret": 0.0
+        },
+        {
+          "width": 4,
+          "mode": "opening",
+          "chosen": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "n_queries": 4,
+          "prefill_tokens": 215,
+          "regret": 0.0
+        },
+        {
+          "width": 4,
+          "mode": "neutral",
+          "chosen": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "n_queries": 6,
+          "prefill_tokens": 258,
+          "regret": 0.0
+        }
+      ],
+      "exhaustive_tokens": 144,
+      "seconds_oracle": 0.12931299200135982,
+      "queries": [
+        {
+          "path": [
+            0,
+            2
+          ],
+          "logp": -74.71992492675781
+        },
+        {
+          "path": [
+            0,
+            1
+          ],
+          "logp": -67.20860290527344
+        },
+        {
+          "path": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "logp": -185.43275451660156
+        },
+        {
+          "path": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "logp": -187.27305603027344
+        },
+        {
+          "path": [
+            -1,
+            2
+          ],
+          "logp": -99.46604919433594
+        },
+        {
+          "path": [
+            -1,
+            1
+          ],
+          "logp": -83.49246215820312
+        }
+      ]
+    },
+    {
+      "id": "freezer-explainer",
+      "location": 0,
+      "group": "qwen-direct",
+      "spans": [
+        "Imagine you have a shallow tray and a deep bucket, both filled with water.",
+        "If you put them in the cold, the water in the tray will freeze first.",
+        "That's because the tray has less water, so it doesn't take as much heat to cool it down.",
+        "The surface of the tray loses heat faster than the surface of the bucket, which has more water below it.",
+        "Now think about a puddle and a deep pond.",
+        "The puddle is like the tray\u2014it has less water and its surface can lose heat quickly."
+      ],
+      "gold": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "optimum": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "methods": [
+        {
+          "width": 1,
+          "mode": "raw",
+          "chosen": [
+            0,
+            4,
+            1,
+            2,
+            3,
+            5
+          ],
+          "n_queries": 10,
+          "prefill_tokens": 517,
+          "regret": 16.894378662109375
+        },
+        {
+          "width": 1,
+          "mode": "average",
+          "chosen": [
+            0,
+            3,
+            2,
+            1,
+            4,
+            5
+          ],
+          "n_queries": 10,
+          "prefill_tokens": 555,
+          "regret": 9.0670166015625
+        },
+        {
+          "width": 1,
+          "mode": "opening",
+          "chosen": [
+            0,
+            4,
+            2,
+            3,
+            1,
+            5
+          ],
+          "n_queries": 10,
+          "prefill_tokens": 522,
+          "regret": 29.28741455078125
+        },
+        {
+          "width": 1,
+          "mode": "neutral",
+          "chosen": [
+            0,
+            3,
+            2,
+            4,
+            1,
+            5
+          ],
+          "n_queries": 14,
+          "prefill_tokens": 631,
+          "regret": 24.2926025390625
+        },
+        {
+          "width": 2,
+          "mode": "raw",
+          "chosen": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "n_queries": 16,
+          "prefill_tokens": 921,
+          "regret": 0.0
+        },
+        {
+          "width": 2,
+          "mode": "average",
+          "chosen": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "n_queries": 16,
+          "prefill_tokens": 959,
+          "regret": 0.0
+        },
+        {
+          "width": 2,
+          "mode": "opening",
+          "chosen": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "n_queries": 16,
+          "prefill_tokens": 921,
+          "regret": 0.0
+        },
+        {
+          "width": 2,
+          "mode": "neutral",
+          "chosen": [
+            0,
+            3,
+            2,
+            1,
+            4,
+            5
+          ],
+          "n_queries": 20,
+          "prefill_tokens": 1017,
+          "regret": 9.0670166015625
+        },
+        {
+          "width": 4,
+          "mode": "raw",
+          "chosen": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "n_queries": 28,
+          "prefill_tokens": 1743,
+          "regret": 0.0
+        },
+        {
+          "width": 4,
+          "mode": "average",
+          "chosen": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "n_queries": 28,
+          "prefill_tokens": 1770,
+          "regret": 0.0
+        },
+        {
+          "width": 4,
+          "mode": "opening",
+          "chosen": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "n_queries": 28,
+          "prefill_tokens": 1764,
+          "regret": 0.0
+        },
+        {
+          "width": 4,
+          "mode": "neutral",
+          "chosen": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "n_queries": 32,
+          "prefill_tokens": 1835,
+          "regret": 0.0
+        }
+      ],
+      "exhaustive_tokens": 2568,
+      "seconds_oracle": 1.3250900209968677,
+      "queries": [
+        {
+          "path": [
+            0,
+            1
+          ],
+          "logp": -40.33038330078125
+        },
+        {
+          "path": [
+            0,
+            3
+          ],
+          "logp": -45.79295349121094
+        },
+        {
+          "path": [
+            0,
+            2
+          ],
+          "logp": -54.737884521484375
+        },
+        {
+          "path": [
+            0,
+            4
+          ],
+          "logp": -35.85172653198242
+        },
+        {
+          "path": [
+            0,
+            1,
+            3
+          ],
+          "logp": -79.47705841064453
+        },
+        {
+          "path": [
+            0,
+            1,
+            2
+          ],
+          "logp": -75.36357116699219
+        },
+        {
+          "path": [
+            0,
+            1,
+            4
+          ],
+          "logp": -69.34085845947266
+        },
+        {
+          "path": [
+            0,
+            3,
+            1
+          ],
+          "logp": -87.7396011352539
+        },
+        {
+          "path": [
+            0,
+            3,
+            2
+          ],
+          "logp": -81.50904846191406
+        },
+        {
+          "path": [
+            0,
+            3,
+            4
+          ],
+          "logp": -79.90699768066406
+        },
+        {
+          "path": [
+            0,
+            2,
+            1
+          ],
+          "logp": -91.1015625
+        },
+        {
+          "path": [
+            0,
+            2,
+            3
+          ],
+          "logp": -89.35618591308594
+        },
+        {
+          "path": [
+            0,
+            2,
+            4
+          ],
+          "logp": -81.34925842285156
+        },
+        {
+          "path": [
+            0,
+            4,
+            1
+          ],
+          "logp": -79.97048950195312
+        },
+        {
+          "path": [
+            0,
+            4,
+            3
+          ],
+          "logp": -86.8324203491211
+        },
+        {
+          "path": [
+            0,
+            4,
+            2
+          ],
+          "logp": -87.75959014892578
+        },
+        {
+          "path": [
+            0,
+            1,
+            3,
+            2
+          ],
+          "logp": -113.83766174316406
+        },
+        {
+          "path": [
+            0,
+            1,
+            3,
+            4
+          ],
+          "logp": -111.09596252441406
+        },
+        {
+          "path": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "logp": -111.60020446777344
+        },
+        {
+          "path": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "logp": -102.24760437011719
+        },
+        {
+          "path": [
+            0,
+            1,
+            4,
+            3
+          ],
+          "logp": -122.09635162353516
+        },
+        {
+          "path": [
+            0,
+            1,
+            4,
+            2
+          ],
+          "logp": -120.12043762207031
+        },
+        {
+          "path": [
+            0,
+            3,
+            1,
+            2
+          ],
+          "logp": -122.41252136230469
+        },
+        {
+          "path": [
+            0,
+            3,
+            1,
+            4
+          ],
+          "logp": -116.99032592773438
+        },
+        {
+          "path": [
+            0,
+            3,
+            2,
+            1
+          ],
+          "logp": -120.92935180664062
+        },
+        {
+          "path": [
+            0,
+            3,
+            2,
+            4
+          ],
+          "logp": -111.24797821044922
+        },
+        {
+          "path": [
+            0,
+            3,
+            4,
+            1
+          ],
+          "logp": -123.65895080566406
+        },
+        {
+          "path": [
+            0,
+            3,
+            4,
+            2
+          ],
+          "logp": -123.18473815917969
+        },
+        {
+          "path": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "logp": -129.12538146972656
+        },
+        {
+          "path": [
+            0,
+            2,
+            1,
+            4
+          ],
+          "logp": -118.84889221191406
+        },
+        {
+          "path": [
+            0,
+            2,
+            3,
+            1
+          ],
+          "logp": -128.87228393554688
+        },
+        {
+          "path": [
+            0,
+            2,
+            3,
+            4
+          ],
+          "logp": -119.5628662109375
+        },
+        {
+          "path": [
+            0,
+            2,
+            4,
+            1
+          ],
+          "logp": -122.94567108154297
+        },
+        {
+          "path": [
+            0,
+            2,
+            4,
+            3
+          ],
+          "logp": -130.99583435058594
+        },
+        {
+          "path": [
+            0,
+            4,
+            1,
+            3
+          ],
+          "logp": -123.2569808959961
+        },
+        {
+          "path": [
+            0,
+            4,
+            1,
+            2
+          ],
+          "logp": -114.4044189453125
+        },
+        {
+          "path": [
+            0,
+            4,
+            3,
+            1
+          ],
+          "logp": -126.02251434326172
+        },
+        {
+          "path": [
+            0,
+            4,
+            3,
+            2
+          ],
+          "logp": -118.73088073730469
+        },
+        {
+          "path": [
+            0,
+            4,
+            2,
+            1
+          ],
+          "logp": -124.20863342285156
+        },
+        {
+          "path": [
+            0,
+            4,
+            2,
+            3
+          ],
+          "logp": -126.07618713378906
+        },
+        {
+          "path": [
+            0,
+            1,
+            3,
+            2,
+            4,
+            5
+          ],
+          "logp": -182.87289428710938
+        },
+        {
+          "path": [
+            0,
+            1,
+            3,
+            4,
+            2,
+            5
+          ],
+          "logp": -200.25694274902344
+        },
+        {
+          "path": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "logp": -181.00875854492188
+        },
+        {
+          "path": [
+            0,
+            1,
+            2,
+            4,
+            3,
+            5
+          ],
+          "logp": -198.0455322265625
+        },
+        {
+          "path": [
+            0,
+            1,
+            4,
+            3,
+            2,
+            5
+          ],
+          "logp": -197.54586791992188
+        },
+        {
+          "path": [
+            0,
+            1,
+            4,
+            2,
+            3,
+            5
+          ],
+          "logp": -204.1979217529297
+        },
+        {
+          "path": [
+            0,
+            3,
+            1,
+            2,
+            4,
+            5
+          ],
+          "logp": -191.17710876464844
+        },
+        {
+          "path": [
+            0,
+            3,
+            1,
+            4,
+            2,
+            5
+          ],
+          "logp": -205.3595733642578
+        },
+        {
+          "path": [
+            0,
+            3,
+            2,
+            1,
+            4,
+            5
+          ],
+          "logp": -190.07577514648438
+        },
+        {
+          "path": [
+            0,
+            3,
+            2,
+            4,
+            1,
+            5
+          ],
+          "logp": -205.30136108398438
+        },
+        {
+          "path": [
+            0,
+            3,
+            4,
+            1,
+            2,
+            5
+          ],
+          "logp": -203.94483947753906
+        },
+        {
+          "path": [
+            0,
+            3,
+            4,
+            2,
+            1,
+            5
+          ],
+          "logp": -208.34280395507812
+        },
+        {
+          "path": [
+            0,
+            2,
+            1,
+            3,
+            4,
+            5
+          ],
+          "logp": -197.91806030273438
+        },
+        {
+          "path": [
+            0,
+            2,
+            1,
+            4,
+            3,
+            5
+          ],
+          "logp": -215.34259033203125
+        },
+        {
+          "path": [
+            0,
+            2,
+            3,
+            1,
+            4,
+            5
+          ],
+          "logp": -195.73941040039062
+        },
+        {
+          "path": [
+            0,
+            2,
+            3,
+            4,
+            1,
+            5
+          ],
+          "logp": -210.80047607421875
+        },
+        {
+          "path": [
+            0,
+            2,
+            4,
+            1,
+            3,
+            5
+          ],
+          "logp": -214.08470153808594
+        },
+        {
+          "path": [
+            0,
+            2,
+            4,
+            3,
+            1,
+            5
+          ],
+          "logp": -218.1011199951172
+        },
+        {
+          "path": [
+            0,
+            4,
+            1,
+            3,
+            2,
+            5
+          ],
+          "logp": -198.70034790039062
+        },
+        {
+          "path": [
+            0,
+            4,
+            1,
+            2,
+            3,
+            5
+          ],
+          "logp": -197.90313720703125
+        },
+        {
+          "path": [
+            0,
+            4,
+            3,
+            1,
+            2,
+            5
+          ],
+          "logp": -204.4715576171875
+        },
+        {
+          "path": [
+            0,
+            4,
+            3,
+            2,
+            1,
+            5
+          ],
+          "logp": -204.30685424804688
+        },
+        {
+          "path": [
+            0,
+            4,
+            2,
+            1,
+            3,
+            5
+          ],
+          "logp": -211.35736083984375
+        },
+        {
+          "path": [
+            0,
+            4,
+            2,
+            3,
+            1,
+            5
+          ],
+          "logp": -210.29617309570312
+        },
+        {
+          "path": [
+            -1,
+            1
+          ],
+          "logp": -60.24463653564453
+        },
+        {
+          "path": [
+            -1,
+            3
+          ],
+          "logp": -74.09591674804688
+        },
+        {
+          "path": [
+            -1,
+            2
+          ],
+          "logp": -67.43069458007812
+        },
+        {
+          "path": [
+            -1,
+            4
+          ],
+          "logp": -58.39334487915039
+        }
+      ]
+    },
+    {
+      "id": "market-pilot",
+      "location": 0,
+      "group": "qwen-direct",
+      "spans": [
+        "**Decision**  \nThe Alder Market Council should proceed with a twelve-week extension of the Saturday market pilot, but only if operational adjustments are implemented to address the current limitations in accessibility and cost.",
+        "The decision is based on the observed participation and positive feedback from the initial six-week trial, combined with the potential for long-term community engagement.",
+        "However, due to the limited survey coverage and the financial burden of the extension, a bounded next step is recommended to ensure that the market can be evaluated effectively before committing to a full-scale implementation.",
+        "**Evidence**  \nThe initial six-week pilot demonstrated a level of community interest, with 18 stalls signing up and 12 attending every week.",
+        "This indicates a core group of vendors who are committed to the market concept.",
+        "Additionally, a survey of 46 shoppers revealed that 31 arrived on foot, though this data was only collected near the east entrance."
+      ],
+      "gold": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "optimum": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "methods": [
+        {
+          "width": 1,
+          "mode": "raw",
+          "chosen": [
+            0,
+            4,
+            1,
+            3,
+            2,
+            5
+          ],
+          "n_queries": 10,
+          "prefill_tokens": 944,
+          "regret": 29.621002197265625
+        },
+        {
+          "width": 1,
+          "mode": "average",
+          "chosen": [
+            0,
+            1,
+            3,
+            4,
+            2,
+            5
+          ],
+          "n_queries": 10,
+          "prefill_tokens": 986,
+          "regret": 9.34735107421875
+        },
+        {
+          "width": 1,
+          "mode": "opening",
+          "chosen": [
+            0,
+            4,
+            2,
+            1,
+            3,
+            5
+          ],
+          "n_queries": 10,
+          "prefill_tokens": 955,
+          "regret": 18.007720947265625
+        },
+        {
+          "width": 1,
+          "mode": "neutral",
+          "chosen": [
+            0,
+            3,
+            1,
+            2,
+            4,
+            5
+          ],
+          "n_queries": 14,
+          "prefill_tokens": 1109,
+          "regret": 29.36859130859375
+        },
+        {
+          "width": 2,
+          "mode": "raw",
+          "chosen": [
+            0,
+            1,
+            4,
+            3,
+            2,
+            5
+          ],
+          "n_queries": 16,
+          "prefill_tokens": 1645,
+          "regret": 25.9993896484375
+        },
+        {
+          "width": 2,
+          "mode": "average",
+          "chosen": [
+            0,
+            1,
+            3,
+            4,
+            2,
+            5
+          ],
+          "n_queries": 16,
+          "prefill_tokens": 1709,
+          "regret": 9.34735107421875
+        },
+        {
+          "width": 2,
+          "mode": "opening",
+          "chosen": [
+            0,
+            1,
+            3,
+            4,
+            2,
+            5
+          ],
+          "n_queries": 16,
+          "prefill_tokens": 1672,
+          "regret": 9.34735107421875
+        },
+        {
+          "width": 2,
+          "mode": "neutral",
+          "chosen": [
+            0,
+            1,
+            3,
+            4,
+            2,
+            5
+          ],
+          "n_queries": 20,
+          "prefill_tokens": 1826,
+          "regret": 9.34735107421875
+        },
+        {
+          "width": 4,
+          "mode": "raw",
+          "chosen": [
+            0,
+            3,
+            4,
+            1,
+            2,
+            5
+          ],
+          "n_queries": 28,
+          "prefill_tokens": 3081,
+          "regret": 14.24481201171875
+        },
+        {
+          "width": 4,
+          "mode": "average",
+          "chosen": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "n_queries": 28,
+          "prefill_tokens": 3155,
+          "regret": 0.0
+        },
+        {
+          "width": 4,
+          "mode": "opening",
+          "chosen": [
+            0,
+            3,
+            4,
+            2,
+            1,
+            5
+          ],
+          "n_queries": 28,
+          "prefill_tokens": 3121,
+          "regret": 8.325775146484375
+        },
+        {
+          "width": 4,
+          "mode": "neutral",
+          "chosen": [
+            0,
+            1,
+            3,
+            4,
+            2,
+            5
+          ],
+          "n_queries": 32,
+          "prefill_tokens": 3254,
+          "regret": 9.34735107421875
+        }
+      ],
+      "exhaustive_tokens": 4344,
+      "seconds_oracle": 1.240331471002719,
+      "queries": [
+        {
+          "path": [
+            0,
+            2
+          ],
+          "logp": -115.3935546875
+        },
+        {
+          "path": [
+            0,
+            4
+          ],
+          "logp": -56.37725830078125
+        },
+        {
+          "path": [
+            0,
+            3
+          ],
+          "logp": -91.04924011230469
+        },
+        {
+          "path": [
+            0,
+            1
+          ],
+          "logp": -71.75740051269531
+        },
+        {
+          "path": [
+            0,
+            2,
+            4
+          ],
+          "logp": -171.34039306640625
+        },
+        {
+          "path": [
+            0,
+            2,
+            3
+          ],
+          "logp": -207.24366760253906
+        },
+        {
+          "path": [
+            0,
+            2,
+            1
+          ],
+          "logp": -183.78248596191406
+        },
+        {
+          "path": [
+            0,
+            4,
+            2
+          ],
+          "logp": -165.0699920654297
+        },
+        {
+          "path": [
+            0,
+            4,
+            3
+          ],
+          "logp": -146.94412231445312
+        },
+        {
+          "path": [
+            0,
+            4,
+            1
+          ],
+          "logp": -126.90669250488281
+        },
+        {
+          "path": [
+            0,
+            3,
+            2
+          ],
+          "logp": -209.77474975585938
+        },
+        {
+          "path": [
+            0,
+            3,
+            4
+          ],
+          "logp": -128.9916534423828
+        },
+        {
+          "path": [
+            0,
+            3,
+            1
+          ],
+          "logp": -154.82122802734375
+        },
+        {
+          "path": [
+            0,
+            1,
+            2
+          ],
+          "logp": -181.53799438476562
+        },
+        {
+          "path": [
+            0,
+            1,
+            4
+          ],
+          "logp": -122.86494445800781
+        },
+        {
+          "path": [
+            0,
+            1,
+            3
+          ],
+          "logp": -150.30612182617188
+        },
+        {
+          "path": [
+            0,
+            2,
+            4,
+            3
+          ],
+          "logp": -262.7781982421875
+        },
+        {
+          "path": [
+            0,
+            2,
+            4,
+            1
+          ],
+          "logp": -242.21994018554688
+        },
+        {
+          "path": [
+            0,
+            2,
+            3,
+            4
+          ],
+          "logp": -245.48684692382812
+        },
+        {
+          "path": [
+            0,
+            2,
+            3,
+            1
+          ],
+          "logp": -270.6914978027344
+        },
+        {
+          "path": [
+            0,
+            2,
+            1,
+            4
+          ],
+          "logp": -234.08047485351562
+        },
+        {
+          "path": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "logp": -263.4984130859375
+        },
+        {
+          "path": [
+            0,
+            4,
+            2,
+            3
+          ],
+          "logp": -256.06121826171875
+        },
+        {
+          "path": [
+            0,
+            4,
+            2,
+            1
+          ],
+          "logp": -233.91094970703125
+        },
+        {
+          "path": [
+            0,
+            4,
+            3,
+            2
+          ],
+          "logp": -261.97906494140625
+        },
+        {
+          "path": [
+            0,
+            4,
+            3,
+            1
+          ],
+          "logp": -213.3337860107422
+        },
+        {
+          "path": [
+            0,
+            4,
+            1,
+            2
+          ],
+          "logp": -232.05831909179688
+        },
+        {
+          "path": [
+            0,
+            4,
+            1,
+            3
+          ],
+          "logp": -205.99972534179688
+        },
+        {
+          "path": [
+            0,
+            3,
+            2,
+            4
+          ],
+          "logp": -261.02032470703125
+        },
+        {
+          "path": [
+            0,
+            3,
+            2,
+            1
+          ],
+          "logp": -264.90936279296875
+        },
+        {
+          "path": [
+            0,
+            3,
+            4,
+            2
+          ],
+          "logp": -241.202392578125
+        },
+        {
+          "path": [
+            0,
+            3,
+            4,
+            1
+          ],
+          "logp": -189.72503662109375
+        },
+        {
+          "path": [
+            0,
+            3,
+            1,
+            2
+          ],
+          "logp": -268.11492919921875
+        },
+        {
+          "path": [
+            0,
+            3,
+            1,
+            4
+          ],
+          "logp": -196.69366455078125
+        },
+        {
+          "path": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "logp": -235.87969970703125
+        },
+        {
+          "path": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "logp": -260.3824462890625
+        },
+        {
+          "path": [
+            0,
+            1,
+            4,
+            2
+          ],
+          "logp": -228.9169921875
+        },
+        {
+          "path": [
+            0,
+            1,
+            4,
+            3
+          ],
+          "logp": -201.5428466796875
+        },
+        {
+          "path": [
+            0,
+            1,
+            3,
+            2
+          ],
+          "logp": -268.41650390625
+        },
+        {
+          "path": [
+            0,
+            1,
+            3,
+            4
+          ],
+          "logp": -186.147705078125
+        },
+        {
+          "path": [
+            0,
+            2,
+            4,
+            3,
+            1,
+            5
+          ],
+          "logp": -425.522216796875
+        },
+        {
+          "path": [
+            0,
+            2,
+            4,
+            1,
+            3,
+            5
+          ],
+          "logp": -418.01708984375
+        },
+        {
+          "path": [
+            0,
+            2,
+            3,
+            4,
+            1,
+            5
+          ],
+          "logp": -405.7969970703125
+        },
+        {
+          "path": [
+            0,
+            2,
+            3,
+            1,
+            4,
+            5
+          ],
+          "logp": -409.6944580078125
+        },
+        {
+          "path": [
+            0,
+            2,
+            1,
+            4,
+            3,
+            5
+          ],
+          "logp": -409.8304443359375
+        },
+        {
+          "path": [
+            0,
+            2,
+            1,
+            3,
+            4,
+            5
+          ],
+          "logp": -395.283935546875
+        },
+        {
+          "path": [
+            0,
+            4,
+            2,
+            3,
+            1,
+            5
+          ],
+          "logp": -419.44818115234375
+        },
+        {
+          "path": [
+            0,
+            4,
+            2,
+            1,
+            3,
+            5
+          ],
+          "logp": -409.9934387207031
+        },
+        {
+          "path": [
+            0,
+            4,
+            3,
+            2,
+            1,
+            5
+          ],
+          "logp": -421.4649963378906
+        },
+        {
+          "path": [
+            0,
+            4,
+            3,
+            1,
+            2,
+            5
+          ],
+          "logp": -428.3739929199219
+        },
+        {
+          "path": [
+            0,
+            4,
+            1,
+            2,
+            3,
+            5
+          ],
+          "logp": -407.58026123046875
+        },
+        {
+          "path": [
+            0,
+            4,
+            1,
+            3,
+            2,
+            5
+          ],
+          "logp": -421.6067199707031
+        },
+        {
+          "path": [
+            0,
+            3,
+            2,
+            4,
+            1,
+            5
+          ],
+          "logp": -419.2552185058594
+        },
+        {
+          "path": [
+            0,
+            3,
+            2,
+            1,
+            4,
+            5
+          ],
+          "logp": -414.1610107421875
+        },
+        {
+          "path": [
+            0,
+            3,
+            4,
+            2,
+            1,
+            5
+          ],
+          "logp": -400.3114929199219
+        },
+        {
+          "path": [
+            0,
+            3,
+            4,
+            1,
+            2,
+            5
+          ],
+          "logp": -406.23052978515625
+        },
+        {
+          "path": [
+            0,
+            3,
+            1,
+            2,
+            4,
+            5
+          ],
+          "logp": -421.35430908203125
+        },
+        {
+          "path": [
+            0,
+            3,
+            1,
+            4,
+            2,
+            5
+          ],
+          "logp": -412.48388671875
+        },
+        {
+          "path": [
+            0,
+            1,
+            2,
+            4,
+            3,
+            5
+          ],
+          "logp": -409.56390380859375
+        },
+        {
+          "path": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "logp": -391.9857177734375
+        },
+        {
+          "path": [
+            0,
+            1,
+            4,
+            2,
+            3,
+            5
+          ],
+          "logp": -404.1663513183594
+        },
+        {
+          "path": [
+            0,
+            1,
+            4,
+            3,
+            2,
+            5
+          ],
+          "logp": -417.985107421875
+        },
+        {
+          "path": [
+            0,
+            1,
+            3,
+            2,
+            4,
+            5
+          ],
+          "logp": -415.972900390625
+        },
+        {
+          "path": [
+            0,
+            1,
+            3,
+            4,
+            2,
+            5
+          ],
+          "logp": -401.33306884765625
+        },
+        {
+          "path": [
+            -1,
+            2
+          ],
+          "logp": -145.34219360351562
+        },
+        {
+          "path": [
+            -1,
+            4
+          ],
+          "logp": -71.05923461914062
+        },
+        {
+          "path": [
+            -1,
+            3
+          ],
+          "logp": -136.462158203125
+        },
+        {
+          "path": [
+            -1,
+            1
+          ],
+          "logp": -104.6553955078125
+        }
+      ]
+    },
+    {
+      "id": "baking-note",
+      "location": 0,
+      "group": "qwen-direct",
+      "spans": [
+        "My first attempt at rye crackers ended in a kitchen disaster\u2014literally.",
+        "I tried rolling the dough thin enough to read the fine print on a cereal box, only to end up with a pile of paper-thin slabs that crumbled like dried-out confetti.",
+        "It wasn\u2019t until I realized the dough needed a little more patience, not a little more force, that I finally achieved the perfect crisp.",
+        "Now, with a few more lessons and a rolling pin that\u2019s seen better days, I\u2019ve mastered the art of rye crackers\u2014thin, crisp, and just the right amount of stubborn."
+      ],
+      "gold": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "optimum": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "methods": [
+        {
+          "width": 1,
+          "mode": "raw",
+          "chosen": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "n_queries": 3,
+          "prefill_tokens": 221,
+          "regret": 11.106353759765625
+        },
+        {
+          "width": 1,
+          "mode": "average",
+          "chosen": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "n_queries": 3,
+          "prefill_tokens": 221,
+          "regret": 11.106353759765625
+        },
+        {
+          "width": 1,
+          "mode": "opening",
+          "chosen": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "n_queries": 3,
+          "prefill_tokens": 221,
+          "regret": 11.106353759765625
+        },
+        {
+          "width": 1,
+          "mode": "neutral",
+          "chosen": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "n_queries": 5,
+          "prefill_tokens": 290,
+          "regret": 0.0
+        },
+        {
+          "width": 2,
+          "mode": "raw",
+          "chosen": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "n_queries": 4,
+          "prefill_tokens": 343,
+          "regret": 0.0
+        },
+        {
+          "width": 2,
+          "mode": "average",
+          "chosen": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "n_queries": 4,
+          "prefill_tokens": 343,
+          "regret": 0.0
+        },
+        {
+          "width": 2,
+          "mode": "opening",
+          "chosen": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "n_queries": 4,
+          "prefill_tokens": 343,
+          "regret": 0.0
+        },
+        {
+          "width": 2,
+          "mode": "neutral",
+          "chosen": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "n_queries": 6,
+          "prefill_tokens": 412,
+          "regret": 0.0
+        },
+        {
+          "width": 4,
+          "mode": "raw",
+          "chosen": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "n_queries": 4,
+          "prefill_tokens": 343,
+          "regret": 0.0
+        },
+        {
+          "width": 4,
+          "mode": "average",
+          "chosen": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "n_queries": 4,
+          "prefill_tokens": 343,
+          "regret": 0.0
+        },
+        {
+          "width": 4,
+          "mode": "opening",
+          "chosen": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "n_queries": 4,
+          "prefill_tokens": 343,
+          "regret": 0.0
+        },
+        {
+          "width": 4,
+          "mode": "neutral",
+          "chosen": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "n_queries": 6,
+          "prefill_tokens": 412,
+          "regret": 0.0
+        }
+      ],
+      "exhaustive_tokens": 244,
+      "seconds_oracle": 0.1504394770017825,
+      "queries": [
+        {
+          "path": [
+            0,
+            2
+          ],
+          "logp": -74.00224304199219
+        },
+        {
+          "path": [
+            0,
+            1
+          ],
+          "logp": -108.7502212524414
+        },
+        {
+          "path": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "logp": -272.3016357421875
+        },
+        {
+          "path": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "logp": -261.1952819824219
+        },
+        {
+          "path": [
+            -1,
+            2
+          ],
+          "logp": -101.87286376953125
+        },
+        {
+          "path": [
+            -1,
+            1
+          ],
+          "logp": -150.806396484375
+        }
+      ]
+    },
+    {
+      "id": "train-platform",
+      "location": 0,
+      "group": "qwen-direct",
+      "spans": [
+        "The clock had stopped at six.",
+        "A faint mist curled around the steel tracks, swallowing the last remnants of night.",
+        "The sole passenger, wrapped in a threadbare coat, stared at the empty platform, his breath visible in the cold.",
+        "A distant announcement crackled through the silence\u2014*\u201cService cancelled.\u201d* He let out a slow, involuntary laugh, a sound like the wind through empty tunnels.",
+        "He slumped against the pillar, shoulders shaking, as if the weight of the journey had finally lifted.",
+        "No more waiting, no more delays\u2014just the quiet, the stillness, and the promise of a morning unspoiled by the train\u2019s absence."
+      ],
+      "gold": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "optimum": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "methods": [
+        {
+          "width": 1,
+          "mode": "raw",
+          "chosen": [
+            0,
+            1,
+            4,
+            2,
+            3,
+            5
+          ],
+          "n_queries": 10,
+          "prefill_tokens": 546,
+          "regret": 15.0704345703125
+        },
+        {
+          "width": 1,
+          "mode": "average",
+          "chosen": [
+            0,
+            4,
+            3,
+            2,
+            1,
+            5
+          ],
+          "n_queries": 10,
+          "prefill_tokens": 573,
+          "regret": 24.8546142578125
+        },
+        {
+          "width": 1,
+          "mode": "opening",
+          "chosen": [
+            0,
+            1,
+            4,
+            3,
+            2,
+            5
+          ],
+          "n_queries": 10,
+          "prefill_tokens": 546,
+          "regret": 13.35931396484375
+        },
+        {
+          "width": 1,
+          "mode": "neutral",
+          "chosen": [
+            0,
+            3,
+            2,
+            1,
+            4,
+            5
+          ],
+          "n_queries": 14,
+          "prefill_tokens": 698,
+          "regret": 13.92919921875
+        },
+        {
+          "width": 2,
+          "mode": "raw",
+          "chosen": [
+            0,
+            1,
+            4,
+            2,
+            3,
+            5
+          ],
+          "n_queries": 16,
+          "prefill_tokens": 980,
+          "regret": 15.0704345703125
+        },
+        {
+          "width": 2,
+          "mode": "average",
+          "chosen": [
+            0,
+            2,
+            4,
+            1,
+            3,
+            5
+          ],
+          "n_queries": 16,
+          "prefill_tokens": 1021,
+          "regret": 19.069183349609375
+        },
+        {
+          "width": 2,
+          "mode": "opening",
+          "chosen": [
+            0,
+            1,
+            4,
+            3,
+            2,
+            5
+          ],
+          "n_queries": 16,
+          "prefill_tokens": 997,
+          "regret": 13.35931396484375
+        },
+        {
+          "width": 2,
+          "mode": "neutral",
+          "chosen": [
+            0,
+            2,
+            3,
+            1,
+            4,
+            5
+          ],
+          "n_queries": 20,
+          "prefill_tokens": 1158,
+          "regret": 9.46990966796875
+        },
+        {
+          "width": 4,
+          "mode": "raw",
+          "chosen": [
+            0,
+            1,
+            2,
+            4,
+            3,
+            5
+          ],
+          "n_queries": 28,
+          "prefill_tokens": 1889,
+          "regret": 4.530731201171875
+        },
+        {
+          "width": 4,
+          "mode": "average",
+          "chosen": [
+            0,
+            1,
+            4,
+            3,
+            2,
+            5
+          ],
+          "n_queries": 28,
+          "prefill_tokens": 1920,
+          "regret": 13.35931396484375
+        },
+        {
+          "width": 4,
+          "mode": "opening",
+          "chosen": [
+            0,
+            2,
+            3,
+            1,
+            4,
+            5
+          ],
+          "n_queries": 28,
+          "prefill_tokens": 1923,
+          "regret": 9.46990966796875
+        },
+        {
+          "width": 4,
+          "mode": "neutral",
+          "chosen": [
+            0,
+            1,
+            3,
+            2,
+            4,
+            5
+          ],
+          "n_queries": 32,
+          "prefill_tokens": 2040,
+          "regret": 6.500823974609375
+        }
+      ],
+      "exhaustive_tokens": 3168,
+      "seconds_oracle": 1.2397266819971264,
+      "queries": [
+        {
+          "path": [
+            0,
+            2
+          ],
+          "logp": -87.95978546142578
+        },
+        {
+          "path": [
+            0,
+            3
+          ],
+          "logp": -127.1187515258789
+        },
+        {
+          "path": [
+            0,
+            4
+          ],
+          "logp": -71.11477661132812
+        },
+        {
+          "path": [
+            0,
+            1
+          ],
+          "logp": -62.73289489746094
+        },
+        {
+          "path": [
+            0,
+            2,
+            3
+          ],
+          "logp": -206.38980102539062
+        },
+        {
+          "path": [
+            0,
+            2,
+            4
+          ],
+          "logp": -145.9635009765625
+        },
+        {
+          "path": [
+            0,
+            2,
+            1
+          ],
+          "logp": -145.97958374023438
+        },
+        {
+          "path": [
+            0,
+            3,
+            2
+          ],
+          "logp": -211.8005828857422
+        },
+        {
+          "path": [
+            0,
+            3,
+            4
+          ],
+          "logp": -187.990478515625
+        },
+        {
+          "path": [
+            0,
+            3,
+            1
+          ],
+          "logp": -185.53567504882812
+        },
+        {
+          "path": [
+            0,
+            4,
+            2
+          ],
+          "logp": -159.88150024414062
+        },
+        {
+          "path": [
+            0,
+            4,
+            3
+          ],
+          "logp": -190.86314392089844
+        },
+        {
+          "path": [
+            0,
+            4,
+            1
+          ],
+          "logp": -134.59182739257812
+        },
+        {
+          "path": [
+            0,
+            1,
+            2
+          ],
+          "logp": -145.80908203125
+        },
+        {
+          "path": [
+            0,
+            1,
+            3
+          ],
+          "logp": -183.14837646484375
+        },
+        {
+          "path": [
+            0,
+            1,
+            4
+          ],
+          "logp": -124.04371643066406
+        },
+        {
+          "path": [
+            0,
+            2,
+            3,
+            4
+          ],
+          "logp": -261.8436584472656
+        },
+        {
+          "path": [
+            0,
+            2,
+            3,
+            1
+          ],
+          "logp": -264.5986328125
+        },
+        {
+          "path": [
+            0,
+            2,
+            4,
+            3
+          ],
+          "logp": -265.43658447265625
+        },
+        {
+          "path": [
+            0,
+            2,
+            4,
+            1
+          ],
+          "logp": -210.10964965820312
+        },
+        {
+          "path": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "logp": -261.7271728515625
+        },
+        {
+          "path": [
+            0,
+            2,
+            1,
+            4
+          ],
+          "logp": -202.1067657470703
+        },
+        {
+          "path": [
+            0,
+            3,
+            2,
+            4
+          ],
+          "logp": -269.75518798828125
+        },
+        {
+          "path": [
+            0,
+            3,
+            2,
+            1
+          ],
+          "logp": -267.78277587890625
+        },
+        {
+          "path": [
+            0,
+            3,
+            4,
+            2
+          ],
+          "logp": -276.36236572265625
+        },
+        {
+          "path": [
+            0,
+            3,
+            4,
+            1
+          ],
+          "logp": -248.9924774169922
+        },
+        {
+          "path": [
+            0,
+            3,
+            1,
+            2
+          ],
+          "logp": -264.75311279296875
+        },
+        {
+          "path": [
+            0,
+            3,
+            1,
+            4
+          ],
+          "logp": -240.82260131835938
+        },
+        {
+          "path": [
+            0,
+            4,
+            2,
+            3
+          ],
+          "logp": -279.07464599609375
+        },
+        {
+          "path": [
+            0,
+            4,
+            2,
+            1
+          ],
+          "logp": -222.0269317626953
+        },
+        {
+          "path": [
+            0,
+            4,
+            3,
+            2
+          ],
+          "logp": -275.8966369628906
+        },
+        {
+          "path": [
+            0,
+            4,
+            3,
+            1
+          ],
+          "logp": -250.55332946777344
+        },
+        {
+          "path": [
+            0,
+            4,
+            1,
+            2
+          ],
+          "logp": -218.21112060546875
+        },
+        {
+          "path": [
+            0,
+            4,
+            1,
+            3
+          ],
+          "logp": -251.02467346191406
+        },
+        {
+          "path": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "logp": -258.83001708984375
+        },
+        {
+          "path": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "logp": -201.5852508544922
+        },
+        {
+          "path": [
+            0,
+            1,
+            3,
+            2
+          ],
+          "logp": -264.02545166015625
+        },
+        {
+          "path": [
+            0,
+            1,
+            3,
+            4
+          ],
+          "logp": -239.25204467773438
+        },
+        {
+          "path": [
+            0,
+            1,
+            4,
+            2
+          ],
+          "logp": -209.2194061279297
+        },
+        {
+          "path": [
+            0,
+            1,
+            4,
+            3
+          ],
+          "logp": -241.10333251953125
+        },
+        {
+          "path": [
+            0,
+            2,
+            3,
+            4,
+            1,
+            5
+          ],
+          "logp": -411.30938720703125
+        },
+        {
+          "path": [
+            0,
+            2,
+            3,
+            1,
+            4,
+            5
+          ],
+          "logp": -399.27294921875
+        },
+        {
+          "path": [
+            0,
+            2,
+            4,
+            3,
+            1,
+            5
+          ],
+          "logp": -409.1548767089844
+        },
+        {
+          "path": [
+            0,
+            2,
+            4,
+            1,
+            3,
+            5
+          ],
+          "logp": -408.8722229003906
+        },
+        {
+          "path": [
+            0,
+            2,
+            1,
+            3,
+            4,
+            5
+          ],
+          "logp": -394.39208984375
+        },
+        {
+          "path": [
+            0,
+            2,
+            1,
+            4,
+            3,
+            5
+          ],
+          "logp": -400.07562255859375
+        },
+        {
+          "path": [
+            0,
+            3,
+            2,
+            4,
+            1,
+            5
+          ],
+          "logp": -411.5858459472656
+        },
+        {
+          "path": [
+            0,
+            3,
+            2,
+            1,
+            4,
+            5
+          ],
+          "logp": -403.73223876953125
+        },
+        {
+          "path": [
+            0,
+            3,
+            4,
+            2,
+            1,
+            5
+          ],
+          "logp": -418.15167236328125
+        },
+        {
+          "path": [
+            0,
+            3,
+            4,
+            1,
+            2,
+            5
+          ],
+          "logp": -414.413330078125
+        },
+        {
+          "path": [
+            0,
+            3,
+            1,
+            2,
+            4,
+            5
+          ],
+          "logp": -397.65765380859375
+        },
+        {
+          "path": [
+            0,
+            3,
+            1,
+            4,
+            2,
+            5
+          ],
+          "logp": -403.24920654296875
+        },
+        {
+          "path": [
+            0,
+            4,
+            2,
+            3,
+            1,
+            5
+          ],
+          "logp": -420.58056640625
+        },
+        {
+          "path": [
+            0,
+            4,
+            2,
+            1,
+            3,
+            5
+          ],
+          "logp": -421.1831359863281
+        },
+        {
+          "path": [
+            0,
+            4,
+            3,
+            2,
+            1,
+            5
+          ],
+          "logp": -414.65765380859375
+        },
+        {
+          "path": [
+            0,
+            4,
+            3,
+            1,
+            2,
+            5
+          ],
+          "logp": -411.423583984375
+        },
+        {
+          "path": [
+            0,
+            4,
+            1,
+            2,
+            3,
+            5
+          ],
+          "logp": -413.5987548828125
+        },
+        {
+          "path": [
+            0,
+            4,
+            1,
+            3,
+            2,
+            5
+          ],
+          "logp": -413.46343994140625
+        },
+        {
+          "path": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "logp": -389.80303955078125
+        },
+        {
+          "path": [
+            0,
+            1,
+            2,
+            4,
+            3,
+            5
+          ],
+          "logp": -394.3337707519531
+        },
+        {
+          "path": [
+            0,
+            1,
+            3,
+            2,
+            4,
+            5
+          ],
+          "logp": -396.3038635253906
+        },
+        {
+          "path": [
+            0,
+            1,
+            3,
+            4,
+            2,
+            5
+          ],
+          "logp": -400.6002197265625
+        },
+        {
+          "path": [
+            0,
+            1,
+            4,
+            2,
+            3,
+            5
+          ],
+          "logp": -404.87347412109375
+        },
+        {
+          "path": [
+            0,
+            1,
+            4,
+            3,
+            2,
+            5
+          ],
+          "logp": -403.162353515625
+        },
+        {
+          "path": [
+            -1,
+            2
+          ],
+          "logp": -105.5531005859375
+        },
+        {
+          "path": [
+            -1,
+            3
+          ],
+          "logp": -148.643798828125
+        },
+        {
+          "path": [
+            -1,
+            4
+          ],
+          "logp": -78.01335144042969
+        },
+        {
+          "path": [
+            -1,
+            1
+          ],
+          "logp": -76.21849822998047
+        }
+      ]
+    },
+    {
+      "id": "rain-shift",
+      "location": 0,
+      "group": "qwen-direct",
+      "spans": [
+        "The Briar Walk litter pickup has been rescheduled to Sunday due to rain.",
+        "It begins at 9 a.m.",
+        "at the footbridge.",
+        "Gloves and bags are provided.",
+        "Young volunteers under 14 must be accompanied by an adult.",
+        "The cleanup will continue throughout the day."
+      ],
+      "gold": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "optimum": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "methods": [
+        {
+          "width": 1,
+          "mode": "raw",
+          "chosen": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "n_queries": 10,
+          "prefill_tokens": 325,
+          "regret": 0.0
+        },
+        {
+          "width": 1,
+          "mode": "average",
+          "chosen": [
+            0,
+            1,
+            2,
+            4,
+            3,
+            5
+          ],
+          "n_queries": 10,
+          "prefill_tokens": 325,
+          "regret": 0.949920654296875
+        },
+        {
+          "width": 1,
+          "mode": "opening",
+          "chosen": [
+            0,
+            1,
+            2,
+            4,
+            3,
+            5
+          ],
+          "n_queries": 10,
+          "prefill_tokens": 325,
+          "regret": 0.949920654296875
+        },
+        {
+          "width": 1,
+          "mode": "neutral",
+          "chosen": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "n_queries": 14,
+          "prefill_tokens": 361,
+          "regret": 0.0
+        },
+        {
+          "width": 2,
+          "mode": "raw",
+          "chosen": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "n_queries": 16,
+          "prefill_tokens": 551,
+          "regret": 0.0
+        },
+        {
+          "width": 2,
+          "mode": "average",
+          "chosen": [
+            0,
+            1,
+            2,
+            4,
+            3,
+            5
+          ],
+          "n_queries": 16,
+          "prefill_tokens": 572,
+          "regret": 0.949920654296875
+        },
+        {
+          "width": 2,
+          "mode": "opening",
+          "chosen": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "n_queries": 16,
+          "prefill_tokens": 556,
+          "regret": 0.0
+        },
+        {
+          "width": 2,
+          "mode": "neutral",
+          "chosen": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "n_queries": 20,
+          "prefill_tokens": 587,
+          "regret": 0.0
+        },
+        {
+          "width": 4,
+          "mode": "raw",
+          "chosen": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "n_queries": 28,
+          "prefill_tokens": 1014,
+          "regret": 0.0
+        },
+        {
+          "width": 4,
+          "mode": "average",
+          "chosen": [
+            0,
+            1,
+            2,
+            4,
+            3,
+            5
+          ],
+          "n_queries": 28,
+          "prefill_tokens": 1029,
+          "regret": 0.949920654296875
+        },
+        {
+          "width": 4,
+          "mode": "opening",
+          "chosen": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "n_queries": 28,
+          "prefill_tokens": 1029,
+          "regret": 0.0
+        },
+        {
+          "width": 4,
+          "mode": "neutral",
+          "chosen": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "n_queries": 32,
+          "prefill_tokens": 1056,
+          "regret": 0.0
+        }
+      ],
+      "exhaustive_tokens": 1344,
+      "seconds_oracle": 1.103200874000322,
+      "queries": [
+        {
+          "path": [
+            0,
+            2
+          ],
+          "logp": -31.513887405395508
+        },
+        {
+          "path": [
+            0,
+            4
+          ],
+          "logp": -34.65404510498047
+        },
+        {
+          "path": [
+            0,
+            1
+          ],
+          "logp": -11.920742988586426
+        },
+        {
+          "path": [
+            0,
+            3
+          ],
+          "logp": -23.699609756469727
+        },
+        {
+          "path": [
+            0,
+            2,
+            4
+          ],
+          "logp": -67.02654266357422
+        },
+        {
+          "path": [
+            0,
+            2,
+            1
+          ],
+          "logp": -44.2066650390625
+        },
+        {
+          "path": [
+            0,
+            2,
+            3
+          ],
+          "logp": -55.976158142089844
+        },
+        {
+          "path": [
+            0,
+            4,
+            2
+          ],
+          "logp": -63.91697692871094
+        },
+        {
+          "path": [
+            0,
+            4,
+            1
+          ],
+          "logp": -47.99153518676758
+        },
+        {
+          "path": [
+            0,
+            4,
+            3
+          ],
+          "logp": -55.77669906616211
+        },
+        {
+          "path": [
+            0,
+            1,
+            2
+          ],
+          "logp": -30.29828453063965
+        },
+        {
+          "path": [
+            0,
+            1,
+            4
+          ],
+          "logp": -49.78644561767578
+        },
+        {
+          "path": [
+            0,
+            1,
+            3
+          ],
+          "logp": -39.685386657714844
+        },
+        {
+          "path": [
+            0,
+            3,
+            2
+          ],
+          "logp": -52.97955322265625
+        },
+        {
+          "path": [
+            0,
+            3,
+            4
+          ],
+          "logp": -53.78132247924805
+        },
+        {
+          "path": [
+            0,
+            3,
+            1
+          ],
+          "logp": -36.417091369628906
+        },
+        {
+          "path": [
+            0,
+            2,
+            4,
+            1
+          ],
+          "logp": -80.36563110351562
+        },
+        {
+          "path": [
+            0,
+            2,
+            4,
+            3
+          ],
+          "logp": -88.13679504394531
+        },
+        {
+          "path": [
+            0,
+            2,
+            1,
+            4
+          ],
+          "logp": -82.82433319091797
+        },
+        {
+          "path": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "logp": -70.7352294921875
+        },
+        {
+          "path": [
+            0,
+            2,
+            3,
+            4
+          ],
+          "logp": -85.75572204589844
+        },
+        {
+          "path": [
+            0,
+            2,
+            3,
+            1
+          ],
+          "logp": -69.00608825683594
+        },
+        {
+          "path": [
+            0,
+            4,
+            2,
+            1
+          ],
+          "logp": -77.24047088623047
+        },
+        {
+          "path": [
+            0,
+            4,
+            2,
+            3
+          ],
+          "logp": -86.85316467285156
+        },
+        {
+          "path": [
+            0,
+            4,
+            1,
+            2
+          ],
+          "logp": -65.57234191894531
+        },
+        {
+          "path": [
+            0,
+            4,
+            1,
+            3
+          ],
+          "logp": -74.16725158691406
+        },
+        {
+          "path": [
+            0,
+            4,
+            3,
+            2
+          ],
+          "logp": -84.84503173828125
+        },
+        {
+          "path": [
+            0,
+            4,
+            3,
+            1
+          ],
+          "logp": -69.00021362304688
+        },
+        {
+          "path": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "logp": -63.28901672363281
+        },
+        {
+          "path": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "logp": -52.47700881958008
+        },
+        {
+          "path": [
+            0,
+            1,
+            4,
+            2
+          ],
+          "logp": -79.2069320678711
+        },
+        {
+          "path": [
+            0,
+            1,
+            4,
+            3
+          ],
+          "logp": -70.37950134277344
+        },
+        {
+          "path": [
+            0,
+            1,
+            3,
+            2
+          ],
+          "logp": -68.34661865234375
+        },
+        {
+          "path": [
+            0,
+            1,
+            3,
+            4
+          ],
+          "logp": -68.6134262084961
+        },
+        {
+          "path": [
+            0,
+            3,
+            2,
+            4
+          ],
+          "logp": -84.22538757324219
+        },
+        {
+          "path": [
+            0,
+            3,
+            2,
+            1
+          ],
+          "logp": -66.3818359375
+        },
+        {
+          "path": [
+            0,
+            3,
+            4,
+            2
+          ],
+          "logp": -83.0335922241211
+        },
+        {
+          "path": [
+            0,
+            3,
+            4,
+            1
+          ],
+          "logp": -67.81631469726562
+        },
+        {
+          "path": [
+            0,
+            3,
+            1,
+            2
+          ],
+          "logp": -53.81083679199219
+        },
+        {
+          "path": [
+            0,
+            3,
+            1,
+            4
+          ],
+          "logp": -71.50523376464844
+        },
+        {
+          "path": [
+            0,
+            2,
+            4,
+            1,
+            3,
+            5
+          ],
+          "logp": -121.71341705322266
+        },
+        {
+          "path": [
+            0,
+            2,
+            4,
+            3,
+            1,
+            5
+          ],
+          "logp": -117.18348693847656
+        },
+        {
+          "path": [
+            0,
+            2,
+            1,
+            4,
+            3,
+            5
+          ],
+          "logp": -120.10261535644531
+        },
+        {
+          "path": [
+            0,
+            2,
+            1,
+            3,
+            4,
+            5
+          ],
+          "logp": -116.18531799316406
+        },
+        {
+          "path": [
+            0,
+            2,
+            3,
+            4,
+            1,
+            5
+          ],
+          "logp": -115.68614959716797
+        },
+        {
+          "path": [
+            0,
+            2,
+            3,
+            1,
+            4,
+            5
+          ],
+          "logp": -119.63691711425781
+        },
+        {
+          "path": [
+            0,
+            4,
+            2,
+            1,
+            3,
+            5
+          ],
+          "logp": -119.09158325195312
+        },
+        {
+          "path": [
+            0,
+            4,
+            2,
+            3,
+            1,
+            5
+          ],
+          "logp": -115.8901596069336
+        },
+        {
+          "path": [
+            0,
+            4,
+            1,
+            2,
+            3,
+            5
+          ],
+          "logp": -102.05921936035156
+        },
+        {
+          "path": [
+            0,
+            4,
+            1,
+            3,
+            2,
+            5
+          ],
+          "logp": -117.90736389160156
+        },
+        {
+          "path": [
+            0,
+            4,
+            3,
+            2,
+            1,
+            5
+          ],
+          "logp": -114.13919830322266
+        },
+        {
+          "path": [
+            0,
+            4,
+            3,
+            1,
+            2,
+            5
+          ],
+          "logp": -100.94644927978516
+        },
+        {
+          "path": [
+            0,
+            1,
+            2,
+            4,
+            3,
+            5
+          ],
+          "logp": -99.60322570800781
+        },
+        {
+          "path": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "logp": -98.65330505371094
+        },
+        {
+          "path": [
+            0,
+            1,
+            4,
+            2,
+            3,
+            5
+          ],
+          "logp": -117.91423034667969
+        },
+        {
+          "path": [
+            0,
+            1,
+            4,
+            3,
+            2,
+            5
+          ],
+          "logp": -115.72897338867188
+        },
+        {
+          "path": [
+            0,
+            1,
+            3,
+            2,
+            4,
+            5
+          ],
+          "logp": -114.99490356445312
+        },
+        {
+          "path": [
+            0,
+            1,
+            3,
+            4,
+            2,
+            5
+          ],
+          "logp": -114.33021545410156
+        },
+        {
+          "path": [
+            0,
+            3,
+            2,
+            4,
+            1,
+            5
+          ],
+          "logp": -114.14989471435547
+        },
+        {
+          "path": [
+            0,
+            3,
+            2,
+            1,
+            4,
+            5
+          ],
+          "logp": -118.24394226074219
+        },
+        {
+          "path": [
+            0,
+            3,
+            4,
+            2,
+            1,
+            5
+          ],
+          "logp": -112.25257873535156
+        },
+        {
+          "path": [
+            0,
+            3,
+            4,
+            1,
+            2,
+            5
+          ],
+          "logp": -99.6125717163086
+        },
+        {
+          "path": [
+            0,
+            3,
+            1,
+            2,
+            4,
+            5
+          ],
+          "logp": -101.15841674804688
+        },
+        {
+          "path": [
+            0,
+            3,
+            1,
+            4,
+            2,
+            5
+          ],
+          "logp": -117.05782318115234
+        },
+        {
+          "path": [
+            -1,
+            2
+          ],
+          "logp": -35.24965286254883
+        },
+        {
+          "path": [
+            -1,
+            4
+          ],
+          "logp": -44.161903381347656
+        },
+        {
+          "path": [
+            -1,
+            1
+          ],
+          "logp": -28.470552444458008
+        },
+        {
+          "path": [
+            -1,
+            3
+          ],
+          "logp": -38.014278411865234
+        }
+      ]
+    },
+    {
+      "id": "late-delivery",
+      "location": 0,
+      "group": "qwen-direct",
+      "spans": [
+        "The letter inside was not for me, but for the sea.",
+        "It was folded in the same way as the one you wrote me last summer, and it spoke of a lighthouse on the other side of the strait that had burned out last year.",
+        "I\u2019ve been thinking of that cup all week\u2014its chip, its weight, the way it holds the light.",
+        "I\u2019ve decided to send it with the next post.",
+        "Let it find its way to the sea, where it belongs."
+      ],
+      "gold": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "optimum": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "methods": [
+        {
+          "width": 1,
+          "mode": "raw",
+          "chosen": [
+            0,
+            3,
+            2,
+            1,
+            4
+          ],
+          "n_queries": 6,
+          "prefill_tokens": 318,
+          "regret": 20.00714111328125
+        },
+        {
+          "width": 1,
+          "mode": "average",
+          "chosen": [
+            0,
+            1,
+            3,
+            2,
+            4
+          ],
+          "n_queries": 6,
+          "prefill_tokens": 345,
+          "regret": 7.93914794921875
+        },
+        {
+          "width": 1,
+          "mode": "opening",
+          "chosen": [
+            0,
+            3,
+            2,
+            1,
+            4
+          ],
+          "n_queries": 6,
+          "prefill_tokens": 318,
+          "regret": 20.00714111328125
+        },
+        {
+          "width": 1,
+          "mode": "neutral",
+          "chosen": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "n_queries": 9,
+          "prefill_tokens": 420,
+          "regret": 0.0
+        },
+        {
+          "width": 2,
+          "mode": "raw",
+          "chosen": [
+            0,
+            2,
+            3,
+            1,
+            4
+          ],
+          "n_queries": 9,
+          "prefill_tokens": 537,
+          "regret": 13.090896606445312
+        },
+        {
+          "width": 2,
+          "mode": "average",
+          "chosen": [
+            0,
+            1,
+            3,
+            2,
+            4
+          ],
+          "n_queries": 9,
+          "prefill_tokens": 552,
+          "regret": 7.93914794921875
+        },
+        {
+          "width": 2,
+          "mode": "opening",
+          "chosen": [
+            0,
+            2,
+            3,
+            1,
+            4
+          ],
+          "n_queries": 9,
+          "prefill_tokens": 537,
+          "regret": 13.090896606445312
+        },
+        {
+          "width": 2,
+          "mode": "neutral",
+          "chosen": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "n_queries": 12,
+          "prefill_tokens": 639,
+          "regret": 0.0
+        },
+        {
+          "width": 4,
+          "mode": "raw",
+          "chosen": [
+            0,
+            1,
+            3,
+            2,
+            4
+          ],
+          "n_queries": 13,
+          "prefill_tokens": 869,
+          "regret": 7.93914794921875
+        },
+        {
+          "width": 4,
+          "mode": "average",
+          "chosen": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "n_queries": 13,
+          "prefill_tokens": 869,
+          "regret": 0.0
+        },
+        {
+          "width": 4,
+          "mode": "opening",
+          "chosen": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "n_queries": 13,
+          "prefill_tokens": 869,
+          "regret": 0.0
+        },
+        {
+          "width": 4,
+          "mode": "neutral",
+          "chosen": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "n_queries": 16,
+          "prefill_tokens": 944,
+          "regret": 0.0
+        }
+      ],
+      "exhaustive_tokens": 588,
+      "seconds_oracle": 0.4181700839981204,
+      "queries": [
+        {
+          "path": [
+            0,
+            3
+          ],
+          "logp": -34.81585693359375
+        },
+        {
+          "path": [
+            0,
+            2
+          ],
+          "logp": -82.84542083740234
+        },
+        {
+          "path": [
+            0,
+            1
+          ],
+          "logp": -99.81294250488281
+        },
+        {
+          "path": [
+            0,
+            3,
+            2
+          ],
+          "logp": -118.05280303955078
+        },
+        {
+          "path": [
+            0,
+            3,
+            1
+          ],
+          "logp": -139.20689392089844
+        },
+        {
+          "path": [
+            0,
+            2,
+            3
+          ],
+          "logp": -114.571533203125
+        },
+        {
+          "path": [
+            0,
+            2,
+            1
+          ],
+          "logp": -188.47232055664062
+        },
+        {
+          "path": [
+            0,
+            1,
+            3
+          ],
+          "logp": -133.68658447265625
+        },
+        {
+          "path": [
+            0,
+            1,
+            2
+          ],
+          "logp": -181.27139282226562
+        },
+        {
+          "path": [
+            0,
+            3,
+            2,
+            1,
+            4
+          ],
+          "logp": -256.04302978515625
+        },
+        {
+          "path": [
+            0,
+            3,
+            1,
+            2,
+            4
+          ],
+          "logp": -249.57638549804688
+        },
+        {
+          "path": [
+            0,
+            2,
+            3,
+            1,
+            4
+          ],
+          "logp": -249.1267852783203
+        },
+        {
+          "path": [
+            0,
+            2,
+            1,
+            3,
+            4
+          ],
+          "logp": -246.10064697265625
+        },
+        {
+          "path": [
+            0,
+            1,
+            3,
+            2,
+            4
+          ],
+          "logp": -243.97503662109375
+        },
+        {
+          "path": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "logp": -236.035888671875
+        },
+        {
+          "path": [
+            -1,
+            3
+          ],
+          "logp": -48.89933776855469
+        },
+        {
+          "path": [
+            -1,
+            2
+          ],
+          "logp": -103.87863159179688
+        },
+        {
+          "path": [
+            -1,
+            1
+          ],
+          "logp": -132.44076538085938
+        }
+      ]
+    },
+    {
+      "id": "proofread-label",
+      "location": 0,
+      "group": "qwen-direct",
+      "spans": [
+        "The East Ferry bells hang above the landing.",
+        "Each bell has a different pitch, and the crew used them to mark departure, fog, and the end of a shift.",
+        "The smaller bell was cast in 1894.",
+        "The large bell's date is uncertain; its handle was replaced in 1912.",
+        "Visitors can hear both bells in a recording they can play at the desk."
+      ],
+      "gold": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "optimum": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "methods": [
+        {
+          "width": 1,
+          "mode": "raw",
+          "chosen": [
+            0,
+            2,
+            3,
+            1,
+            4
+          ],
+          "n_queries": 6,
+          "prefill_tokens": 249,
+          "regret": 3.15582275390625
+        },
+        {
+          "width": 1,
+          "mode": "average",
+          "chosen": [
+            0,
+            2,
+            3,
+            1,
+            4
+          ],
+          "n_queries": 6,
+          "prefill_tokens": 249,
+          "regret": 3.15582275390625
+        },
+        {
+          "width": 1,
+          "mode": "opening",
+          "chosen": [
+            0,
+            2,
+            3,
+            1,
+            4
+          ],
+          "n_queries": 6,
+          "prefill_tokens": 249,
+          "regret": 3.15582275390625
+        },
+        {
+          "width": 1,
+          "mode": "neutral",
+          "chosen": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "n_queries": 9,
+          "prefill_tokens": 321,
+          "regret": 0.0
+        },
+        {
+          "width": 2,
+          "mode": "raw",
+          "chosen": [
+            0,
+            2,
+            3,
+            1,
+            4
+          ],
+          "n_queries": 9,
+          "prefill_tokens": 422,
+          "regret": 3.15582275390625
+        },
+        {
+          "width": 2,
+          "mode": "average",
+          "chosen": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "n_queries": 9,
+          "prefill_tokens": 428,
+          "regret": 0.0
+        },
+        {
+          "width": 2,
+          "mode": "opening",
+          "chosen": [
+            0,
+            2,
+            3,
+            1,
+            4
+          ],
+          "n_queries": 9,
+          "prefill_tokens": 422,
+          "regret": 3.15582275390625
+        },
+        {
+          "width": 2,
+          "mode": "neutral",
+          "chosen": [
+            0,
+            3,
+            2,
+            1,
+            4
+          ],
+          "n_queries": 12,
+          "prefill_tokens": 494,
+          "regret": 3.3521728515625
+        },
+        {
+          "width": 4,
+          "mode": "raw",
+          "chosen": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "n_queries": 13,
+          "prefill_tokens": 681,
+          "regret": 0.0
+        },
+        {
+          "width": 4,
+          "mode": "average",
+          "chosen": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "n_queries": 13,
+          "prefill_tokens": 681,
+          "regret": 0.0
+        },
+        {
+          "width": 4,
+          "mode": "opening",
+          "chosen": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "n_queries": 13,
+          "prefill_tokens": 681,
+          "regret": 0.0
+        },
+        {
+          "width": 4,
+          "mode": "neutral",
+          "chosen": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "n_queries": 16,
+          "prefill_tokens": 740,
+          "regret": 0.0
+        }
+      ],
+      "exhaustive_tokens": 480,
+      "seconds_oracle": 0.33532193100109,
+      "queries": [
+        {
+          "path": [
+            0,
+            3
+          ],
+          "logp": -62.911582946777344
+        },
+        {
+          "path": [
+            0,
+            1
+          ],
+          "logp": -76.685546875
+        },
+        {
+          "path": [
+            0,
+            2
+          ],
+          "logp": -27.225589752197266
+        },
+        {
+          "path": [
+            0,
+            3,
+            1
+          ],
+          "logp": -143.01571655273438
+        },
+        {
+          "path": [
+            0,
+            3,
+            2
+          ],
+          "logp": -78.55369567871094
+        },
+        {
+          "path": [
+            0,
+            1,
+            3
+          ],
+          "logp": -144.09658813476562
+        },
+        {
+          "path": [
+            0,
+            1,
+            2
+          ],
+          "logp": -105.79498291015625
+        },
+        {
+          "path": [
+            0,
+            2,
+            3
+          ],
+          "logp": -77.31473541259766
+        },
+        {
+          "path": [
+            0,
+            2,
+            1
+          ],
+          "logp": -108.51182556152344
+        },
+        {
+          "path": [
+            0,
+            3,
+            1,
+            2,
+            4
+          ],
+          "logp": -214.73521423339844
+        },
+        {
+          "path": [
+            0,
+            3,
+            2,
+            1,
+            4
+          ],
+          "logp": -209.05874633789062
+        },
+        {
+          "path": [
+            0,
+            1,
+            3,
+            2,
+            4
+          ],
+          "logp": -210.928955078125
+        },
+        {
+          "path": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "logp": -205.70657348632812
+        },
+        {
+          "path": [
+            0,
+            2,
+            3,
+            1,
+            4
+          ],
+          "logp": -208.86239624023438
+        },
+        {
+          "path": [
+            0,
+            2,
+            1,
+            3,
+            4
+          ],
+          "logp": -211.8408660888672
+        },
+        {
+          "path": [
+            -1,
+            3
+          ],
+          "logp": -83.14997863769531
+        },
+        {
+          "path": [
+            -1,
+            1
+          ],
+          "logp": -101.04927062988281
+        },
+        {
+          "path": [
+            -1,
+            2
+          ],
+          "logp": -45.131813049316406
+        }
+      ]
+    },
+    {
+      "id": "studio-notice",
+      "location": 0,
+      "group": "qwen-direct",
+      "spans": [
+        "Hi everyone,  \n\nWe\u2019re writing to let you know the studio will have a short break on May 9 from 2 to 5 p.m.",
+        "for kiln maintenance.",
+        "The north desk will still be open for picking up finished work.",
+        "If any pieces are left for more than 21 days, they\u2019ll be moved to the storage rack.",
+        "Thanks for your understanding and cooperation!",
+        "\u2014 The Ceramics Studio Team"
+      ],
+      "gold": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "optimum": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "methods": [
+        {
+          "width": 1,
+          "mode": "raw",
+          "chosen": [
+            0,
+            4,
+            1,
+            2,
+            3,
+            5
+          ],
+          "n_queries": 10,
+          "prefill_tokens": 530,
+          "regret": 19.68218994140625
+        },
+        {
+          "width": 1,
+          "mode": "average",
+          "chosen": [
+            0,
+            4,
+            3,
+            2,
+            1,
+            5
+          ],
+          "n_queries": 10,
+          "prefill_tokens": 547,
+          "regret": 22.551040649414062
+        },
+        {
+          "width": 1,
+          "mode": "opening",
+          "chosen": [
+            0,
+            4,
+            3,
+            2,
+            1,
+            5
+          ],
+          "n_queries": 10,
+          "prefill_tokens": 547,
+          "regret": 22.551040649414062
+        },
+        {
+          "width": 1,
+          "mode": "neutral",
+          "chosen": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "n_queries": 14,
+          "prefill_tokens": 583,
+          "regret": 0.0
+        },
+        {
+          "width": 2,
+          "mode": "raw",
+          "chosen": [
+            0,
+            1,
+            4,
+            2,
+            3,
+            5
+          ],
+          "n_queries": 16,
+          "prefill_tokens": 885,
+          "regret": 3.255950927734375
+        },
+        {
+          "width": 2,
+          "mode": "average",
+          "chosen": [
+            0,
+            4,
+            3,
+            2,
+            1,
+            5
+          ],
+          "n_queries": 16,
+          "prefill_tokens": 953,
+          "regret": 22.551040649414062
+        },
+        {
+          "width": 2,
+          "mode": "opening",
+          "chosen": [
+            0,
+            1,
+            3,
+            2,
+            4,
+            5
+          ],
+          "n_queries": 16,
+          "prefill_tokens": 900,
+          "regret": 0.9240875244140625
+        },
+        {
+          "width": 2,
+          "mode": "neutral",
+          "chosen": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "n_queries": 20,
+          "prefill_tokens": 954,
+          "regret": 0.0
+        },
+        {
+          "width": 4,
+          "mode": "raw",
+          "chosen": [
+            0,
+            1,
+            4,
+            2,
+            3,
+            5
+          ],
+          "n_queries": 28,
+          "prefill_tokens": 1661,
+          "regret": 3.255950927734375
+        },
+        {
+          "width": 4,
+          "mode": "average",
+          "chosen": [
+            0,
+            1,
+            4,
+            3,
+            2,
+            5
+          ],
+          "n_queries": 28,
+          "prefill_tokens": 1702,
+          "regret": 4.4030914306640625
+        },
+        {
+          "width": 4,
+          "mode": "opening",
+          "chosen": [
+            0,
+            1,
+            3,
+            2,
+            4,
+            5
+          ],
+          "n_queries": 28,
+          "prefill_tokens": 1723,
+          "regret": 0.9240875244140625
+        },
+        {
+          "width": 4,
+          "mode": "neutral",
+          "chosen": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "n_queries": 32,
+          "prefill_tokens": 1740,
+          "regret": 0.0
+        }
+      ],
+      "exhaustive_tokens": 2016,
+      "seconds_oracle": 1.2369465789961396,
+      "queries": [
+        {
+          "path": [
+            0,
+            1
+          ],
+          "logp": -21.304670333862305
+        },
+        {
+          "path": [
+            0,
+            3
+          ],
+          "logp": -70.95780944824219
+        },
+        {
+          "path": [
+            0,
+            4
+          ],
+          "logp": -18.64002799987793
+        },
+        {
+          "path": [
+            0,
+            2
+          ],
+          "logp": -50.363067626953125
+        },
+        {
+          "path": [
+            0,
+            1,
+            3
+          ],
+          "logp": -88.06953430175781
+        },
+        {
+          "path": [
+            0,
+            1,
+            4
+          ],
+          "logp": -36.34891128540039
+        },
+        {
+          "path": [
+            0,
+            1,
+            2
+          ],
+          "logp": -69.13172149658203
+        },
+        {
+          "path": [
+            0,
+            3,
+            1
+          ],
+          "logp": -99.71500396728516
+        },
+        {
+          "path": [
+            0,
+            3,
+            4
+          ],
+          "logp": -84.63630676269531
+        },
+        {
+          "path": [
+            0,
+            3,
+            2
+          ],
+          "logp": -114.64978790283203
+        },
+        {
+          "path": [
+            0,
+            4,
+            1
+          ],
+          "logp": -53.496673583984375
+        },
+        {
+          "path": [
+            0,
+            4,
+            3
+          ],
+          "logp": -86.19747161865234
+        },
+        {
+          "path": [
+            0,
+            4,
+            2
+          ],
+          "logp": -69.05296325683594
+        },
+        {
+          "path": [
+            0,
+            2,
+            1
+          ],
+          "logp": -82.14041900634766
+        },
+        {
+          "path": [
+            0,
+            2,
+            3
+          ],
+          "logp": -113.95016479492188
+        },
+        {
+          "path": [
+            0,
+            2,
+            4
+          ],
+          "logp": -65.81668090820312
+        },
+        {
+          "path": [
+            0,
+            1,
+            3,
+            4
+          ],
+          "logp": -100.95394134521484
+        },
+        {
+          "path": [
+            0,
+            1,
+            3,
+            2
+          ],
+          "logp": -131.99525451660156
+        },
+        {
+          "path": [
+            0,
+            1,
+            4,
+            3
+          ],
+          "logp": -101.45191955566406
+        },
+        {
+          "path": [
+            0,
+            1,
+            4,
+            2
+          ],
+          "logp": -85.17683410644531
+        },
+        {
+          "path": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "logp": -130.7547607421875
+        },
+        {
+          "path": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "logp": -82.76095581054688
+        },
+        {
+          "path": [
+            0,
+            3,
+            1,
+            4
+          ],
+          "logp": -113.42684173583984
+        },
+        {
+          "path": [
+            0,
+            3,
+            1,
+            2
+          ],
+          "logp": -144.56292724609375
+        },
+        {
+          "path": [
+            0,
+            3,
+            4,
+            1
+          ],
+          "logp": -119.58055877685547
+        },
+        {
+          "path": [
+            0,
+            3,
+            4,
+            2
+          ],
+          "logp": -131.2191162109375
+        },
+        {
+          "path": [
+            0,
+            3,
+            2,
+            1
+          ],
+          "logp": -148.0576934814453
+        },
+        {
+          "path": [
+            0,
+            3,
+            2,
+            4
+          ],
+          "logp": -127.89015197753906
+        },
+        {
+          "path": [
+            0,
+            4,
+            1,
+            3
+          ],
+          "logp": -116.27348327636719
+        },
+        {
+          "path": [
+            0,
+            4,
+            1,
+            2
+          ],
+          "logp": -101.95701599121094
+        },
+        {
+          "path": [
+            0,
+            4,
+            3,
+            1
+          ],
+          "logp": -115.85092163085938
+        },
+        {
+          "path": [
+            0,
+            4,
+            3,
+            2
+          ],
+          "logp": -129.91534423828125
+        },
+        {
+          "path": [
+            0,
+            4,
+            2,
+            1
+          ],
+          "logp": -100.84337615966797
+        },
+        {
+          "path": [
+            0,
+            4,
+            2,
+            3
+          ],
+          "logp": -130.09674072265625
+        },
+        {
+          "path": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "logp": -144.96275329589844
+        },
+        {
+          "path": [
+            0,
+            2,
+            1,
+            4
+          ],
+          "logp": -98.31403350830078
+        },
+        {
+          "path": [
+            0,
+            2,
+            3,
+            1
+          ],
+          "logp": -142.92970275878906
+        },
+        {
+          "path": [
+            0,
+            2,
+            3,
+            4
+          ],
+          "logp": -127.34313201904297
+        },
+        {
+          "path": [
+            0,
+            2,
+            4,
+            1
+          ],
+          "logp": -100.5072021484375
+        },
+        {
+          "path": [
+            0,
+            2,
+            4,
+            3
+          ],
+          "logp": -131.87213134765625
+        },
+        {
+          "path": [
+            0,
+            1,
+            3,
+            4,
+            2,
+            5
+          ],
+          "logp": -173.75479125976562
+        },
+        {
+          "path": [
+            0,
+            1,
+            3,
+            2,
+            4,
+            5
+          ],
+          "logp": -168.3885955810547
+        },
+        {
+          "path": [
+            0,
+            1,
+            4,
+            3,
+            2,
+            5
+          ],
+          "logp": -171.8675994873047
+        },
+        {
+          "path": [
+            0,
+            1,
+            4,
+            2,
+            3,
+            5
+          ],
+          "logp": -170.720458984375
+        },
+        {
+          "path": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "logp": -167.46450805664062
+        },
+        {
+          "path": [
+            0,
+            1,
+            2,
+            4,
+            3,
+            5
+          ],
+          "logp": -172.14373779296875
+        },
+        {
+          "path": [
+            0,
+            3,
+            1,
+            4,
+            2,
+            5
+          ],
+          "logp": -187.71066284179688
+        },
+        {
+          "path": [
+            0,
+            3,
+            1,
+            2,
+            4,
+            5
+          ],
+          "logp": -182.55343627929688
+        },
+        {
+          "path": [
+            0,
+            3,
+            4,
+            1,
+            2,
+            5
+          ],
+          "logp": -194.61866760253906
+        },
+        {
+          "path": [
+            0,
+            3,
+            4,
+            2,
+            1,
+            5
+          ],
+          "logp": -192.48190307617188
+        },
+        {
+          "path": [
+            0,
+            3,
+            2,
+            1,
+            4,
+            5
+          ],
+          "logp": -186.73599243164062
+        },
+        {
+          "path": [
+            0,
+            3,
+            2,
+            4,
+            1,
+            5
+          ],
+          "logp": -188.8092041015625
+        },
+        {
+          "path": [
+            0,
+            4,
+            1,
+            3,
+            2,
+            5
+          ],
+          "logp": -187.28302001953125
+        },
+        {
+          "path": [
+            0,
+            4,
+            1,
+            2,
+            3,
+            5
+          ],
+          "logp": -187.14669799804688
+        },
+        {
+          "path": [
+            0,
+            4,
+            3,
+            1,
+            2,
+            5
+          ],
+          "logp": -187.71914672851562
+        },
+        {
+          "path": [
+            0,
+            4,
+            3,
+            2,
+            1,
+            5
+          ],
+          "logp": -190.0155487060547
+        },
+        {
+          "path": [
+            0,
+            4,
+            2,
+            1,
+            3,
+            5
+          ],
+          "logp": -188.12245178222656
+        },
+        {
+          "path": [
+            0,
+            4,
+            2,
+            3,
+            1,
+            5
+          ],
+          "logp": -186.65016174316406
+        },
+        {
+          "path": [
+            0,
+            2,
+            1,
+            3,
+            4,
+            5
+          ],
+          "logp": -182.245361328125
+        },
+        {
+          "path": [
+            0,
+            2,
+            1,
+            4,
+            3,
+            5
+          ],
+          "logp": -189.1671142578125
+        },
+        {
+          "path": [
+            0,
+            2,
+            3,
+            1,
+            4,
+            5
+          ],
+          "logp": -181.35951232910156
+        },
+        {
+          "path": [
+            0,
+            2,
+            3,
+            4,
+            1,
+            5
+          ],
+          "logp": -187.90081787109375
+        },
+        {
+          "path": [
+            0,
+            2,
+            4,
+            1,
+            3,
+            5
+          ],
+          "logp": -187.74774169921875
+        },
+        {
+          "path": [
+            0,
+            2,
+            4,
+            3,
+            1,
+            5
+          ],
+          "logp": -188.34750366210938
+        },
+        {
+          "path": [
+            -1,
+            1
+          ],
+          "logp": -41.023590087890625
+        },
+        {
+          "path": [
+            -1,
+            3
+          ],
+          "logp": -82.72984313964844
+        },
+        {
+          "path": [
+            -1,
+            4
+          ],
+          "logp": -33.15388870239258
+        },
+        {
+          "path": [
+            -1,
+            2
+          ],
+          "logp": -67.13288879394531
+        }
+      ]
+    },
+    {
+      "id": "clock-room",
+      "location": 0,
+      "group": "qwen-direct",
+      "spans": [
+        "The clock room smelled of lamp oil and wool.",
+        "I had put my father's key in my left pocket because my right had a hole.",
+        "Through the slats I could see the caretaker unfastening the clock weights, one by one.",
+        "She made each of them a little bed of felt.",
+        "She moved with the precision of someone who had spent years in this place.",
+        "Her hands were steady, her back straight, as though the weight of the clocks themselves rested on her shoulders."
+      ],
+      "gold": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "optimum": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "methods": [
+        {
+          "width": 1,
+          "mode": "raw",
+          "chosen": [
+            0,
+            4,
+            3,
+            1,
+            2,
+            5
+          ],
+          "n_queries": 10,
+          "prefill_tokens": 438,
+          "regret": 11.4033203125
+        },
+        {
+          "width": 1,
+          "mode": "average",
+          "chosen": [
+            0,
+            4,
+            2,
+            1,
+            3,
+            5
+          ],
+          "n_queries": 10,
+          "prefill_tokens": 448,
+          "regret": 23.42657470703125
+        },
+        {
+          "width": 1,
+          "mode": "opening",
+          "chosen": [
+            0,
+            4,
+            3,
+            1,
+            2,
+            5
+          ],
+          "n_queries": 10,
+          "prefill_tokens": 438,
+          "regret": 11.4033203125
+        },
+        {
+          "width": 1,
+          "mode": "neutral",
+          "chosen": [
+            0,
+            2,
+            4,
+            3,
+            1,
+            5
+          ],
+          "n_queries": 14,
+          "prefill_tokens": 529,
+          "regret": 39.087799072265625
+        },
+        {
+          "width": 2,
+          "mode": "raw",
+          "chosen": [
+            0,
+            4,
+            3,
+            1,
+            2,
+            5
+          ],
+          "n_queries": 16,
+          "prefill_tokens": 763,
+          "regret": 11.4033203125
+        },
+        {
+          "width": 2,
+          "mode": "average",
+          "chosen": [
+            0,
+            4,
+            2,
+            3,
+            1,
+            5
+          ],
+          "n_queries": 16,
+          "prefill_tokens": 803,
+          "regret": 17.687774658203125
+        },
+        {
+          "width": 2,
+          "mode": "opening",
+          "chosen": [
+            0,
+            4,
+            3,
+            1,
+            2,
+            5
+          ],
+          "n_queries": 16,
+          "prefill_tokens": 773,
+          "regret": 11.4033203125
+        },
+        {
+          "width": 2,
+          "mode": "neutral",
+          "chosen": [
+            0,
+            4,
+            2,
+            3,
+            1,
+            5
+          ],
+          "n_queries": 20,
+          "prefill_tokens": 872,
+          "regret": 17.687774658203125
+        },
+        {
+          "width": 4,
+          "mode": "raw",
+          "chosen": [
+            0,
+            1,
+            3,
+            4,
+            2,
+            5
+          ],
+          "n_queries": 28,
+          "prefill_tokens": 1457,
+          "regret": 7.65985107421875
+        },
+        {
+          "width": 4,
+          "mode": "average",
+          "chosen": [
+            0,
+            1,
+            2,
+            4,
+            3,
+            5
+          ],
+          "n_queries": 28,
+          "prefill_tokens": 1487,
+          "regret": 0.385589599609375
+        },
+        {
+          "width": 4,
+          "mode": "opening",
+          "chosen": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "n_queries": 28,
+          "prefill_tokens": 1473,
+          "regret": 0.0
+        },
+        {
+          "width": 4,
+          "mode": "neutral",
+          "chosen": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "n_queries": 32,
+          "prefill_tokens": 1555,
+          "regret": 0.0
+        }
+      ],
+      "exhaustive_tokens": 2328,
+      "seconds_oracle": 1.2558311950051575,
+      "queries": [
+        {
+          "path": [
+            0,
+            1
+          ],
+          "logp": -60.670074462890625
+        },
+        {
+          "path": [
+            0,
+            3
+          ],
+          "logp": -47.69019317626953
+        },
+        {
+          "path": [
+            0,
+            4
+          ],
+          "logp": -44.51233673095703
+        },
+        {
+          "path": [
+            0,
+            2
+          ],
+          "logp": -68.0472640991211
+        },
+        {
+          "path": [
+            0,
+            1,
+            3
+          ],
+          "logp": -107.85487365722656
+        },
+        {
+          "path": [
+            0,
+            1,
+            4
+          ],
+          "logp": -111.2857666015625
+        },
+        {
+          "path": [
+            0,
+            1,
+            2
+          ],
+          "logp": -126.49742126464844
+        },
+        {
+          "path": [
+            0,
+            3,
+            1
+          ],
+          "logp": -115.79408264160156
+        },
+        {
+          "path": [
+            0,
+            3,
+            4
+          ],
+          "logp": -95.90697479248047
+        },
+        {
+          "path": [
+            0,
+            3,
+            2
+          ],
+          "logp": -122.39274597167969
+        },
+        {
+          "path": [
+            0,
+            4,
+            1
+          ],
+          "logp": -109.64069366455078
+        },
+        {
+          "path": [
+            0,
+            4,
+            3
+          ],
+          "logp": -89.85118103027344
+        },
+        {
+          "path": [
+            0,
+            4,
+            2
+          ],
+          "logp": -115.52395629882812
+        },
+        {
+          "path": [
+            0,
+            2,
+            1
+          ],
+          "logp": -145.6155242919922
+        },
+        {
+          "path": [
+            0,
+            2,
+            3
+          ],
+          "logp": -124.70922088623047
+        },
+        {
+          "path": [
+            0,
+            2,
+            4
+          ],
+          "logp": -118.99837493896484
+        },
+        {
+          "path": [
+            0,
+            1,
+            3,
+            4
+          ],
+          "logp": -154.72369384765625
+        },
+        {
+          "path": [
+            0,
+            1,
+            3,
+            2
+          ],
+          "logp": -175.8605499267578
+        },
+        {
+          "path": [
+            0,
+            1,
+            4,
+            3
+          ],
+          "logp": -156.9404296875
+        },
+        {
+          "path": [
+            0,
+            1,
+            4,
+            2
+          ],
+          "logp": -178.02279663085938
+        },
+        {
+          "path": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "logp": -174.94146728515625
+        },
+        {
+          "path": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "logp": -170.94439697265625
+        },
+        {
+          "path": [
+            0,
+            3,
+            1,
+            4
+          ],
+          "logp": -161.7374267578125
+        },
+        {
+          "path": [
+            0,
+            3,
+            1,
+            2
+          ],
+          "logp": -187.82015991210938
+        },
+        {
+          "path": [
+            0,
+            3,
+            4,
+            1
+          ],
+          "logp": -162.20175170898438
+        },
+        {
+          "path": [
+            0,
+            3,
+            4,
+            2
+          ],
+          "logp": -171.36268615722656
+        },
+        {
+          "path": [
+            0,
+            3,
+            2,
+            1
+          ],
+          "logp": -190.02012634277344
+        },
+        {
+          "path": [
+            0,
+            3,
+            2,
+            4
+          ],
+          "logp": -164.7097625732422
+        },
+        {
+          "path": [
+            0,
+            4,
+            1,
+            3
+          ],
+          "logp": -155.2457275390625
+        },
+        {
+          "path": [
+            0,
+            4,
+            1,
+            2
+          ],
+          "logp": -176.99302673339844
+        },
+        {
+          "path": [
+            0,
+            4,
+            3,
+            1
+          ],
+          "logp": -156.50857543945312
+        },
+        {
+          "path": [
+            0,
+            4,
+            3,
+            2
+          ],
+          "logp": -164.82196044921875
+        },
+        {
+          "path": [
+            0,
+            4,
+            2,
+            1
+          ],
+          "logp": -180.80856323242188
+        },
+        {
+          "path": [
+            0,
+            4,
+            2,
+            3
+          ],
+          "logp": -162.0640869140625
+        },
+        {
+          "path": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "logp": -208.1389923095703
+        },
+        {
+          "path": [
+            0,
+            2,
+            1,
+            4
+          ],
+          "logp": -199.01776123046875
+        },
+        {
+          "path": [
+            0,
+            2,
+            3,
+            1
+          ],
+          "logp": -208.6099395751953
+        },
+        {
+          "path": [
+            0,
+            2,
+            3,
+            4
+          ],
+          "logp": -171.35972595214844
+        },
+        {
+          "path": [
+            0,
+            2,
+            4,
+            1
+          ],
+          "logp": -201.13577270507812
+        },
+        {
+          "path": [
+            0,
+            2,
+            4,
+            3
+          ],
+          "logp": -174.2320098876953
+        },
+        {
+          "path": [
+            0,
+            1,
+            3,
+            4,
+            2,
+            5
+          ],
+          "logp": -270.619873046875
+        },
+        {
+          "path": [
+            0,
+            1,
+            3,
+            2,
+            4,
+            5
+          ],
+          "logp": -263.85784912109375
+        },
+        {
+          "path": [
+            0,
+            1,
+            4,
+            3,
+            2,
+            5
+          ],
+          "logp": -274.060546875
+        },
+        {
+          "path": [
+            0,
+            1,
+            4,
+            2,
+            3,
+            5
+          ],
+          "logp": -270.7118225097656
+        },
+        {
+          "path": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "logp": -262.96002197265625
+        },
+        {
+          "path": [
+            0,
+            1,
+            2,
+            4,
+            3,
+            5
+          ],
+          "logp": -263.3456115722656
+        },
+        {
+          "path": [
+            0,
+            3,
+            1,
+            4,
+            2,
+            5
+          ],
+          "logp": -279.2037353515625
+        },
+        {
+          "path": [
+            0,
+            3,
+            1,
+            2,
+            4,
+            5
+          ],
+          "logp": -275.57501220703125
+        },
+        {
+          "path": [
+            0,
+            3,
+            4,
+            1,
+            2,
+            5
+          ],
+          "logp": -281.7857666015625
+        },
+        {
+          "path": [
+            0,
+            3,
+            4,
+            2,
+            1,
+            5
+          ],
+          "logp": -286.87237548828125
+        },
+        {
+          "path": [
+            0,
+            3,
+            2,
+            1,
+            4,
+            5
+          ],
+          "logp": -280.0869140625
+        },
+        {
+          "path": [
+            0,
+            3,
+            2,
+            4,
+            1,
+            5
+          ],
+          "logp": -281.2833251953125
+        },
+        {
+          "path": [
+            0,
+            4,
+            1,
+            3,
+            2,
+            5
+          ],
+          "logp": -271.997314453125
+        },
+        {
+          "path": [
+            0,
+            4,
+            1,
+            2,
+            3,
+            5
+          ],
+          "logp": -273.04718017578125
+        },
+        {
+          "path": [
+            0,
+            4,
+            3,
+            1,
+            2,
+            5
+          ],
+          "logp": -274.36334228515625
+        },
+        {
+          "path": [
+            0,
+            4,
+            3,
+            2,
+            1,
+            5
+          ],
+          "logp": -282.25872802734375
+        },
+        {
+          "path": [
+            0,
+            4,
+            2,
+            1,
+            3,
+            5
+          ],
+          "logp": -286.3865966796875
+        },
+        {
+          "path": [
+            0,
+            4,
+            2,
+            3,
+            1,
+            5
+          ],
+          "logp": -280.6477966308594
+        },
+        {
+          "path": [
+            0,
+            2,
+            1,
+            3,
+            4,
+            5
+          ],
+          "logp": -299.4727478027344
+        },
+        {
+          "path": [
+            0,
+            2,
+            1,
+            4,
+            3,
+            5
+          ],
+          "logp": -295.6881408691406
+        },
+        {
+          "path": [
+            0,
+            2,
+            3,
+            1,
+            4,
+            5
+          ],
+          "logp": -304.03387451171875
+        },
+        {
+          "path": [
+            0,
+            2,
+            3,
+            4,
+            1,
+            5
+          ],
+          "logp": -303.196533203125
+        },
+        {
+          "path": [
+            0,
+            2,
+            4,
+            1,
+            3,
+            5
+          ],
+          "logp": -318.8618469238281
+        },
+        {
+          "path": [
+            0,
+            2,
+            4,
+            3,
+            1,
+            5
+          ],
+          "logp": -302.0478210449219
+        },
+        {
+          "path": [
+            -1,
+            1
+          ],
+          "logp": -77.3746109008789
+        },
+        {
+          "path": [
+            -1,
+            3
+          ],
+          "logp": -57.771751403808594
+        },
+        {
+          "path": [
+            -1,
+            4
+          ],
+          "logp": -64.83686065673828
+        },
+        {
+          "path": [
+            -1,
+            2
+          ],
+          "logp": -109.67973327636719
+        }
+      ]
+    },
+    {
+      "id": "room-change",
+      "location": 0,
+      "group": "qwen-direct",
+      "spans": [
+        "**When:** June 12, 10 a.m.",
+        "to 1 p.m.",
+        "**Where:** Room B, Linden Center (moved from the gym)  \n**What to Bring:** One small household item and any parts you already have  \n\nJoin us for a free repair cafe on June 12 from 10 a.m.",
+        "to 1 p.m.",
+        "at Room B, Linden Center.",
+        "Bring one small household item and any spare parts you may have."
+      ],
+      "gold": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "optimum": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "methods": [
+        {
+          "width": 1,
+          "mode": "raw",
+          "chosen": [
+            0,
+            1,
+            3,
+            4,
+            2,
+            5
+          ],
+          "n_queries": 10,
+          "prefill_tokens": 453,
+          "regret": 35.68299865722656
+        },
+        {
+          "width": 1,
+          "mode": "average",
+          "chosen": [
+            0,
+            1,
+            3,
+            4,
+            2,
+            5
+          ],
+          "n_queries": 10,
+          "prefill_tokens": 453,
+          "regret": 35.68299865722656
+        },
+        {
+          "width": 1,
+          "mode": "opening",
+          "chosen": [
+            0,
+            1,
+            4,
+            2,
+            3,
+            5
+          ],
+          "n_queries": 10,
+          "prefill_tokens": 454,
+          "regret": 10.750686645507812
+        },
+        {
+          "width": 1,
+          "mode": "neutral",
+          "chosen": [
+            0,
+            2,
+            4,
+            1,
+            3,
+            5
+          ],
+          "n_queries": 14,
+          "prefill_tokens": 659,
+          "regret": 28.2152099609375
+        },
+        {
+          "width": 2,
+          "mode": "raw",
+          "chosen": [
+            0,
+            1,
+            3,
+            4,
+            2,
+            5
+          ],
+          "n_queries": 16,
+          "prefill_tokens": 781,
+          "regret": 35.68299865722656
+        },
+        {
+          "width": 2,
+          "mode": "average",
+          "chosen": [
+            0,
+            1,
+            3,
+            4,
+            2,
+            5
+          ],
+          "n_queries": 16,
+          "prefill_tokens": 781,
+          "regret": 35.68299865722656
+        },
+        {
+          "width": 2,
+          "mode": "opening",
+          "chosen": [
+            0,
+            1,
+            4,
+            2,
+            3,
+            5
+          ],
+          "n_queries": 16,
+          "prefill_tokens": 783,
+          "regret": 10.750686645507812
+        },
+        {
+          "width": 2,
+          "mode": "neutral",
+          "chosen": [
+            0,
+            2,
+            1,
+            4,
+            3,
+            5
+          ],
+          "n_queries": 20,
+          "prefill_tokens": 1031,
+          "regret": 21.739959716796875
+        },
+        {
+          "width": 4,
+          "mode": "raw",
+          "chosen": [
+            0,
+            1,
+            3,
+            4,
+            2,
+            5
+          ],
+          "n_queries": 28,
+          "prefill_tokens": 1529,
+          "regret": 35.68299865722656
+        },
+        {
+          "width": 4,
+          "mode": "average",
+          "chosen": [
+            0,
+            2,
+            1,
+            4,
+            3,
+            5
+          ],
+          "n_queries": 28,
+          "prefill_tokens": 1615,
+          "regret": 21.739959716796875
+        },
+        {
+          "width": 4,
+          "mode": "opening",
+          "chosen": [
+            0,
+            4,
+            2,
+            1,
+            3,
+            5
+          ],
+          "n_queries": 28,
+          "prefill_tokens": 1705,
+          "regret": 21.480682373046875
+        },
+        {
+          "width": 4,
+          "mode": "neutral",
+          "chosen": [
+            0,
+            4,
+            2,
+            1,
+            3,
+            5
+          ],
+          "n_queries": 32,
+          "prefill_tokens": 1778,
+          "regret": 21.480682373046875
+        }
+      ],
+      "exhaustive_tokens": 2304,
+      "seconds_oracle": 1.3579383719988982,
+      "queries": [
+        {
+          "path": [
+            0,
+            2
+          ],
+          "logp": -161.48703002929688
+        },
+        {
+          "path": [
+            0,
+            1
+          ],
+          "logp": -5.692403793334961
+        },
+        {
+          "path": [
+            0,
+            4
+          ],
+          "logp": -35.49782180786133
+        },
+        {
+          "path": [
+            0,
+            3
+          ],
+          "logp": -5.692403793334961
+        },
+        {
+          "path": [
+            0,
+            2,
+            1
+          ],
+          "logp": -163.44659423828125
+        },
+        {
+          "path": [
+            0,
+            2,
+            4
+          ],
+          "logp": -173.68508911132812
+        },
+        {
+          "path": [
+            0,
+            2,
+            3
+          ],
+          "logp": -163.44659423828125
+        },
+        {
+          "path": [
+            0,
+            1,
+            2
+          ],
+          "logp": -165.84661865234375
+        },
+        {
+          "path": [
+            0,
+            1,
+            4
+          ],
+          "logp": -38.81112289428711
+        },
+        {
+          "path": [
+            0,
+            1,
+            3
+          ],
+          "logp": -16.858598709106445
+        },
+        {
+          "path": [
+            0,
+            4,
+            2
+          ],
+          "logp": -177.83026123046875
+        },
+        {
+          "path": [
+            0,
+            4,
+            1
+          ],
+          "logp": -51.96260070800781
+        },
+        {
+          "path": [
+            0,
+            4,
+            3
+          ],
+          "logp": -51.96260070800781
+        },
+        {
+          "path": [
+            0,
+            3,
+            2
+          ],
+          "logp": -165.84661865234375
+        },
+        {
+          "path": [
+            0,
+            3,
+            1
+          ],
+          "logp": -16.858598709106445
+        },
+        {
+          "path": [
+            0,
+            3,
+            4
+          ],
+          "logp": -38.81112289428711
+        },
+        {
+          "path": [
+            0,
+            2,
+            1,
+            4
+          ],
+          "logp": -170.5772705078125
+        },
+        {
+          "path": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "logp": -176.36175537109375
+        },
+        {
+          "path": [
+            0,
+            2,
+            4,
+            1
+          ],
+          "logp": -190.35543823242188
+        },
+        {
+          "path": [
+            0,
+            2,
+            4,
+            3
+          ],
+          "logp": -190.35543823242188
+        },
+        {
+          "path": [
+            0,
+            2,
+            3,
+            1
+          ],
+          "logp": -176.36175537109375
+        },
+        {
+          "path": [
+            0,
+            2,
+            3,
+            4
+          ],
+          "logp": -170.5772705078125
+        },
+        {
+          "path": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "logp": -181.93106079101562
+        },
+        {
+          "path": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "logp": -166.17050170898438
+        },
+        {
+          "path": [
+            0,
+            1,
+            4,
+            2
+          ],
+          "logp": -180.66151428222656
+        },
+        {
+          "path": [
+            0,
+            1,
+            4,
+            3
+          ],
+          "logp": -54.272666931152344
+        },
+        {
+          "path": [
+            0,
+            1,
+            3,
+            2
+          ],
+          "logp": -179.36404418945312
+        },
+        {
+          "path": [
+            0,
+            1,
+            3,
+            4
+          ],
+          "logp": -51.261024475097656
+        },
+        {
+          "path": [
+            0,
+            4,
+            2,
+            1
+          ],
+          "logp": -179.68252563476562
+        },
+        {
+          "path": [
+            0,
+            4,
+            2,
+            3
+          ],
+          "logp": -179.68252563476562
+        },
+        {
+          "path": [
+            0,
+            4,
+            1,
+            2
+          ],
+          "logp": -196.7909698486328
+        },
+        {
+          "path": [
+            0,
+            4,
+            1,
+            3
+          ],
+          "logp": -61.524749755859375
+        },
+        {
+          "path": [
+            0,
+            4,
+            3,
+            2
+          ],
+          "logp": -196.7909698486328
+        },
+        {
+          "path": [
+            0,
+            4,
+            3,
+            1
+          ],
+          "logp": -61.524749755859375
+        },
+        {
+          "path": [
+            0,
+            3,
+            2,
+            1
+          ],
+          "logp": -166.17050170898438
+        },
+        {
+          "path": [
+            0,
+            3,
+            2,
+            4
+          ],
+          "logp": -181.93106079101562
+        },
+        {
+          "path": [
+            0,
+            3,
+            1,
+            2
+          ],
+          "logp": -179.36404418945312
+        },
+        {
+          "path": [
+            0,
+            3,
+            1,
+            4
+          ],
+          "logp": -51.261024475097656
+        },
+        {
+          "path": [
+            0,
+            3,
+            4,
+            2
+          ],
+          "logp": -180.66151428222656
+        },
+        {
+          "path": [
+            0,
+            3,
+            4,
+            1
+          ],
+          "logp": -54.272666931152344
+        },
+        {
+          "path": [
+            0,
+            2,
+            1,
+            4,
+            3,
+            5
+          ],
+          "logp": -211.82876586914062
+        },
+        {
+          "path": [
+            0,
+            2,
+            1,
+            3,
+            4,
+            5
+          ],
+          "logp": -201.0164031982422
+        },
+        {
+          "path": [
+            0,
+            2,
+            4,
+            1,
+            3,
+            5
+          ],
+          "logp": -218.30401611328125
+        },
+        {
+          "path": [
+            0,
+            2,
+            4,
+            3,
+            1,
+            5
+          ],
+          "logp": -218.30401611328125
+        },
+        {
+          "path": [
+            0,
+            2,
+            3,
+            1,
+            4,
+            5
+          ],
+          "logp": -201.0164031982422
+        },
+        {
+          "path": [
+            0,
+            2,
+            3,
+            4,
+            1,
+            5
+          ],
+          "logp": -211.82876586914062
+        },
+        {
+          "path": [
+            0,
+            1,
+            2,
+            4,
+            3,
+            5
+          ],
+          "logp": -213.7478485107422
+        },
+        {
+          "path": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "logp": -190.08880615234375
+        },
+        {
+          "path": [
+            0,
+            1,
+            4,
+            2,
+            3,
+            5
+          ],
+          "logp": -200.83949279785156
+        },
+        {
+          "path": [
+            0,
+            1,
+            4,
+            3,
+            2,
+            5
+          ],
+          "logp": -230.47813415527344
+        },
+        {
+          "path": [
+            0,
+            1,
+            3,
+            2,
+            4,
+            5
+          ],
+          "logp": -212.54986572265625
+        },
+        {
+          "path": [
+            0,
+            1,
+            3,
+            4,
+            2,
+            5
+          ],
+          "logp": -225.7718048095703
+        },
+        {
+          "path": [
+            0,
+            4,
+            2,
+            1,
+            3,
+            5
+          ],
+          "logp": -211.56948852539062
+        },
+        {
+          "path": [
+            0,
+            4,
+            2,
+            3,
+            1,
+            5
+          ],
+          "logp": -211.56948852539062
+        },
+        {
+          "path": [
+            0,
+            4,
+            1,
+            2,
+            3,
+            5
+          ],
+          "logp": -216.75836181640625
+        },
+        {
+          "path": [
+            0,
+            4,
+            1,
+            3,
+            2,
+            5
+          ],
+          "logp": -234.8966827392578
+        },
+        {
+          "path": [
+            0,
+            4,
+            3,
+            2,
+            1,
+            5
+          ],
+          "logp": -216.75836181640625
+        },
+        {
+          "path": [
+            0,
+            4,
+            3,
+            1,
+            2,
+            5
+          ],
+          "logp": -234.8966827392578
+        },
+        {
+          "path": [
+            0,
+            3,
+            2,
+            1,
+            4,
+            5
+          ],
+          "logp": -190.08880615234375
+        },
+        {
+          "path": [
+            0,
+            3,
+            2,
+            4,
+            1,
+            5
+          ],
+          "logp": -213.7478485107422
+        },
+        {
+          "path": [
+            0,
+            3,
+            1,
+            2,
+            4,
+            5
+          ],
+          "logp": -212.54986572265625
+        },
+        {
+          "path": [
+            0,
+            3,
+            1,
+            4,
+            2,
+            5
+          ],
+          "logp": -225.7718048095703
+        },
+        {
+          "path": [
+            0,
+            3,
+            4,
+            2,
+            1,
+            5
+          ],
+          "logp": -200.83949279785156
+        },
+        {
+          "path": [
+            0,
+            3,
+            4,
+            1,
+            2,
+            5
+          ],
+          "logp": -230.47813415527344
+        },
+        {
+          "path": [
+            -1,
+            2
+          ],
+          "logp": -221.37313842773438
+        },
+        {
+          "path": [
+            -1,
+            1
+          ],
+          "logp": -35.674293518066406
+        },
+        {
+          "path": [
+            -1,
+            4
+          ],
+          "logp": -59.058753967285156
+        },
+        {
+          "path": [
+            -1,
+            3
+          ],
+          "logp": -35.674293518066406
+        }
+      ]
+    }
+  ]
+}
