@@ -130,6 +130,37 @@ advance. The next replay moves the identical target text before the assignment, 
 masks it from the model entirely as a separate intervention.
 [Projected claims, sources, timings and complete replacements](../benchmarks/results/local-writing-v1/source-projection.json)
 
+## Boolean event search
+
+The event planner proposes at most six positive propositions, fixed facts from the opening,
+impossible conjunctions, and sufficient routes to the requested ending. The solver
+enumerates legal completions of the unknown facts. It searches partial assignments by size
+and keeps a smallest one only if it allows an accepting completion and no rejecting
+completion. With (u) unknown facts it checks at most (2^u) complete worlds and (3^u)
+partial assignments. Bitsets hold compatible worlds. The solver can enforce the inferred
+specification. Its conclusions depend on whether those propositions and routes describe
+the actual prose problem.
+
+On six requests across the carbon-copy, permit, and watering cases, one generated model
+failed validation and two valid models offered no new sufficient assignment. Two of the
+three remaining models treated a restatement of the requested ending as an event.
+Only the learned permit-retention passage supplied a sufficient cause, a form signed
+and received by noon. It repeated the ending and invented a processing failure.
+A direct-only reading found no sufficient middle on these six draws. The prepared
+oracle models supplied a sufficient permit cause in both directions, and only the
+new-fee passage was ready to insert. In the carbon-copy case the writer reversed
+the sheets despite a prepared valid configuration. In the watering case it replaced
+a subsurface quantity comparison with a visual impression of damp soil. The prepared
+model measures realization capacity with supplied causes.
+
+The five valid planner calls took 13.1–26.3 seconds, before prose realization. The
+directs took 1.9–3.5 seconds. The batch ran with a hot GPU, so these wall times
+describe this run. The planning failure's attempted latency was omitted from the
+archived metrics. This branch gives an executable sufficiency test for a supplied
+state. It did not justify deploying learned search for general prose.
+[Executable solver](../benchmarks/research/bridge/state_search.py),
+[Specifications, cost, and generated passages](../benchmarks/results/local-writing-v1/state-search.jsonl)
+
 ## Reproduce and resume
 
 Serve the pinned model and tokenizer using the [local setup](model-setup.md#local-long-context-on-8-gib).
