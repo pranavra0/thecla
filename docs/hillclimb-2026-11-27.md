@@ -90,6 +90,9 @@ establish reasoning, continuity, or factual fidelity.
 | [10. Qwen3.5 direct chat](../configs/research/hillclimb/qwen35-direct.toml) | A newer 9B chat model improves source use and prose at the same one-call ceiling. | 2/6 | 486 | The radio output restores the open walk and omits the invented duration. Four drafts overshot their ceilings. The science example gives the tray and bucket the same water volume, then explains the result by differing volumes. |
 | [11. Qwen3.5 bounded planning](../configs/research/hillclimb/qwen35-planning.toml) | A 512-token planning allowance improves explicit constraints and source reasoning on the same checkpoint. | 1/2 | 1,549 | The radio draft adds unsupported weather intensity and safety claims. The station draft reached the 2,300-token ceiling after printing the exact opening six times along with revisions and a checklist. |
 | [12. Llama 3.1 direct chat](../configs/research/hillclimb/llama-direct.toml) | A different 8B chat family produces stronger finished pieces with the same one-call budget. | 5/6 | 380 | The notice keeps the walk open, the letter ties the delivery to a practical choice, and the station announcement is indirect. The science draft invents a difference in air temperature. |
+| [13. Source-aware assembly](../configs/research/hillclimb/qwen-source-revision.toml) | A specific editorial instruction corrects claims carried through generic layout repair. | 1/4 | 690 | The science error survived. The radio draft again said cleanup runs all day. The project update shortened from 56 to 52 words, and the letter was unchanged. |
+| [14. Develop the material](../configs/research/hillclimb/develop-material.toml) | Specific consequences give the model a way to reach the requested length with substance. | 5/6 | 432 | The letter gives the parcel a map and ends on a concrete departure. The radio notice adds a storm and safety claims, and the science explanation still confuses loss rate with cooling speed. |
+| [15. Contrasting endings](../configs/research/hillclimb/contrastive-example.toml) | An unrelated worked contrast transfers the distinction between completing an action and explaining its meaning. | 1/3 | 312 | The station avoids quoting speech, then interprets the passenger's feelings. The parcel contains a photograph of the existing blue cup, but the letter is short and generalizes about time. |
 
 The planning screen stopped after two completed failures. An earlier two-draft attempt
 ran with the router's global reasoning setting overriding the alias. It was archived
@@ -98,7 +101,7 @@ locally and excluded from the planning observations. The corrected model alias u
 draft took 32 seconds to show the first text and 165 seconds end to end on the
 thermally limited host.
 
-## Conditional candidate selection
+## 16. Conditional candidate selection
 
 A retrospective diagnostic re-ran selection on the saved round A drafts. The selector
 used only a word range explicitly stated in the user request and the draft's measured
@@ -126,6 +129,7 @@ brief. Passing a semantic check and winning a prose comparison are distinct judg
 | Gemma 3 4B IT, legacy | 16/16 | 6/16 | 13/20 | 1/36 |
 | Gemma 3 4B IT, literal evidence | 0/16 | — | — | — |
 | Llama 3.1 8B Instruct, numbered passages | 9/16 | 8/9 | 2/12 | 1/16 |
+| Gemma 3 4B IT, schema-bounded passages | 16/16 | 9/16 | 6/20 | 9/36 |
 
 The legacy reviewer changed its decision on one of eight mirrored pairs. Its larger problem
 was that it routinely passed incorrect content in both orders. The literal mode discarded
@@ -133,7 +137,42 @@ all 16 reviews because the cited source text could not be located in the brief. 
 evidence in code. It retains the excerpt and reasoning so a reader can spot a passage
 that is present but irrelevant. Llama produced more useful judgments, but seven reviews
 failed because a passage reference pointed outside its document. Its accuracy on accepted
-reviews is conditional on that coverage.
+reviews is conditional on that coverage. Constraining Gemma's citations recovered full
+coverage and halved false passes on this calibration set. It also rejected nine correct
+judgments and disagreed on four of eight mirrored pairs. Each protocol exposed a
+different weakness. The scores support inspecting evidence and routing decisions to a
+reader when the reviewer is unreliable.
+
+## Public extension comparison
+
+Llama 3.1 advanced after its five mechanical passes in six screen cases and the concrete
+payoff in the lighthouse letter. Its sewing box and blue linen give the keeper a practical
+decision about what to mend. The direct Qwen draft sends the cup away with a generalized
+line about the sea. Both are available in the [archive](../benchmarks/results/hillclimb-2026-11-27.json).
+
+The extension used the eight new public briefs at seed 41. Codex read one randomized
+orientation per case and wrote an excerpt-grounded preference and criterion judgments
+before reading the profile key. Codex also ran the investigation, so this is a blinded
+development reading rather than an independent human panel.
+
+| Measure | Qwen3-8B direct | Llama 3.1 direct |
+| --- | ---: | ---: |
+| Mechanical passes | 3/8 | 6/8 |
+| Blind prose preferences | 6/8 | 2/8 |
+| Adherence criteria passed | 3/9 | 3/9 |
+| Factual criteria passed | 2/5 | 0/5 |
+| Fidelity criteria passed | 3/4 | 1/4 |
+| Mean input and output tokens | 336 | 365 |
+| Mean wall time, including the initial model load | 9.21 s | 10.54 s |
+
+Llama's copyedit repairs “their cache are different” to “their caches are different.”
+Its field note uses an effective compressed voice but is half the requested minimum.
+Its neighbor note invents a phone number and its French notice turns “no new registration
+needed” into “we will not accept any new registration.” The Qwen runbook invents an
+escalation condition for multiple quarantines. Llama assigns the operator a manual
+quarantine action that the notes say is automatic. The higher mechanical pass count
+did not establish a general writing improvement. Qwen3-8B direct chat remains the
+general development incumbent.
 
 ## Independent detector audit
 
@@ -147,6 +186,11 @@ Direct chat, lower temperature, and the midpoint prompt each had five flagged dr
 of six. Their mechanical pass rates and factual errors differed. This is a small matched
 example of why a detector score cannot substitute for prose review or establish authorship.
 The run retains the AI label and the checkpoint provenance regardless of classification.
+
+In the matched extension the same checkpoint flagged six of eight Qwen drafts and
+three of eight Llama drafts. All 16 were eligible and had recorded AI provenance. The
+profile with fewer flags lost six of eight prose comparisons in the blinded reading.
+Across the two audit groups, EditLens missed 13 of 50 eligible AI drafts.
 
 Commercial Pangram 4.1 is a different model with a different document protocol. There
 was no commercial credential or submission in this run, so the commercial detector has
@@ -188,8 +232,26 @@ asyncio.run(run(screen, [baseline, *(load_config(folder / f"{name}.toml") for na
 PY
 ```
 
-Run later screen profiles in separate invocations with a five-second pause. Use a fresh
+Run later screen profiles in separate invocations with a five-second pause.
+The archive records the three-case contrast screen and the four-case source-revision screen. Use a fresh
 path for each profile. The benchmark writes each trial to `results.jsonl` as it finishes.
 The local run directories under `benchmark-runs/hillclimb/` retain failed drafts,
 partial checkpoints, review inputs, and serving conditions. The comparison archive
 records finished cohorts.
+
+## Remote checkpoint queue
+
+The next registered screens expand compute beyond the 8 GiB local GPU. Qwen3-14B-Base
+is paired with the same Qwen3-8B instruct incumbent on a private Kaggle dual-T4 notebook.
+OLMo-2-0325-32B and Olmo-3-1125-32B have immutable-revision direct-completion profiles
+and matched proposals for Modal or another OpenAI-compatible endpoint. A free hosted
+Gemma 4 31B Instruct profile provides an additional writing candidate and independent
+development judge. Each comparison retains the same brief, seed, 2,300-token cap, and
+sampling settings; the models' base/instruct status and quantization remain explicit.
+
+These remote trials are prepared but not run. No Kaggle/Modal credentials or OpenRouter
+API key are configured in this workspace, and no paid compute or inference credits have
+been used. See the [remote inference runbook](remote-inference.md) for account setup,
+quotas, the Kaggle notebook, Modal's explicit billing guard, and the next commands. The
+current Qwen3-8B direct profile remains the incumbent until matched drafts receive blind
+review and a survivor passes the human-reviewed holdout.

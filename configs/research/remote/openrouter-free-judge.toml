@@ -1,0 +1,15 @@
+json_mode = true
+
+[provider]
+mode = "chat"
+base_url = "https://openrouter.ai/api/v1"
+api_key_env = "OPENROUTER_API_KEY"
+model = "google/gemma-4-31b-it:free"
+revision = "2026-04-02 free variant; served by Google AI Studio"
+input_usd_per_million = 0
+output_usd_per_million = 0
+stream_usage = true
+
+[sampling]
+max_tokens = 1100
+temperature = 0

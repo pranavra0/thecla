@@ -16,6 +16,9 @@ The default deployment serves a chat-capable model on port 8080 with the alias `
 
 Set `provider.base_url`, `provider.model`, and optionally `provider.revision` and `provider.api_key_env`. The revision records which checkpoint you served. Set the environment variable named by `api_key_env` for authenticated endpoints. The completion adapter POSTs to `/v1/completions` relative to the host when the base URL ends in `/v1`. [vLLM completion server documentation](https://docs.vllm.ai/en/latest/serving/online_serving/openai_compatible_server/)
 
+For free and low-cost hosted execution recipes, immutable large-checkpoint profiles, and
+the Kaggle dual-T4 experiment notebook, see [remote inference](remote-inference.md).
+
 For an instruction-tuned chat baseline, use `provider.mode = "chat"`, a single-call stage list, and `prompt.template = "$brief"`. That adapter uses the OpenAI chat schema. Set `provider.stream_usage = false` for endpoints that reject a streaming usage request. The shipped profiles set a seed. Omit `seed` from a profile to use provider defaults.
 
 ## Prompt templates

@@ -78,6 +78,8 @@ def verify(directory: Path, expected: dict[str, str]) -> None:
 def source_files() -> dict[str, str]:
     paths = sorted((ROOT / "thecla").rglob("*.py"))
     paths += [ROOT / "pyproject.toml", ROOT / "uv.lock"]
+    paths += sorted((ROOT / "remote").glob("*.py"))
+    paths += sorted((ROOT / "remote").glob("*.ipynb"))
     return {str(path.relative_to(ROOT)): digest(path) for path in paths}
 
 
@@ -229,15 +231,24 @@ def preregister(
             "pause_s": pause_s,
             "python": platform.python_version(),
             "platform": platform.platform(),
-            "git_head": subprocess.check_output(
-                ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True
-            ).strip(),
+            "git_head": git_head(),
             "development": parent_record,
         },
     )
     put_json(
         out / "preregistered.json", artifacts(out, ("plan.json", "suite.toml", "dataset.json"))
     )
+
+
+def git_head() -> str | None:
+    try:
+        return subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True, stderr=subprocess.DEVNULL
+        ).strip()
+    except (OSError, subprocess.CalledProcessError):
+        # Private Kaggle input datasets may contain a source snapshot without .git.
+        # Source fingerprints in the plan still identify the executable files.
+        return None
 
 
 async def generate(directory: Path) -> None:

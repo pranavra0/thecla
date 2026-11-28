@@ -1,0 +1,4 @@
+title = "OLMo 2 32B base against Qwen3 8B instruct"
+hypothesis = "The OLMo 2 32B base checkpoint improves prose preference, generality, instruction adherence, and factual fidelity over the current direct-chat incumbent at the same briefs, seeds, output limit, and temperature, while remaining within the registered latency and cost limits."
+baseline = "configs/research/qwen-direct.toml"
+candidate = "configs/research/remote/olmo2-32b-base.toml"

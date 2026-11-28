@@ -1,0 +1,16 @@
+name = "olmo3-32b-base"
+stages = ["compile", "generate", "assemble"]
+
+[provider]
+mode = "completion"
+model = "allenai/Olmo-3-1125-32B"
+revision = "c2b61dae89a1ad10e4ad5653d0e46b590902607b"
+base_url = "http://127.0.0.1:8000/v1"
+
+[prompt]
+template = "$brief"
+
+[sampling]
+max_tokens = 2300
+temperature = 0.8
+top_p = 0.95
