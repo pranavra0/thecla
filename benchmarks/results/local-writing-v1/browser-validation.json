@@ -1,0 +1,5 @@
+{
+  "oversize": "The generate prompt needs 54,061 tokens. The model context window allows 40,716 input tokens with this output budget. Shorten the source, use selected excerpts, or lower the output limit.",
+  "ambiguous": "The excerpt must occur exactly once in the source. Use a unique passage.",
+  "source_retained": true
+}

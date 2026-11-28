@@ -1,0 +1,16 @@
+{
+  "submitted_sha256": "fc40f11c70b8602203302a70c2e03e4339bafd6eef7e80c4bdd3453de191b75a",
+  "words": 1193,
+  "authorship": "Qwen3-8B Instruct Q4_K_M",
+  "scope": "public development pilot, full synthetic fiction draft",
+  "url": "https://www.pangram.com/dashboard?pendingCheck=true&pendingType=text",
+  "surface": [
+    "Connection problem — retrying…"
+  ],
+  "responses": [
+    {
+      "path": "/",
+      "status": 200
+    }
+  ]
+}
