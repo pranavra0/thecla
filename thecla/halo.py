@@ -463,7 +463,9 @@ async def run(
     samples: dict[int, str] = {}
     copy_from_brief = request.copy_from_brief
     if copy_from_brief is None:
-        copy_from_brief = request.strategy != "registry"
+        copy_from_brief = request.strategy != "registry" and not (
+            request.strategy == "paper" and request.task_profile == "creative"
+        )
     request = request.model_copy(update={"copy_from_brief": copy_from_brief})
     user_sources = {0: request.brief} if copy_from_brief else {}
     if request.context:

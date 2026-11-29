@@ -433,8 +433,10 @@ async def test_staged_prefix_uses_prior_prose_and_invalid_revision_keeps_source(
                         {"objective": "End", "anchor": "Back on the ferry, Nessa"},
                     ],
                 },
-                {"text": "<copy span=g0.p0s0/>"},
-                {"text": "Nessa tightened the latch."},
+                {"parts": [{"text": None, "span": "g0.p0s0", "through": None}]},
+                {"parts": [
+                    {"text": "Nessa tightened the latch.", "span": None, "through": None},
+                ]},
                 {"text": "<copy span=g53.p0s0/>"},
                 {"text": "<copy span=g53.p0s0/>"},
             ])
