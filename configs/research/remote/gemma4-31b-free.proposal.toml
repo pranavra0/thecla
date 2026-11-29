@@ -1,4 +1,0 @@
-title = "Gemma 4 31B free hosted endpoint against Qwen3 8B instruct"
-hypothesis = "Gemma 4 31B Instruct improves blind prose preference, instruction adherence, and factual fidelity over the local Qwen3-8B direct incumbent on the eight-case public extension at matched briefs, seed, and generation settings, with no token charge."
-baseline = "configs/research/qwen-direct.toml"
-candidate = "configs/research/remote/gemma4-31b-free.toml"

@@ -1,1 +1,0 @@
-{"detector": "pangram/editlens_roberta-large", "version": "f93e1ace74528cfb48f337ab2fe946fb71a728cb+document-v1", "min_words": 50, "rule": "Lowercase and normalize whitespace, then score disjoint windows of up to 512 tokens including special tokens. Average normalized expected EditLens buckets, weighting by content tokens. Flag at a fixed benchmark threshold of 0.5."}

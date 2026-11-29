@@ -1,4 +1,0 @@
-title = "Editorial system message"
-hypothesis = "A single editorial system message improves prose preference and source fidelity over direct chat at the same decode budget."
-baseline = "configs/research/qwen-direct.toml"
-candidate = "configs/research/qwen-editorial.toml"

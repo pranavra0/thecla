@@ -1,4 +1,0 @@
-title = "Qwen3 14B base on dual T4 against the Qwen3 8B incumbent"
-hypothesis = "At matched quantization, briefs, seeds, output ceiling, and sampling, Qwen3-14B-Base improves blind prose preference, generality, instruction adherence, and factual fidelity over the Qwen3-8B instruct incumbent, while meeting registered latency and cost limits."
-baseline = "configs/research/remote/qwen3-8b-instruct-kaggle.toml"
-candidate = "configs/research/remote/qwen3-14b-base-kaggle.toml"
