@@ -6,6 +6,7 @@ import asyncio
 import json
 import re
 from collections.abc import AsyncGenerator
+from itertools import pairwise
 
 import tiktoken
 from pydantic import BaseModel, ConfigDict
@@ -186,6 +187,18 @@ def _sample_prefix(
     return notes + (f"{history}\n\n" if history else "") + anchor
 
 
+def _source_join_issue(segments: list[Segment]) -> str | None:
+    for left, right in pairwise(segments):
+        if left.kind == right.kind == "frontier":
+            continue
+        if left.text.endswith(" ") and right.text.startswith(" "):
+            return "Two spaces meet at a source boundary. Remove one adjoining literal space."
+        if left.text.endswith(".") and not left.text.endswith(".."):
+            if right.text.startswith(".") and not right.text.startswith(".."):
+                return "Two periods meet at a source boundary. Keep one period or use an ellipsis."
+    return None
+
+
 def _retain_copied_spans(
     previous_text: str, previous: list[Segment], revised_text: str, revised: list[Segment]
 ) -> tuple[list[Segment], int]:
@@ -303,6 +316,9 @@ async def run_staged(
         text, segments = _materialize(markup, sources, user_sources, registry)
         if _duplicated_join(segments):
             raise _InvalidPointers("The draft repeats a word at a source boundary.")
+        join_issue = _source_join_issue(segments)
+        if join_issue:
+            raise _InvalidPointers(join_issue)
         return text, segments
 
     async def draft(

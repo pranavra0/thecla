@@ -518,3 +518,13 @@ async def test_registry_rejects_offsets_that_leave_word_fragments_in_bullets() -
     assert "cut a word" in frontier.prompts[1]
     assert events[-1].model_dump()["text"] == f"- {source}"
     assert not base.calls
+
+
+def test_staged_join_rejects_duplicate_spaces_and_periods_at_copy_boundaries() -> None:
+    from thecla.staged import _source_join_issue
+
+    sample = " takes space."
+    copied = CopySegment(kind="base", text=sample, source_id=0, start=0, end=len(sample))
+    assert _source_join_issue([FrontierSegment(kind="frontier", text="An index "), copied])
+    assert _source_join_issue([copied, FrontierSegment(kind="frontier", text=".")])
+    assert _source_join_issue([copied, FrontierSegment(kind="frontier", text="..")]) is None
