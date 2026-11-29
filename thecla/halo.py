@@ -14,7 +14,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 from thecla.provenance import Provenance, measure
 from thecla.spans import SpanRegistry
 
-type Strategy = Literal["legacy", "paper", "registry", "planned", "staged"]
+type Strategy = Literal["legacy", "paper", "registry", "planned", "staged", "selective"]
 
 
 class RunRequest(BaseModel):
@@ -452,7 +452,7 @@ async def run(
     *, trace: Trace | None = None,
 ) -> AsyncGenerator[RunEvent, None]:
     """Run a bounded, stateless-frontier HALO sampling and assembly session."""
-    if request.strategy in ("planned", "staged"):
+    if request.strategy in ("planned", "staged", "selective"):
         from thecla.staged import run_staged
 
         async with aclosing(run_staged(request, base, frontier, trace=trace)) as events:

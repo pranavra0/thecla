@@ -93,7 +93,9 @@ def _key(task: dict[str, Any], strategy: str, config: dict[str, Any]) -> str:
     return hashlib.sha256(content.encode()).hexdigest()
 
 
-STRATEGIES = ("frontier", "base", "legacy", "paper", "registry", "planned", "staged")
+STRATEGIES = (
+    "frontier", "base", "legacy", "paper", "registry", "planned", "staged", "selective",
+)
 OUTPUT_SCHEMA: dict[str, object] = {
     "type": "object",
     "additionalProperties": False,
@@ -235,9 +237,13 @@ async def _generate(
         text = json.loads(raw)["text"]
     elif strategy == "base":
         source = f"\nSource material: {context}" if context else ""
-        prompt = BASE_EXAMPLES + f"Brief: {brief}{source}\nDraft:"
+        prompt = (
+            BASE_EXAMPLES + f"Brief: {brief}{source}\nDraft:"
+            if args.base_only_template == "few-shot" else f"{brief}{source}\n"
+        )
         (completion,) = await base.sample(
-            prompt, n=1, temperature=1.05, max_tokens=min(args.base_token_budget, 400)
+            prompt, n=1, temperature=1.05,
+            max_tokens=min(args.base_token_budget, args.base_only_max_tokens),
         )
         draft, stop, _ = completion.partition("\nBrief:")
         if stop:
@@ -302,6 +308,8 @@ def _configuration(args: argparse.Namespace, settings: Settings) -> dict[str, An
         "full_trace": args.full_trace or Path(args.tasks).resolve() == DEFAULT_CORPUS.resolve(),
         "seed": args.seed,
         "top_p": args.top_p,
+        "base_only_template": args.base_only_template,
+        "base_only_max_tokens": args.base_only_max_tokens,
         "sample_budget": args.sample_budget,
         "frontier_token_budget": args.frontier_token_budget,
         "base_token_budget": args.base_token_budget,
@@ -585,12 +593,16 @@ def main() -> None:
     parser.add_argument("--top-p", type=float, default=0.95)
     parser.add_argument("--sample-budget", type=int, default=12)
     parser.add_argument("--frontier-token-budget", type=int, default=12000)
+    parser.add_argument("--base-only-template", choices=("few-shot", "instruction"),
+                        default="few-shot")
+    parser.add_argument("--base-only-max-tokens", type=int, default=400)
     parser.add_argument("--base-token-budget", type=int, default=4800)
     parser.add_argument("--copy-target", type=float)
     args = parser.parse_args()
     if (
         not 0 < args.top_p <= 1 or not 1 <= args.sample_budget <= 30
         or not 1 <= args.base_token_budget <= 129_600
+        or not 1 <= args.base_only_max_tokens <= 1600
         or not 1024 <= args.frontier_token_budget <= 128_000 or args.timeout <= 0
         or (args.copy_target is not None and not 0 <= args.copy_target <= 1)
     ):

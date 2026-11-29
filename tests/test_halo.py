@@ -4,7 +4,15 @@ import json
 
 import pytest
 
-from thecla.halo import CopySegment, FrontierSegment, HaloError, RunRequest, _copy_counts, run
+from thecla.halo import (
+    CopySegment,
+    FrontierSegment,
+    HaloError,
+    RunRequest,
+    Segment,
+    _copy_counts,
+    run,
+)
 
 
 class FakeBase:
@@ -433,10 +441,16 @@ async def test_staged_prefix_uses_prior_prose_and_invalid_revision_keeps_source(
                         {"objective": "End", "anchor": "Back on the ferry, Nessa"},
                     ],
                 },
-                {"parts": [{"text": None, "span": "g0.p0s0", "through": None}]},
-                {"parts": [
-                    {"text": "Nessa tightened the latch.", "span": None, "through": None},
-                ]},
+                {
+                    "parts": [{"text": None, "span": "g0.p0s0", "through": None}],
+                    "omission_reason": None,
+                },
+                {
+                    "parts": [
+                        {"text": "Nessa tightened the latch.", "span": None, "through": None},
+                    ],
+                    "omission_reason": None,
+                },
                 {"text": "<copy span=g53.p0s0/>"},
                 {"text": "<copy span=g53.p0s0/>"},
             ])
@@ -458,3 +472,20 @@ async def test_staged_prefix_uses_prior_prose_and_invalid_revision_keeps_source(
     assert result["text"] == "Nessa touched the rail.\n\nNessa tightened the latch."
     assert result["segments"][0]["kind"] == "base"
     assert result["base_tokens_reserved"] == 100
+
+
+def test_revision_retains_lineage_for_unchanged_unique_source_passages() -> None:
+    from thecla.staged import _retain_copied_spans
+
+    line = "the dog ran up the steps to him."
+    selected = CopySegment(kind="base", text=line, source_id=4, start=1, end=len(line) + 1)
+    before = [FrontierSegment(kind="frontier", text="When the door opened,"), selected]
+    revised = f"When the door opened, {line}"
+    after: list[Segment] = [FrontierSegment(kind="frontier", text=revised)]
+
+    segments, retained = _retain_copied_spans(
+        "".join(s.text for s in before), before, revised, after
+    )
+    assert retained == 1
+    assert segments[-1] is selected
+    assert "".join(segment.text for segment in segments) == revised
