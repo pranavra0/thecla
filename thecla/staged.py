@@ -93,9 +93,41 @@ class PassageChoice(BaseModel):
     reason: str
 
 
+class Edit(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+
+    before: str
+    after: str
+    reason: str
+
+
+class Revision(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+
+    edits: list[Edit]
+
+    def apply(self, markup: str) -> str:
+        replacements = []
+        for edit in self.edits:
+            if not edit.before or markup.count(edit.before) != 1:
+                raise ValueError("Each edit must match exactly one passage in the original markup.")
+            start = markup.index(edit.before)
+            replacements.append((start, start + len(edit.before), edit.after))
+
+        parts = []
+        cursor = 0
+        for start, end, replacement in sorted(replacements):
+            if start < cursor:
+                raise ValueError("Revision edits must be disjoint.")
+            parts.extend((markup[cursor:start], replacement))
+            cursor = end
+        return "".join((*parts, markup[cursor:]))
+
+
 _DRAFT_SCHEMA = Draft.model_json_schema()
 _UNIT_SCHEMA = UnitDraft.model_json_schema()
 _CHOICE_SCHEMA = PassageChoice.model_json_schema()
+_REVISION_SCHEMA = Revision.model_json_schema()
 _SPAN_ID = re.compile(r"[gu][0-9]+\.(?:all|p[0-9]+(?:s[0-9]+)?)")
 # A byte ceiling also bounds Qwen's byte-level BPE tokenization. Reserve the
 # remaining service context for the continuation, tokenizer specials and margin.
@@ -432,29 +464,46 @@ async def run_staged(
     )
     paragraph_count = len(re.split(r"\n\s*\n", text.strip()))
     word_count = len(text.split())
+    review_prompt = (
+        f"{common}\nPlan: {plan_text}\n"
+        "Review the complete draft against the brief. Fix concrete problems with "
+        "accuracy, specificity, repetition, joins, format, and ending. Check specific "
+        "claims, especially named examples, quotations, figures and cause-and-effect. "
+        "Remove unsupported attributions and mark invented examples as hypothetical. "
+        "Preserve good wording and exact source pointers that still fit.\n"
+        f"Current draft has {word_count} whitespace-delimited words and "
+        f"{paragraph_count} blank-line-separated paragraphs.\n"
+        f"Current markup: {json.dumps(markup, ensure_ascii=False)}\n"
+        f"Rendered text: {json.dumps(text, ensure_ascii=False)}"
+    )
+    used_samples = {
+        segment.source_id: samples[segment.source_id]
+        for segment in segments
+        if isinstance(segment, CopySegment) and segment.kind == "base"
+    }
     try:
-        revision, revised_text = await draft(
-            "revision",
-            f"{common}\nPlan: {plan_text}\n"
-            "Review the complete draft against the brief. Fix concrete problems with "
-            "accuracy, specificity, repetition, joins, format, and ending. Check specific "
-            "claims, especially named examples, quotations, figures and cause-and-effect. "
-            "Remove unsupported attributions and mark invented examples as hypothetical. "
-            "Preserve good "
-            "wording and exact source pointers that still fit. Return the whole finished "
-            "document. If the draft works, return its markup verbatim.\n"
-            f"Current draft has {word_count} whitespace-delimited words and "
-            f"{paragraph_count} blank-line-separated paragraphs.\n"
-            f"Current markup: {json.dumps(markup, ensure_ascii=False)}\n"
-            f"Rendered text: {json.dumps(text, ensure_ascii=False)}",
-            {
-                segment.source_id: samples[segment.source_id]
-                for segment in segments
-                if isinstance(segment, CopySegment) and segment.kind == "base"
-            },
-        )
-        if revised_text != text:
-            final_text, final_segments = resolve(revision, samples)
+        if request.strategy == "selective":
+            raw = await decide(
+                "revision",
+                review_prompt
+                + "\nPropose specific edits to the decoded current markup. Use an empty "
+                "list if there are no concrete problems. Each before string must be an exact "
+                "unique substring, with a replacement and a reason. Keep edits disjoint. "
+                "Edit only the smallest passage needed for each fix. Leave a valid source "
+                "pointer in place when fixing its surrounding punctuation or spaces.",
+                _REVISION_SCHEMA,
+            )
+            proposed = Revision.model_validate_json(raw)
+            revision = proposed.apply(markup)
+        else:
+            revision, _ = await draft(
+                "revision",
+                review_prompt
+                + "\nReturn the whole finished document. If it works, return its markup verbatim.",
+                used_samples,
+            )
+        final_text, final_segments = resolve(revision, used_samples)
+        if final_text != text:
             segments, retained = _retain_copied_spans(text, segments, final_text, final_segments)
             text = final_text
             if retained and trace:

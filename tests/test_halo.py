@@ -489,3 +489,13 @@ def test_revision_retains_lineage_for_unchanged_unique_source_passages() -> None
     assert retained == 1
     assert segments[-1] is selected
     assert "".join(segment.text for segment in segments) == revised
+
+
+def test_selective_revision_patches_exact_markup_and_rejects_ambiguous_edits() -> None:
+    from thecla.staged import Edit, Revision
+
+    before = "opened the door,<copy span=g0.p0s0/>"
+    fixed = Revision(edits=[Edit(before=",<copy", after=", <copy", reason="Spacing")])
+    assert fixed.apply(before) == "opened the door, <copy span=g0.p0s0/>"
+    with pytest.raises(ValueError, match="match exactly one"):
+        fixed.apply(f"{before} and {before}")
