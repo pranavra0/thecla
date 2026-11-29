@@ -188,7 +188,10 @@ class CodexProvider:
                 "-c",
                 'approval_policy="never"',
                 "-c",
-                'sandbox_mode="read-only"',
+                'default_permissions="thecla"',
+                "-c",
+                'permissions={thecla={filesystem={":workspace_roots"={"."="read"}},'
+                'network={enabled=false}}}',
                 "--disable",
                 "shell_tool",
                 "--disable",
@@ -210,7 +213,10 @@ class CodexProvider:
                 "initialize",
                 {
                     "clientInfo": {"name": "thecla", "title": "Thecla", "version": "0.1.0"},
-                    "capabilities": {"optOutNotificationMethods": ["item/agentMessage/delta"]},
+                    "capabilities": {
+                        "experimentalApi": True,
+                        "optOutNotificationMethods": ["item/agentMessage/delta"],
+                    },
                 },
             )
             await self._notify("initialized", {})
@@ -331,8 +337,8 @@ class CodexProvider:
                 params: dict[str, object] = {
                     "cwd": str(workspace),
                     "ephemeral": True,
+                    "environments": [],
                     "approvalPolicy": "never",
-                    "sandbox": "read-only",
                     "baseInstructions": (
                         "Respond with the requested JSON object only. Do not use any tools, "
                         "execute commands, access files, or access the network."
@@ -349,14 +355,6 @@ class CodexProvider:
                     "threadId": thread_id,
                     "input": [{"type": "text", "text": prompt}],
                     "approvalPolicy": "never",
-                    "sandboxPolicy": {
-                        "type": "readOnly",
-                        "access": {
-                            "type": "restricted",
-                            "includePlatformDefaults": False,
-                            "readableRoots": [str(workspace)],
-                        },
-                    },
                     "outputSchema": output_schema,
                 }
                 if self.model:

@@ -244,13 +244,22 @@ def test_codex_app_server_device_login_and_fresh_schema_constrained_turns(
     asyncio.run(run())
     assert args[0][:4] == ("codex", "app-server", "--listen", "stdio://")
     assert "--disable" in args[0]
+    assert 'default_permissions="thecla"' in args[0]
+    assert (
+        'permissions={thecla={filesystem={":workspace_roots"={"."="read"}},'
+        'network={enabled=false}}}'
+    ) in args[0]
+    initialize = cast(dict[str, object], process.requests[0]["params"])
+    assert cast(dict[str, object], initialize["capabilities"])["experimentalApi"] is True
     turns = [request for request in process.requests if request["method"] == "turn/start"]
-    sent_schemas = [cast(dict[str, object], request["params"])["outputSchema"] for request in turns]
-    assert sent_schemas == schemas
+    turn_params = [cast(dict[str, object], request["params"]) for request in turns]
+    assert [params["outputSchema"] for params in turn_params] == schemas
+    assert all("sandboxPolicy" not in params for params in turn_params)
     threads = [request for request in process.requests if request["method"] == "thread/start"]
-    assert [cast(dict[str, object], request["params"])["ephemeral"] for request in threads] == [
-        True, True
-    ]
+    thread_params = [cast(dict[str, object], request["params"]) for request in threads]
+    assert [params["ephemeral"] for params in thread_params] == [True, True]
+    assert all(params["environments"] == [] for params in thread_params)
+    assert all("sandbox" not in params for params in thread_params)
     unsubscribes = [
         request for request in process.requests if request["method"] == "thread/unsubscribe"
     ]

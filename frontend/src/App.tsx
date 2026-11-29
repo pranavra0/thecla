@@ -235,147 +235,151 @@ export default function App() {
   const busy = running || polling;
 
   return (
-    <main className="shell">
+    <>
       <header className="topbar">
-        <a className="wordmark" href="#top" aria-label="Thecla home"><span className="mark" aria-hidden="true">t</span> thecla</a>
-        <div className="model-strip" aria-label="Model configuration">
-          <span className="model-label">LOCAL MODEL</span><strong>{status?.base_model ?? 'Connecting…'}</strong>
-          <span className="model-divider" aria-hidden="true">/</span>
-          <span className="model-label">FRONTIER</span><strong>{status?.frontier_model ?? (status ? 'Codex default' : 'Connecting…')}</strong>
+        <div className="shell topbar-inner">
+          <h1 className="wordmark"><a href="#workspace">thecla</a></h1>
+          <dl className="model-strip" aria-label="Model configuration">
+            <div><dt>Local model</dt><dd>{status?.base_model ?? (statusError ? 'Unavailable' : 'Connecting…')}</dd></div>
+            <div><dt>Frontier</dt><dd>{status?.frontier_model ?? (status ? 'Codex default' : statusError ? 'Unavailable' : 'Connecting…')}</dd></div>
+          </dl>
         </div>
       </header>
 
-      {(statusError || status?.auth.message) && <div className={`notice ${statusError ? 'notice-error' : ''}`} role={statusError ? 'alert' : 'status'}>
-        {statusError ? <>Could not reach the service: {statusError} <button type="button" className="text-button" onClick={() => void refreshStatus().then(setStatus).then(() => setStatusError('')).catch((e: unknown) => setStatusError(errorMessage(e)))}>Retry</button></> : status?.auth.message}
-      </div>}
+      <main className="shell" id="workspace">
+        {(statusError || status?.auth.message) && <div className={`notice ${statusError ? 'notice-error' : ''}`} role={statusError ? 'alert' : 'status'}>
+          {statusError ? <>Could not reach the service: {statusError} <button type="button" className="text-button" onClick={() => void refreshStatus().then(setStatus).then(() => setStatusError('')).catch((e: unknown) => setStatusError(errorMessage(e)))}>Retry</button></> : status?.auth.message}
+        </div>}
 
-      {canSignIn && <section className="signin-card" aria-labelledby="signin-title">
-        <div className="signin-copy"><h2 id="signin-title">Connect Codex</h2>
-          {login && <div className="device-code"><code>{login.user_code}</code><a href={login.verification_url} target="_blank" rel="noreferrer">Open sign-in page ↗</a></div>}
-          {loginError && <p className="inline-error" role="alert">{loginError}</p>}
-        </div>
-        <div className="signin-action">
-          {polling ? <>
-            <span className="spinner" aria-hidden="true" />
-            <span role="status">{login ? 'Waiting for sign-in…' : 'Connecting…'}</span>
-            <button className="text-button" type="button" onClick={() => {
-              loginControllerRef.current?.abort();
-              setLogin(null);
-              setPolling(false);
-            }}>Cancel</button>
-          </> : <button className="button button-dark" type="button" onClick={() => void beginLogin()}>
-            Sign in <span aria-hidden="true">↗</span>
-          </button>}
-        </div>
-      </section>}
+        {canSignIn && <section className="signin-card" aria-labelledby="signin-title">
+          <div className="signin-copy"><h2 id="signin-title">Connect Codex</h2>
+            {login && <div className="device-code"><code>{login.user_code}</code><a href={login.verification_url} target="_blank" rel="noreferrer">Open sign-in page</a></div>}
+            {loginError && <p className="inline-error" role="alert">{loginError}</p>}
+          </div>
+          <div className="signin-action">
+            {polling ? <>
+              <span className="spinner" aria-hidden="true" />
+              <span role="status">{login ? 'Waiting for sign-in…' : 'Connecting…'}</span>
+              <button className="text-button" type="button" onClick={() => {
+                loginControllerRef.current?.abort();
+                setLogin(null);
+                setPolling(false);
+              }}>Cancel</button>
+            </> : <button className="button button-primary" type="button" onClick={() => void beginLogin()}>
+              Sign in
+            </button>}
+          </div>
+        </section>}
 
-      <div className="workspace" id="top">
-        <section className="compose panel" aria-labelledby="compose-title">
-          <div className="panel-heading"><h2 id="compose-title">Prompt</h2></div>
-          <form onSubmit={(event) => void startRun(event)}>
-            <textarea id="brief" aria-label="Prompt" className="brief-input" rows={4} maxLength={10000} required value={brief} onChange={(event) => setBrief(event.target.value)} placeholder="What do you want to write?" />
-            <div className="field-meta"><span>{brief.length.toLocaleString()} / 10,000</span></div>
-            <label htmlFor="context" className="source-label">Source material <span className="optional">OPTIONAL</span></label>
-            <textarea id="context" className="source-input" rows={5} maxLength={30000} value={context} onChange={(event) => setContext(event.target.value)} placeholder="Paste notes or a draft" />
-            <p className="privacy-note">Prompt and source material are sent to the frontier provider.</p>
-            <div className="advanced-toggle"><button type="button" className="text-button" aria-expanded={advancedOpen} onClick={() => setAdvancedOpen((open) => !open)}>{advancedOpen ? '−' : '+'} Advanced</button></div>
-            {advancedOpen && <div className="settings-grid">
-              <div><label htmlFor="copy-target">Copy target <strong>{Math.round(copyTarget * 100)}%</strong></label><input id="copy-target" type="range" min="0" max="1" step="0.05" value={copyTarget} onChange={(event) => setCopyTarget(Number(event.target.value))} /></div>
-              <div><label htmlFor="sample-budget">Sample calls <strong>{sampleBudget}</strong></label><input id="sample-budget" type="number" min="1" max="30" step="1" value={sampleBudget} onChange={(event) => setSampleBudget(Math.max(1, Math.min(30, Number(event.target.value) || 1)))} /></div>
-            </div>}
-            <div className="form-actions">
-              {!running ? <button className="button button-dark run-button" type="submit" disabled={!brief.trim() || busy || (status !== null && !statusError && canSignIn)}>Generate</button> : <button className="button button-cancel" type="button" onClick={cancelRun}>Stop</button>}
-              {busy && <span className="busy-label" role="status">{polling ? 'Waiting for sign-in' : 'Working…'}</span>}
-            </div>
-          </form>
-        </section>
+        <div className="workspace">
+          <section className="compose" aria-labelledby="compose-title">
+            <h2 className="section-title" id="compose-title"><label htmlFor="brief">Prompt</label></h2>
+            <form onSubmit={(event) => void startRun(event)}>
+              <textarea id="brief" className="brief-input" rows={5} maxLength={10000} required value={brief} onChange={(event) => setBrief(event.target.value)} placeholder="What do you want to write?" />
+              <div className="field-meta"><span>{brief.length.toLocaleString()} / 10,000</span></div>
+              <label htmlFor="context" className="source-label">Source material <span className="optional">Optional</span></label>
+              <textarea id="context" rows={4} maxLength={30000} value={context} onChange={(event) => setContext(event.target.value)} placeholder="Paste notes or a draft" />
+              <p className="privacy-note">Prompt and source material are sent to the frontier provider.</p>
+              <div className="form-actions">
+                <button type="button" className="text-button advanced-toggle" aria-expanded={advancedOpen} onClick={() => setAdvancedOpen((open) => !open)}>
+                  <span aria-hidden="true">{advancedOpen ? '−' : '+'}</span> Advanced
+                </button>
+                {!running ? <button className="button button-primary run-button" type="submit" disabled={!brief.trim() || busy || (status !== null && !statusError && canSignIn)}>Generate</button> : <button className="button button-outline run-button" type="button" onClick={cancelRun}>Stop</button>}
+              </div>
+              {advancedOpen && <div className="settings-grid">
+                <div><label htmlFor="copy-target">Copy target <strong>{Math.round(copyTarget * 100)}%</strong></label><input id="copy-target" type="range" min="0" max="1" step="0.05" value={copyTarget} onChange={(event) => setCopyTarget(Number(event.target.value))} /></div>
+                <div><label htmlFor="sample-budget">Sample calls <strong>{sampleBudget}</strong></label><input id="sample-budget" type="number" min="1" max="30" step="1" value={sampleBudget} onChange={(event) => setSampleBudget(Math.max(1, Math.min(30, Number(event.target.value) || 1)))} /></div>
+              </div>}
+            </form>
+          </section>
 
-        <section className="output panel" aria-labelledby="output-title" aria-live="polite">
-          <div className="panel-heading"><h2 id="output-title">Draft</h2></div>
-          {runError && <div className="run-error" role="alert"><strong>Couldn’t generate draft</strong><span>{runError}</span></div>}
-          {!result && !running && !progress.length && !runError && <div className="empty-state">Your draft will appear here.</div>}
-          {progress.length > 0 && <div className="progress-box" aria-label="Generation progress">
-            <div className="progress-heading"><span className={running ? 'pulse-dot' : 'done-dot'} />{running ? 'Generating' : result ? 'Complete' : 'Stopped'}</div>
-            {progress.map((item, index) => {
-              if (item.type === 'sampling') {
-                return (
-                  <div className="sample-group" key={`sampling-${index}`}>
-                    <p className="progress-line">Sample {item.call} · {item.n} candidates</p>
-                    <details>
-                      <summary>Prompt {item.call}</summary>
-                      <p className="sample-prompt">{item.prompt}</p>
-                    </details>
-                  </div>
-                );
-              }
-              if (item.type === 'samples') {
-                return (
-                  <div className="sample-group" key={`samples-${index}`}>
-                    <p className="progress-line">
-                      Sample {item.call} · {item.samples.length} result{item.samples.length === 1 ? '' : 's'}
-                    </p>
-                    {item.samples.length > 0 && (
+          <section className="output" aria-labelledby="output-title">
+            <h2 className="section-title" id="output-title">Draft</h2>
+            {runError && <div className="run-error" role="alert"><strong>Couldn’t generate draft</strong><span>{runError}</span></div>}
+            <p className="draft-status" role="status">{running ? 'Generating…' : result ? 'Draft ready' : progress.length && !runError ? 'Generation stopped' : ''}</p>
+            {!result && !running && !progress.length && !runError && <p className="empty-state">Your draft will appear here.</p>}
+            {result && <>
+              <div className="metrics" aria-label="Verified copy metrics">
+                <div className="metric-primary"><span>Copy rate</span><strong>{formatPercent(result.copy_rate)}</strong><small>{result.copied_tokens} / {result.total_tokens} tokens</small></div>
+                <div className="metric-secondary"><span>Sample calls</span><strong>{result.sample_calls}</strong></div>
+              </div>
+              <article className="draft-text" aria-label="Generated draft">{result.text}</article>
+              <div className="draft-footer"><button className="button button-outline" type="button" onClick={() => void copyDraft()}>{copied ? 'Copied' : 'Copy'}</button></div>
+              <details className="provenance"><summary>Provenance</summary>
+                <div className="provenance-legend"><span><i className="legend-frontier" />Frontier-generated</span><span><i className="legend-base" />Local-model sample</span><span><i className="legend-user" />Your supplied text</span></div>
+                {result.segments.length ? (
+                  <ol className="segment-list">
+                    {result.segments.map((segment, index) => {
+                      const kindLabel = segment.kind === 'frontier'
+                        ? 'Generated'
+                        : segment.kind === 'base'
+                          ? `Sample ${segment.source_id}`
+                          : segment.source_id === 0
+                            ? 'Prompt'
+                            : 'Source material';
+                      return (
+                        <li className={`segment segment-${segment.kind}`} key={`${segment.kind}-${index}`}>
+                          <div className="segment-meta">
+                            <strong>{kindLabel}</strong>
+                            {segment.kind !== 'frontier' && (
+                            <span>{segment.start}–{segment.end}</span>
+                            )}
+                          </div>
+                          <p>{segment.text}</p>
+                        </li>
+                      );
+                    })}
+                  </ol>
+                ) : <p className="no-provenance">No passage-level segments were provided for this result.</p>}
+              </details>
+            </>}
+            {progress.length > 0 && <details className="progress-box" open={!result}>
+              <summary>Generation details</summary>
+              {progress.map((item, index) => {
+                if (item.type === 'sampling') {
+                  return (
+                    <div className="sample-group" key={`sampling-${index}`}>
+                      <p className="progress-line">Sample {item.call} · {item.n} candidates</p>
                       <details>
-                        <summary>Samples</summary>
-                        <ul className="sample-list">
-                          {item.samples.map((sample) => (
-                            <li key={`${item.call}-${sample.id}`}><span>#{sample.id}</span>{sample.text}</li>
-                          ))}
-                        </ul>
+                        <summary>Prompt {item.call}</summary>
+                        <p className="sample-prompt">{item.prompt}</p>
                       </details>
-                    )}
-                  </div>
-                );
-              }
-              if (item.type === 'checked') {
-                return (
-                  <p className="progress-line" key={`checked-${index}`}>
-                    Copy rate · {formatPercent(item.copy_rate)}
-                  </p>
-                );
-              }
-              return null;
-            })}
-            {running && <div className="progress-bar" aria-hidden="true"><span /></div>}
-          </div>}
-          {result && <>
-            <div className="metrics" aria-label="Verified copy metrics">
-              <div className="metric-primary"><span>Copy rate</span><strong>{formatPercent(result.copy_rate)}</strong><small>{result.copied_tokens} / {result.total_tokens} tokens</small></div>
-              <div className="metric-secondary"><span>Sample calls</span><strong>{result.sample_calls}</strong></div>
-            </div>
-            <article className="draft-text" aria-label="Generated draft">{result.text}</article>
-            <div className="draft-footer"><button className="button button-outline" type="button" onClick={() => void copyDraft()}>{copied ? 'Copied' : 'Copy'}</button></div>
-            <details className="provenance"><summary>Provenance</summary>
-              <div className="provenance-legend"><span><i className="legend-frontier" />Frontier-generated</span><span><i className="legend-base" />Local-model sample</span><span><i className="legend-user" />Your supplied text</span></div>
-              {result.segments.length ? (
-                <ol className="segment-list">
-                  {result.segments.map((segment, index) => {
-                    const kindLabel = segment.kind === 'frontier'
-                      ? 'Generated'
-                      : segment.kind === 'base'
-                        ? `Sample ${segment.source_id}`
-                        : segment.source_id === 0
-                          ? 'Prompt'
-                          : 'Source material';
-                    return (
-                      <li className={`segment segment-${segment.kind}`} key={`${segment.kind}-${index}`}>
-                        <div className="segment-meta">
-                          <strong>{kindLabel}</strong>
-                          {segment.kind !== 'frontier' && (
-                          <span>{segment.start}–{segment.end}</span>
-                          )}
-                        </div>
-                        <p>{segment.text}</p>
-                      </li>
-                    );
-                  })}
-                </ol>
-              ) : <p className="no-provenance">No passage-level segments were provided for this result.</p>}
-            </details>
-          </>}
-        </section>
-      </div>
-    </main>
+                    </div>
+                  );
+                }
+                if (item.type === 'samples') {
+                  return (
+                    <div className="sample-group" key={`samples-${index}`}>
+                      <p className="progress-line">
+                        Sample {item.call} · {item.samples.length} result{item.samples.length === 1 ? '' : 's'}
+                      </p>
+                      {item.samples.length > 0 && (
+                        <details>
+                          <summary>Samples</summary>
+                          <ul className="sample-list">
+                            {item.samples.map((sample) => (
+                              <li key={`${item.call}-${sample.id}`}><span>#{sample.id}</span>{sample.text}</li>
+                            ))}
+                          </ul>
+                        </details>
+                      )}
+                    </div>
+                  );
+                }
+                if (item.type === 'checked') {
+                  return (
+                    <p className="progress-line" key={`checked-${index}`}>
+                      Copy rate · {formatPercent(item.copy_rate)}
+                    </p>
+                  );
+                }
+                return null;
+              })}
+            </details>}
+          </section>
+        </div>
+      </main>
+    </>
   );
 }
 
