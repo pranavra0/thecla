@@ -499,3 +499,22 @@ def test_selective_revision_patches_exact_markup_and_rejects_ambiguous_edits() -
     assert fixed.apply(before) == "opened the door, <copy span=g0.p0s0/>"
     with pytest.raises(ValueError, match="match exactly one"):
         fixed.apply(f"{before} and {before}")
+
+
+@pytest.mark.asyncio
+async def test_registry_rejects_offsets_that_leave_word_fragments_in_bullets() -> None:
+    base = FakeBase([])
+    source = "It serves 42 households."
+    frontier = FakeFrontier([
+        {"action": "submit", "draft": "- <copy user=1 c0=4 c1=24/>"},
+        {"action": "submit", "draft": "- <copy span=u1.p0s0/>"},
+    ])
+
+    events = [
+        event async for event in run(
+            RunRequest(brief="Summarize as a bullet.", context=source), base, frontier
+        )
+    ]
+    assert "cut a word" in frontier.prompts[1]
+    assert events[-1].model_dump()["text"] == f"- {source}"
+    assert not base.calls

@@ -274,6 +274,32 @@ def _duplicated_join(segments: list[Segment]) -> str | None:
     return None
 
 
+def _cut_word(
+    segments: list[Segment], samples: dict[int, str], user_sources: dict[int, str]
+) -> str | None:
+    for index, segment in enumerate(segments):
+        if isinstance(segment, FrontierSegment):
+            continue
+        source = (samples if segment.kind == "base" else user_sources)[segment.source_id]
+        previous = segments[index - 1].text[-1:] if index else ""
+        following = segments[index + 1].text[:1] if index + 1 < len(segments) else ""
+        starts_inside_word = (
+            segment.start > 0 and source[segment.start - 1].isalnum()
+            and segment.text[0].isalnum() and not previous.isalnum()
+        )
+        ends_inside_word = (
+            segment.end < len(source) and segment.text[-1].isalnum()
+            and source[segment.end].isalnum() and not following.isalnum()
+        )
+        if starts_inside_word or ends_inside_word:
+            return (
+                f"Copy offsets [{segment.start}, {segment.end}) for {segment.kind} source "
+                f"{segment.source_id} cut a word at a draft boundary. Choose a whole-word "
+                "offset, use a displayed span ID, or write the complete phrase."
+            )
+    return None
+
+
 async def _copy_counts(text: str, segments: list[Segment]) -> tuple[int, int]:
     """Return the paper-compatible any-copied-byte count and total token count."""
     copied, total, _ = await measure(text, segments)
@@ -748,6 +774,13 @@ async def run(
         except _InvalidPointers as exc:
             invalid_pointers += 1
             last_feedback = str(exc)
+            observations.append(f"Rejected {action} draft: {last_feedback}")
+            reject(last_feedback)
+            continue
+        partial_word = _cut_word(segments, samples, user_sources) if registry else None
+        if partial_word:
+            invalid_pointers += 1
+            last_feedback = partial_word
             observations.append(f"Rejected {action} draft: {last_feedback}")
             reject(last_feedback)
             continue
