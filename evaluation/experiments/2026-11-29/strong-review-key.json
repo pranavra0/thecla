@@ -1,0 +1,17 @@
+{
+  "890e3685980da958b05d56384c0eccca52624b36b012a6cc2987ee7f5d6b91a1": {
+    "a": "paper",
+    "b": "frontier",
+    "task": "creative-01"
+  },
+  "4fa3f82ce1ef48b445acc30a860e56ecc567dd7fb839764f76f430da92531a02": {
+    "a": "paper",
+    "b": "selective",
+    "task": "creative-01"
+  },
+  "9a335da3bb66ad43f8d241399c4ef6963db0ae1e687eb3a5f2c83d7b79845e19": {
+    "a": "frontier",
+    "b": "paper",
+    "task": "grounded-01"
+  }
+}

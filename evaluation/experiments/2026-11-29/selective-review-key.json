@@ -1,0 +1,32 @@
+{
+  "5282d718155cabb7e0e29ecc4d35d29dc3de62a19b909a7cf1ea078d977b4337": {
+    "a": "selective",
+    "b": "frontier",
+    "task": "creative-01"
+  },
+  "21678e5f099ff9025ff58d389e83f2383f0bd19fecb958e0a79063258cb2c6d9": {
+    "a": "frontier",
+    "b": "selective",
+    "task": "creative-01"
+  },
+  "20981ea1c3f301ea2a6354a030e9ce284c6c8818c9438615fbcfd5bddfc871d1": {
+    "a": "registry",
+    "b": "selective",
+    "task": "creative-01"
+  },
+  "19d6ad37e435925d0098992c12f220550efe535ffdb0db4c1fab7f9b1b247eb2": {
+    "a": "frontier",
+    "b": "selective",
+    "task": "grounded-01"
+  },
+  "81d01d455fc0fdac8195056e8983c666b1ce1bdc26680cff4fd0f18e63351181": {
+    "a": "registry",
+    "b": "selective",
+    "task": "grounded-01"
+  },
+  "dac52bd8b48572880c68d917a5faf9503ac2a44b741290f1936ab4465da17433": {
+    "a": "frontier",
+    "b": "selective",
+    "task": "technical-01"
+  }
+}

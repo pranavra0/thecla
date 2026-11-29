@@ -123,3 +123,10 @@ This is deterministic assembly around a stochastic frontier/sample process. The 
 - `legacy` retains the baseline prompt and offset policy for paired evaluation. Shared input-budget checks and instrumentation apply to the experimental runner.
 - The result retains the aggregate copy rate and adds token shares weighted by byte overlap, exact byte coverage, boundary-straddling tokens, span statistics, and sample utilization. The API distinguishes estimated prompt tokens from provider-reported usage available in an evaluation run.
 - The benchmark harness, IFEval adapter, and blinded review tool are separate from production. The detector scorer evaluates recorded scores and has no network path. [Evaluation guide](EVALUATION.md) · [Detector study design](DETECTORS.md).
+
+
+## November 29 follow-up
+
+The project now records complete public-benchmark generation traces and explicit frontier fallback reasons. Expanded budgets exposed a logic stall in the default registry. The fix completed two matched reruns that previously failed, with an honest zero local contribution. Optional planned, staged, and selective workflows test document structure, source conditioning, passage selection, and exact revision edits. [Generation evidence](EXPERIMENTS.md#november-29-generation-experiments).
+
+The paper comparison now allows 125 decisions and omits the two-call draft pause. It keeps the paper's offset pointers, gives different instructions for creative, grounded, and strict-format tasks, and bounds the visible sample pool. It uses the 8 GB deployment's Qwen3-8B-Base GGUF and 2,048-token context. The paper used OLMo-2-32B at BF16 on two A6000 GPUs, a 4,096-token context, and a different frontier model and harness. [Paper setup](https://arxiv.org/html/2609.31876v1#A2).

@@ -1,0 +1,77 @@
+{
+  "9e884985a2bdb8a6d6d37d60a25a8f0707258830d1904d37e7e1acebc9a1ad7b": {
+    "a": "frontier",
+    "b": "planned",
+    "task": "argument-01"
+  },
+  "318a226e61a9ae5dde52c40202d6f7d7ff9e81177f7d3a7059c7088d09d92c79": {
+    "a": "frontier",
+    "b": "planned",
+    "task": "argument-01"
+  },
+  "525cfb3e553ad29688ead4e2d39996c3ae5bd74c2b19d51ad55799c5d04f6eef": {
+    "a": "planned",
+    "b": "frontier",
+    "task": "creative-01"
+  },
+  "46115a502095e9adc8ca856270aaf7abd1d2709c6e6ce7b33ce3f580d58d1f7c": {
+    "a": "frontier",
+    "b": "planned",
+    "task": "creative-01"
+  },
+  "604872ee939d3547d08724ace8bd4cd4dfdc16956e5f7eac53d1c73a5270a039": {
+    "a": "frontier",
+    "b": "planned",
+    "task": "creative-02"
+  },
+  "1e9ba596fb42a354b5981c0a0ef35c212c83bad8af2589a64612ba9451e08b3e": {
+    "a": "planned",
+    "b": "frontier",
+    "task": "creative-03"
+  },
+  "631528fe46b218de74313f78e7d6757feb015c68df57f02a97c5ff73594e3a52": {
+    "a": "frontier",
+    "b": "planned",
+    "task": "creative-03"
+  },
+  "7c8494ea84a495e78b9c6b257646c95169f851639040384334021581c0b2906b": {
+    "a": "planned",
+    "b": "frontier",
+    "task": "expository-02"
+  },
+  "ed845fa613c400f8b50f76043ad9b4b992006c26196ca3787446c7a06e2cadc7": {
+    "a": "frontier",
+    "b": "planned",
+    "task": "expository-02"
+  },
+  "c851e2f5d956b2feacb7ca9f70605b336a3832368b77458fe52da3a7de4b45a0": {
+    "a": "planned",
+    "b": "frontier",
+    "task": "expository-02"
+  },
+  "516c1af45af3c437b88b4a053705d8e8d973c33cbff2afaf77be147bbb1a8d44": {
+    "a": "planned",
+    "b": "frontier",
+    "task": "grounded-01"
+  },
+  "5e42bb7d43faa983030d362ed062ab900aa54c0e035bf114693e09e37706a5ed": {
+    "a": "planned",
+    "b": "frontier",
+    "task": "grounded-03"
+  },
+  "25f3ededb2cff641c2d02928869dae476bba52ac6cd2295e60794278e7c956e9": {
+    "a": "frontier",
+    "b": "planned",
+    "task": "grounded-03"
+  },
+  "dd047bfbfac269d0df70d816803b2c3731d20ac974e04b547584996107445e93": {
+    "a": "planned",
+    "b": "frontier",
+    "task": "technical-01"
+  },
+  "c3f177661f50725c3a71780e2b48032ea364bb1aa0607cb9222e9be0c22bd7bf": {
+    "a": "frontier",
+    "b": "planned",
+    "task": "technical-01"
+  }
+}

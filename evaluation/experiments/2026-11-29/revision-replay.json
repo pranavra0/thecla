@@ -1,0 +1,27 @@
+{
+  "run_key": "891f740d0e5a2dca0ca258927bf2861e2dd94dc7e3e84cef49d2e21b65b0635d",
+  "method": "offline replay of the exact legacy rendered draft and frontier revision",
+  "restored_spans": 1,
+  "copied_tokens": 9,
+  "total_tokens": 60,
+  "base_token_fraction": 0.14583333333333334,
+  "before_markup": "At dawn, a lost dog shivered beneath the lighthouse stairs, watching the beacon sweep the gray sea. When the keeper opened the door,<copy span=g0.p0s0/> The keeper carried it inside, where a warm meal and a dry bed turned its frightened night into a hopeful morning.",
+  "original_revised_text": "At dawn, a lost dog shivered beneath the lighthouse stairs, watching the beacon sweep the gray sea. When the keeper opened the door, the dog ran up the steps to him. The keeper carried it inside, where a warm meal and a dry bed turned its frightened night into a hopeful morning.",
+  "segments": [
+    {
+      "kind": "frontier",
+      "text": "At dawn, a lost dog shivered beneath the lighthouse stairs, watching the beacon sweep the gray sea. When the keeper opened the door, "
+    },
+    {
+      "kind": "base",
+      "text": "the dog ran up the steps to him.",
+      "source_id": 0,
+      "start": 1,
+      "end": 33
+    },
+    {
+      "kind": "frontier",
+      "text": " The keeper carried it inside, where a warm meal and a dry bed turned its frightened night into a hopeful morning."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "496da9ffc56522095ef0f59a55bac57712783a3ba4832c3c38c2ee9859b25cd0": {
+    "a": "planned",
+    "b": "staged",
+    "task": "argument-01"
+  },
+  "0d53adbce569c8a290a8d3534d6f926bf589b00e51908acb49a137cc8c938a3f": {
+    "a": "base",
+    "b": "staged",
+    "task": "creative-02"
+  },
+  "f2847fdcff3b5bfd8257489e588a7b229aa3fc748e87591237e69b1df58c6c43": {
+    "a": "frontier",
+    "b": "staged",
+    "task": "creative-02"
+  },
+  "63ecd24e7bb8ce7b67795ea05367026c7609f346ae62102adf8555a750f32c6d": {
+    "a": "planned",
+    "b": "staged",
+    "task": "creative-02"
+  },
+  "4c069f4d74f5bf90e26421a1b9a24e8e5d350bac8b1838a5dd58631f580930e8": {
+    "a": "staged",
+    "b": "planned",
+    "task": "expository-02"
+  },
+  "649a1db12d9324987f705f17b1f988c7f3c6e03f1774dfd196d92d4212bf7d42": {
+    "a": "staged",
+    "b": "planned",
+    "task": "grounded-01"
+  },
+  "77cfca7e1a67425d004b211d3a0ba97d67d6c78d940ec9dd8acecf57802ec102": {
+    "a": "staged",
+    "b": "base",
+    "task": "technical-01"
+  },
+  "ed07176bf8f5dc63be486b0fabf27dc896b87f5370b18872bec9bcff3ef54b78": {
+    "a": "staged",
+    "b": "frontier",
+    "task": "technical-01"
+  },
+  "f2cd7c54c358aa906c3ee430cefc9d672d7a8e6d4c560a435e59e35491989d80": {
+    "a": "planned",
+    "b": "staged",
+    "task": "technical-01"
+  }
+}

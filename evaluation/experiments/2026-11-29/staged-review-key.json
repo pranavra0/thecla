@@ -1,0 +1,72 @@
+{
+  "d07a7acdf7af059f5e47d491445c83400342d71c0852190810bae9727ee4cf57": {
+    "a": "frontier",
+    "b": "staged",
+    "task": "argument-01"
+  },
+  "5c5d6b3fe87148326a6a71135cf01fdd355364177fc2c399116316c428e15067": {
+    "a": "planned",
+    "b": "staged",
+    "task": "argument-01"
+  },
+  "b313e792fa245856980709d354cf2e04cf5bf66413fde8a1a3adef3fd77f198d": {
+    "a": "staged",
+    "b": "frontier",
+    "task": "creative-01"
+  },
+  "510b068d5bf20e59afbe508475851df7d534ba27aacb737bb0ec6a1b9c67133b": {
+    "a": "planned",
+    "b": "staged",
+    "task": "creative-01"
+  },
+  "05918c051f23f5e3fc8535dd6eb4117cc1937fde025003e8d13f0c158d69e4ae": {
+    "a": "staged",
+    "b": "base",
+    "task": "creative-02"
+  },
+  "6f1c2067f2fab5c76571496443058de0350bba5ca24afe7d4ff9a841af4ae5ed": {
+    "a": "frontier",
+    "b": "staged",
+    "task": "creative-02"
+  },
+  "a94dbebaa91c2611e917c387a4aff8279b822039f33b6d6cbba2b5de66f9eea7": {
+    "a": "planned",
+    "b": "staged",
+    "task": "creative-02"
+  },
+  "654e34269b570c1ffefc00d331233185dc38d563231397ed5ec73a40246b73ce": {
+    "a": "registry",
+    "b": "staged",
+    "task": "creative-02"
+  },
+  "45fdda6247023f5b25aeda2de85c333a25b4ad119f794870dd47359a1c92f06c": {
+    "a": "frontier",
+    "b": "staged",
+    "task": "expository-02"
+  },
+  "b3ee6cf7d620e1d412b8c9d5b2919c226dcb74267daf96debdaff9b3343cc000": {
+    "a": "planned",
+    "b": "staged",
+    "task": "expository-02"
+  },
+  "0cf18672a308f77391240ac69e5ba552ce95952a5fa2f4b1a65034c5c03b7f4d": {
+    "a": "staged",
+    "b": "frontier",
+    "task": "grounded-01"
+  },
+  "63deec7ffab6d9ecc1f2729f5531fe14e0a537e3770695cb57bc7e3dea42ab5c": {
+    "a": "planned",
+    "b": "staged",
+    "task": "grounded-01"
+  },
+  "596ccb861fa9cb7c7d4413f5edc8d64ff74941cc8c84153a677d73e397be4231": {
+    "a": "frontier",
+    "b": "staged",
+    "task": "technical-01"
+  },
+  "8b1d4ecc870a190227fbf61bac031a7fce169c0c70ca0e6d7b1acf58065b334d": {
+    "a": "planned",
+    "b": "staged",
+    "task": "technical-01"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "a270283d221c8d7d5f5ed5055ed7e4114c4ac3ed8718750d40f5e87c0166f3f7": {
+    "a": "frontier",
+    "b": "latest",
+    "task": "creative-03"
+  },
+  "6b5ee24f4fbbba2c328db9442ed4ff1d157960fa648af5198c0e28df8fdf939f": {
+    "a": "frontier",
+    "b": "latest",
+    "task": "technical-01"
+  }
+}
