@@ -84,6 +84,28 @@ async def test_multiround_sample_copy_check_and_submit() -> None:
 
 
 @pytest.mark.asyncio
+async def test_duplicated_name_at_copy_boundary_gets_revision_feedback() -> None:
+    passage = "Looking for handholds on the jar, Mukka"
+    copy = f"<copy gen=0 c0=0 c1={len(passage)}/>"
+    bad_draft = copy + "Mukka grabbed the jar."
+    base = FakeBase([[passage]])
+    frontier = FakeFrontier([
+        {"action": "sample", "prompt": "The jar slid down the crater wall."},
+        {"action": "check_copy_rate", "draft": bad_draft},
+        {"action": "submit", "draft": bad_draft},
+        {"action": "submit", "draft": copy + " grabbed the jar."},
+    ])
+
+    events = [event async for event in run(RunRequest(brief="Write a story"), base, frontier)]
+
+    assert [event.type for event in events] == ["sampling", "samples", "result"]
+    assert events[-1].model_dump()["text"] == passage + " grabbed the jar."
+    assert events[-1].model_dump()["segments"][0]["text"] == passage
+    for prompt in frontier.prompts[2:]:
+        assert "A source boundary joins 'Mukka' to itself" in prompt
+
+
+@pytest.mark.asyncio
 async def test_unicode_codepoint_pointer_and_token_straddling_attribution() -> None:
     assert await _copy_counts(
         " café",
