@@ -3,7 +3,7 @@ from __future__ import annotations
 import asyncio
 import json
 import re
-from collections.abc import AsyncGenerator
+from collections.abc import AsyncGenerator, Callable
 from itertools import pairwise
 from typing import Annotated, Literal, Protocol, cast
 
@@ -86,6 +86,9 @@ class CheckedEvent(BaseModel):
     total_tokens: int
 
 
+type Trace = Callable[..., None]
+
+
 class ResultEvent(BaseModel):
     type: Literal["result"]
     text: str
@@ -95,6 +98,7 @@ class ResultEvent(BaseModel):
     sample_calls: int
     segments: list[Segment]
     provenance: Provenance
+    fallback_reason: str | None = None
     base_tokens_reserved: int
     frontier_calls: int
     frontier_prompt_tokens_estimated: int
@@ -431,7 +435,8 @@ def _control_prompt(
 
 
 async def run(
-    request: RunRequest, base: BaseProvider, frontier: FrontierProvider
+    request: RunRequest, base: BaseProvider, frontier: FrontierProvider,
+    *, trace: Trace | None = None,
 ) -> AsyncGenerator[RunEvent, None]:
     """Run a bounded, stateless-frontier HALO sampling and assembly session."""
     samples: dict[int, str] = {}
@@ -480,8 +485,13 @@ async def run(
     stalled_decisions = 0
     invalid_pointers = 0
     fallback_attempted = False
+    recovery_reason = None
 
     max_decisions = 2 * request.sample_budget + (9 if registry is not None else 8)
+    def reject(reason: str) -> None:
+        if trace is not None:
+            trace("decision_rejected", turn=frontier_calls, reason=reason)
+
     for _ in range(max_decisions):
         budget_exhausted = base_tokens_reserved >= request.base_token_budget
         sampling_exhausted = budget_exhausted or sample_calls >= request.sample_budget
@@ -492,6 +502,10 @@ async def run(
         if fallback_attempted or (stalled and not fallback):
             raise HaloError(f"Generation stalled. {last_feedback}")
         fallback_attempted = fallback
+        if fallback:
+            recovery_reason = "invalid_pointers" if invalid_pointers >= 2 else "stalled"
+            if trace is not None:
+                trace("fallback", reason=recovery_reason, detail=last_feedback)
         direct = registry is not None and (request.copy_target == 0 or fallback)
         stalled_decisions += 1
         draft_required = bool(samples) and calls_since_draft >= _MAX_CALLS_BEFORE_DRAFT
@@ -541,15 +555,18 @@ async def run(
                 f"Invalid decision JSON: {exc}. Return one object matching the schema."
             )
             observations.append(last_feedback)
+            reject(last_feedback)
             continue
 
         action = decision.action
         if direct and (action != "submit" or _ANY_COPY.search(decision.draft or "")):
             last_feedback = "Submit the draft directly using ordinary text and no copy pointers."
+            reject(last_feedback)
             continue
         if action == "sample" and decision.draft is not None:
             last_feedback = "For sample, draft must be null."
             observations.append(last_feedback)
+            reject(last_feedback)
             continue
         if action != "sample" and any(
             value is not None
@@ -564,6 +581,7 @@ async def run(
                 f"For {action}, prompt, n, temperature, and max_tokens must be null."
             )
             observations.append(last_feedback)
+            reject(last_feedback)
             continue
 
         if action == "sample":
@@ -573,11 +591,13 @@ async def run(
                     "check a draft or submit."
                 )
                 observations.append(last_feedback)
+                reject(last_feedback)
                 continue
             prompt = decision.prompt
             if not prompt or not prompt.strip():
                 last_feedback = "A sample decision requires a non-empty string prompt."
                 observations.append(last_feedback)
+                reject(last_feedback)
                 continue
             prefix = " ".join(prompt.split())
             prefix_count = prefix_counts.get(prefix, 0)
@@ -588,6 +608,7 @@ async def run(
                     "opening or continuation point."
                 )
                 observations.append(last_feedback)
+                reject(last_feedback)
                 continue
             if draft_required:
                 last_feedback = (
@@ -595,10 +616,12 @@ async def run(
                     "or submit the finished draft."
                 )
                 observations.append(last_feedback)
+                reject(last_feedback)
                 continue
             if not paper and (decision.max_tokens or 0) > _STANDARD_SAMPLE_TOKENS:
                 last_feedback = f"max_tokens must be at most {_STANDARD_SAMPLE_TOKENS}."
                 observations.append(last_feedback)
+                reject(last_feedback)
                 continue
             n = decision.n or (1 if paper else 4)
             temperature = decision.temperature or (1.1 if paper else 1.05)
@@ -635,10 +658,13 @@ async def run(
                     "expected a list of strings."
                 )
             current: list[SampleItem] = []
-            for continuation in continuations:
+            for index, continuation in enumerate(continuations):
                 normalized = continuation.strip()
                 if not normalized or normalized in seen_continuations:
                     rejected_samples += 1
+                    if trace is not None:
+                        trace("sample_rejected", call=sample_calls, index=index,
+                              reason="duplicate" if normalized else "empty")
                     continue
                 seen_continuations.add(normalized)
                 sample_id = len(samples)
@@ -647,6 +673,8 @@ async def run(
                     row = registry.add("gen", sample_id, continuation)
                     sample_rows[sample_id] = (row, len(encoding.encode_ordinary(row)) + 2)
                 current.append(SampleItem(id=sample_id, text=continuation))
+                if trace is not None:
+                    trace("sample_registered", call=sample_calls, index=index, source_id=sample_id)
             last_feedback = None
             if current:
                 stalled_decisions = 0
@@ -668,10 +696,12 @@ async def run(
         if not isinstance(draft, str):
             last_feedback = f"{action} requires a string draft."
             observations.append(last_feedback)
+            reject(last_feedback)
             continue
         if action == "check_copy_rate" and draft in checked_drafts:
             last_feedback = "This draft was already checked. Revise it or submit it."
             observations.append(last_feedback)
+            reject(last_feedback)
             continue
         try:
             if last_checked is not None and draft == last_checked[0]:
@@ -682,6 +712,7 @@ async def run(
             invalid_pointers += 1
             last_feedback = str(exc)
             observations.append(f"Rejected {action} draft: {last_feedback}")
+            reject(last_feedback)
             continue
         invalid_pointers = 0
         repeated_word = _duplicated_join(segments)
@@ -692,6 +723,7 @@ async def run(
                 "joined spelling is intentional, keep it within one segment."
             )
             observations.append(f"Rejected {action} draft: {last_feedback}")
+            reject(last_feedback)
             continue
         copied_tokens, total_tokens, provenance = await measure(
             text, segments, requested_copy_rate=request.copy_target,
@@ -720,6 +752,8 @@ async def run(
                 f"{json.dumps(text, ensure_ascii=False)}"
             )
             observations.append(f"Checked candidate copy rate {copy_rate:.4f}.")
+            if trace is not None:
+                trace("candidate_checked", turn=frontier_calls, text=text, copy_rate=copy_rate)
             yield CheckedEvent(
                 type="checked",
                 copy_rate=copy_rate,
@@ -739,6 +773,7 @@ async def run(
                 "source text. Sample a continuation if you need suitable material."
             )
             observations.append(last_feedback)
+            reject(last_feedback)
             continue
         if copy_rate < request.copy_target and not reviewed_shortfall and not fallback:
             reviewed_shortfall = True
@@ -751,8 +786,17 @@ async def run(
                 "correctness, submit the best sourced draft with its actual copy rate."
             )
             observations.append(last_feedback)
+            reject(last_feedback)
             continue
 
+        fallback_reason = None
+        if request.copy_target > 0 and not any(
+            segment.kind != "frontier" and segment.text.strip() for segment in segments
+        ):
+            if fallback:
+                fallback_reason = recovery_reason
+            else:
+                fallback_reason = "no_local_or_supplied_passage_selected"
         yield ResultEvent(
             type="result",
             text=text,
@@ -762,6 +806,7 @@ async def run(
             sample_calls=sample_calls,
             segments=segments,
             provenance=provenance,
+            fallback_reason=fallback_reason,
             base_tokens_reserved=base_tokens_reserved,
             frontier_calls=frontier_calls,
             frontier_prompt_tokens_estimated=frontier_prompt_tokens,

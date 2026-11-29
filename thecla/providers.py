@@ -83,12 +83,14 @@ class VllmProvider:
         self.api_key = api_key
         self.seed = seed
         self.top_p = top_p
+        self.completion_metadata: list[dict[str, object]] = []
         self.usage: Usage | None = None
 
     async def sample(
         self, prompt: str, *, n: int, temperature: float, max_tokens: int
     ) -> list[str]:
         self.usage = None
+        self.completion_metadata = []
         payload = {
             "model": self.model,
             "prompt": prompt,
@@ -123,6 +125,11 @@ class VllmProvider:
             ordered[index] = text
         if any(text is None for text in ordered):
             raise ProviderError("vLLM returned incomplete completion choices")
+        self.completion_metadata = [
+            {"index": choice["index"], "finish_reason": choice.get("finish_reason"),
+             "stop_reason": choice.get("stop_reason")}
+            for choice in sorted(choices, key=lambda item: item["index"])
+        ]
         self.usage = _completion_usage(body)
         return [text for text in ordered if text is not None]
 

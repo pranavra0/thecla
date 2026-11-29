@@ -143,18 +143,37 @@ class CallLog:
 
 
 @dataclass
+class GenerationTrace:
+    entries: list[dict[str, Any]]
+
+    def __call__(self, kind: str, **details: Any) -> None:
+        self.entries.append({"kind": kind, **details})
+
+
+@dataclass
 class MeasuredBase:
     provider: VllmProvider
     log: CallLog
+    trace: GenerationTrace
 
     async def sample(
         self, prompt: str, *, n: int, temperature: float, max_tokens: int
     ) -> list[str]:
         self.log.calls += 1
+        self.trace(
+            "base_request", call=self.log.calls, prefix=prompt, n=n, temperature=temperature,
+            max_tokens=max_tokens,
+        )
         try:
-            return await self.provider.sample(
+            texts = await self.provider.sample(
                 prompt, n=n, temperature=temperature, max_tokens=max_tokens
             )
+            self.trace(
+                "base_response", call=self.log.calls, continuations=texts,
+                completions=self.provider.completion_metadata,
+                usage=self.provider.usage.model_dump() if self.provider.usage else None,
+            )
+            return texts
         finally:
             self.log.record(self.provider.usage)
 
@@ -163,11 +182,15 @@ class MeasuredBase:
 class MeasuredFrontier:
     provider: CodexProvider | OpenAICompatibleProvider
     log: CallLog
+    trace: GenerationTrace
 
     async def decide(self, prompt: str, output_schema: dict[str, object]) -> str:
         self.log.calls += 1
+        self.trace("frontier_request", turn=self.log.calls, prompt=prompt, schema=output_schema)
         try:
-            return await self.provider.decide(prompt, output_schema)
+            raw = await self.provider.decide(prompt, output_schema)
+            self.trace("frontier_response", turn=self.log.calls, raw=raw)
+            return raw
         finally:
             self.log.record(self.provider.usage)
 
@@ -214,7 +237,10 @@ async def _generate(
         (completion,) = await base.sample(
             prompt, n=1, temperature=1.05, max_tokens=min(args.base_token_budget, 400)
         )
-        text = completion.split("\nBrief:", 1)[0].strip()
+        draft, stop, _ = completion.partition("\nBrief:")
+        if stop:
+            base.trace("completion_trimmed", reason="next_example_marker", end=len(draft))
+        text = draft.strip()
     else:
         events = []
         request = RunRequest(
@@ -227,13 +253,15 @@ async def _generate(
             base_token_budget=args.base_token_budget,
             copy_from_brief=False if strategy == "paper" and task["genre"] == "creative" else None,
         )
-        async with aclosing(run(request, base, frontier)) as iterator:
+        async with aclosing(run(request, base, frontier, trace=base.trace)) as iterator:
             async for event in iterator:
                 if event.type == "result":
                     return {
                         "text": event.text,
                         "provenance": event.provenance.model_dump(),
                         "copy_rate": event.copy_rate,
+                        "fallback_reason": event.fallback_reason,
+                        "segments": [segment.model_dump() for segment in event.segments],
                         "base_tokens_reserved": event.base_tokens_reserved,
                         "frontier_prompt_tokens_estimated": event.frontier_prompt_tokens_estimated,
                         "events": events,
@@ -253,7 +281,7 @@ def _configuration(args: argparse.Namespace, settings: Settings) -> dict[str, An
     for path in (Path(__file__), *sorted((ROOT / "thecla").glob("*.py"))):
         code.update(path.read_bytes())
     return {
-        "schema_version": 1,
+        "schema_version": 2,
         "implementation_sha256": code.hexdigest(),
         "seed": args.seed,
         "top_p": args.top_p,
@@ -337,8 +365,9 @@ async def evaluate(args: argparse.Namespace) -> list[dict[str, Any]]:
                             "status": "failed",
                             "started_at": datetime.now(UTC).isoformat(),
                         }
-                        local = MeasuredBase(base, CallLog())
-                        agent = MeasuredFrontier(frontier, CallLog())
+                        trace = GenerationTrace([])
+                        local = MeasuredBase(base, CallLog(), trace)
+                        agent = MeasuredFrontier(frontier, CallLog(), trace)
                         memory: list[int] = []
                         memory_task = (
                             asyncio.create_task(_gpu_memory_samples(memory))
@@ -358,6 +387,7 @@ async def evaluate(args: argparse.Namespace) -> list[dict[str, Any]]:
                             row["error"] = f"{type(exc).__name__}: {exc}"
                         finally:
                             row.update(
+                                trace=trace.entries,
                                 latency_s=perf_counter() - started,
                                 finished_at=datetime.now(UTC).isoformat(),
                                 base_usage=local.log.summary(),
