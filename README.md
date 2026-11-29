@@ -8,15 +8,10 @@ Requires [uv](https://docs.astral.sh/uv/), Python 3.12+, Node.js 22.12+ (or 24),
 
 ### 1. Serve a base model
 
-For an 8 GiB NVIDIA GPU with the dependencies and model files below already installed, start vLLM from the repository root:
 
 ```sh
 bash scripts/serve-vllm.sh
 ```
-
-Leave that terminal open while using Thecla. The launcher uses `.venv-vllm/bin/vllm` directly. In another terminal, check readiness with `curl -fsS http://127.0.0.1:8001/health`.
-
-For first-time setup, install [vLLM with GPU support](https://docs.vllm.ai/en/stable/getting_started/installation/gpu/) and its [GGUF plugin](https://docs.vllm.ai/en/stable/features/quantization/gguf/) in the separate environment and download the 4-bit checkpoint and tokenizer:
 
 ```sh
 uv venv --python 3.12 .venv-vllm
@@ -39,9 +34,7 @@ done
 bash scripts/serve-vllm.sh
 ```
 
-The GGUF file is about 5 GB. The fixed 384 MiB KV cache and 2,048-token context were verified on an 8 GiB RTX 3070 Ti. GGUF support is experimental; match the PyTorch CUDA backend to the vLLM wheel and driver.
 
-On a GPU with enough VRAM for full-precision weights and cache, use the vLLM executable from your installation with an unquantized checkpoint:
 
 ```sh
 .venv-vllm/bin/vllm serve Qwen/Qwen3-8B-Base --host 127.0.0.1 --port 8001
