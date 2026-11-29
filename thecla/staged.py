@@ -138,6 +138,8 @@ _DOCUMENT_BREAK = re.compile(
 )
 _SOURCE_BREAK = re.compile(r"(?<=[.!?])\s+|\n+")
 _TERMS = re.compile(r"\b[^\W_]{3,}\b")
+_WORD_RANGE = re.compile(r"\b([1-9][0-9]{1,3})\s*(?:[-–—]|to)\s*"
+                         r"([1-9][0-9]{1,3})[\s-]+words?\b", re.IGNORECASE)
 
 
 def _utf8_window(text: str, budget: int, *, tail: bool = False) -> str:
@@ -147,9 +149,11 @@ def _utf8_window(text: str, budget: int, *, tail: bool = False) -> str:
     return (data[-budget:] if tail else data[:budget]).decode(errors="ignore")
 
 
-def _sample_prefix(unit: Unit, written: list[str], context: str) -> str:
+def _sample_prefix(
+    unit: Unit, written: list[str], context: str, *, trace: Trace | None = None
+) -> str:
     anchor = _utf8_window(unit.anchor, 700 if context else 850)
-    notes = ""
+    notes = evidence = ""
     if context:
         evidence_budget = min(900, _PREFIX_BYTES - len(anchor.encode()) - 35)
         if len(context.encode()) <= evidence_budget:
@@ -170,9 +174,15 @@ def _sample_prefix(unit: Unit, written: list[str], context: str) -> str:
             evidence = "\n".join(sentences[i] for i in sorted(selected))
         if evidence:
             notes = f"Source notes:\n{evidence}\n\nDraft:\n"
-    history = _utf8_window(
-        "\n\n".join(written), _PREFIX_BYTES - len((notes + anchor).encode()) - 2, tail=True
-    )
+    prior = "\n\n".join(written)
+    history = _utf8_window(prior, _PREFIX_BYTES - len((notes + anchor).encode()) - 2, tail=True)
+    if trace:
+        trace(
+            "base_context", anchor_bytes=len(unit.anchor.encode()),
+            included_anchor_bytes=len(anchor.encode()), context_bytes=len(context.encode()),
+            included_context_bytes=len(evidence.encode()), history_bytes=len(prior.encode()),
+            included_history_bytes=len(history.encode()), prefix_byte_limit=_PREFIX_BYTES,
+        )
     return notes + (f"{history}\n\n" if history else "") + anchor
 
 
@@ -270,6 +280,12 @@ async def run_staged(
     if not 1 <= len(plan.units) <= 6:
         raise HaloError("The document plan must have between one and six writing units.")
     plan_text = plan.model_dump_json()
+    word_range = _WORD_RANGE.search(request.brief)
+    target_words = None
+    if word_range:
+        minimum, maximum = map(int, word_range.groups())
+        if minimum <= maximum:
+            target_words = (minimum + maximum) // 2
     registry = SpanRegistry()
     samples: dict[int, str] = {}
     user_sources = {1: request.context} if request.context and not planned else {}
@@ -351,7 +367,7 @@ async def run_staged(
                 # Divide the tokens among pending units to avoid starving the ending.
                 tokens = min(_SAMPLE_TOKENS, max(48, remaining // (len(plan.units) - index)))
                 n = min(3, max(1, remaining // (tokens * (len(plan.units) - index))))
-                prefix = _sample_prefix(unit, written, request.context)
+                prefix = _sample_prefix(unit, written, request.context, trace=trace)
                 reserved += n * tokens
                 calls += 1
                 yield SamplingEvent(
@@ -403,6 +419,14 @@ async def run_staged(
                 "draft prose. Keep this unit within its planned scope. Follow exact headings "
                 "and paragraph counts across the full text."
             )
+            if target_words is not None:
+                completed_words = sum(len(section.split()) for section in written)
+                unit_words = max(1, (target_words - completed_words) // (len(plan.units) - index))
+                unit_prompt += (
+                    f" Aim for about {unit_words} words in this unit to meet the requested "
+                    "document length. Develop the points with specific details supported by "
+                    "the brief and evidence."
+                )
             instruction = unit_prompt + "\n" + copy_rules + "\nAvailable passages:\n" + passage_rows
             visible = {item.id: item.text for item in accepted}
             offered = None
