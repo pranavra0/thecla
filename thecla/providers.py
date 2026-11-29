@@ -32,6 +32,27 @@ class CodexModel(BaseModel):
     is_default: bool = Field(validation_alias="isDefault")
 
 
+class Usage(BaseModel):
+    input_tokens: int = Field(ge=0)
+    output_tokens: int = Field(ge=0)
+    cached_input_tokens: int | None = Field(default=None, ge=0)
+    context_window: int | None = Field(default=None, gt=0)
+
+
+def _completion_usage(body: object) -> Usage | None:
+    if not isinstance(body, dict) or not isinstance(raw := body.get("usage"), dict):
+        return None
+    details = raw.get("prompt_tokens_details")
+    try:
+        return Usage(
+            input_tokens=raw.get("prompt_tokens"),
+            output_tokens=raw.get("completion_tokens"),
+            cached_input_tokens=details.get("cached_tokens") if isinstance(details, dict) else None,
+        )
+    except ValidationError:
+        return None
+
+
 def _versioned_url(base_url: str, suffix: str) -> str:
     root = base_url.rstrip("/")
     if not root.endswith("/v1"):
@@ -52,23 +73,32 @@ class VllmProvider:
         base_url: str,
         model: str,
         api_key: str | None = None,
+        *,
+        seed: int | None = None,
+        top_p: float = 0.95,
     ) -> None:
         self.client = client
         self.url = _versioned_url(base_url, "completions")
         self.model = model
         self.api_key = api_key
+        self.seed = seed
+        self.top_p = top_p
+        self.usage: Usage | None = None
 
     async def sample(
         self, prompt: str, *, n: int, temperature: float, max_tokens: int
     ) -> list[str]:
+        self.usage = None
         payload = {
             "model": self.model,
             "prompt": prompt,
             "n": n,
             "temperature": temperature,
-            "top_p": 0.95,
+            "top_p": self.top_p,
             "max_tokens": max_tokens,
         }
+        if self.seed is not None:
+            payload["seed"] = self.seed
         try:
             response = await self.client.post(
                 self.url, json=payload, headers=_auth_headers(self.api_key)
@@ -93,6 +123,7 @@ class VllmProvider:
             ordered[index] = text
         if any(text is None for text in ordered):
             raise ProviderError("vLLM returned incomplete completion choices")
+        self.usage = _completion_usage(body)
         return [text for text in ordered if text is not None]
 
 
@@ -110,8 +141,10 @@ class OpenAICompatibleProvider:
         self.url = _versioned_url(base_url, "chat/completions")
         self.model = model
         self.api_key = api_key
+        self.usage: Usage | None = None
 
     async def decide(self, prompt: str, output_schema: dict[str, object]) -> str:
+        self.usage = None
         payload = {
             "model": self.model,
             "messages": [{"role": "user", "content": prompt}],
@@ -138,6 +171,7 @@ class OpenAICompatibleProvider:
             raise ProviderError("OpenAI-compatible provider returned no assistant content") from exc
         if not isinstance(content, str):
             raise ProviderError("OpenAI-compatible provider returned non-text assistant content")
+        self.usage = _completion_usage(body)
         return content
 
 
@@ -149,9 +183,15 @@ class CodexProvider:
         model: str | None = None,
         executable: str = "codex",
         home: Path | None = None,
+        *,
+        effort: str | None = None,
+        turn_timeout: float = 180,
     ) -> None:
         self.model = model
         self.executable = executable
+        self.effort = effort
+        self.turn_timeout = turn_timeout
+        self.usage: Usage | None = None
         default_home = Path.home() / ".local/share/thecla/codex"
         configured_home = os.environ.get("THECLA_CODEX_HOME")
         self.home = Path(home) if home is not None else Path(configured_home or default_home)
@@ -359,6 +399,7 @@ class CodexProvider:
     ) -> str:
         selected_model = model if model is not None else self.model
         async with self._lock:
+            self.usage = None
             try:
                 await self._start()
                 account_result = await self._rpc("account/read", {"refreshToken": False})
@@ -393,11 +434,17 @@ class CodexProvider:
                 }
                 if selected_model:
                     start["model"] = selected_model
+                if self.effort:
+                    start["effort"] = self.effort
                 started = await self._rpc("turn/start", start)
                 turn = started.get("turn")
                 if not isinstance(turn, dict) or not isinstance(turn.get("id"), str):
                     raise ProviderError("Codex did not return a turn identifier")
-                answer = await self._read_turn(turn["id"])
+                try:
+                    async with asyncio.timeout(self.turn_timeout):
+                        answer = await self._read_turn(turn["id"])
+                except TimeoutError as exc:
+                    raise ProviderError("Codex inference timed out") from exc
                 await self._rpc("thread/unsubscribe", {"threadId": thread_id})
                 return answer
             except asyncio.CancelledError:
@@ -416,10 +463,7 @@ class CodexProvider:
             raise ProviderError("Codex app-server is not running")
         answer: str | None = None
         while True:
-            try:
-                line = await asyncio.wait_for(process.stdout.readline(), timeout=600)
-            except TimeoutError as exc:
-                raise ProviderError("Codex inference timed out") from exc
+            line = await process.stdout.readline()
             if not line:
                 raise ProviderError("Codex app-server exited during inference")
             try:
@@ -434,6 +478,17 @@ class CodexProvider:
             method = message.get("method")
             params = message.get("params")
             if not isinstance(params, dict):
+                continue
+            if method == "thread/tokenUsage/updated" and params.get("turnId") == turn_id:
+                usage = params.get("tokenUsage")
+                if isinstance(usage, dict) and isinstance(total := usage.get("total"), dict):
+                    with suppress(ValidationError):
+                        self.usage = Usage(
+                            input_tokens=total.get("inputTokens"),
+                            output_tokens=total.get("outputTokens"),
+                            cached_input_tokens=total.get("cachedInputTokens"),
+                            context_window=usage.get("modelContextWindow"),
+                        )
                 continue
             if method == "item/completed" and params.get("turnId") == turn_id:
                 item = params.get("item")

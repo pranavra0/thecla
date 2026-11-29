@@ -314,6 +314,15 @@ summary { color: var(--muted); font-size: .875rem; line-height: 1.6; }
 }
 .provenance-legend > span { display: flex; align-items: center; gap: .375rem; }
 .provenance-legend i { width: .5rem; height: .5rem; border-radius: 50%; }
+.provenance-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: .625rem 1rem;
+  margin: .75rem 0;
+  font-size: .8125rem;
+}
+.provenance-stats dt { color: var(--muted); }
+.provenance-stats dd { margin: .125rem 0 0; font-variant-numeric: tabular-nums; }
 .legend-frontier { background: var(--frontier); }
 .legend-base { background: var(--base); }
 .legend-user { background: var(--source); }

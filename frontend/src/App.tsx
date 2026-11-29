@@ -30,6 +30,15 @@ const SegmentSchema = z.discriminatedUnion('kind', [
     end: z.number().int().nonnegative(),
   }),
 ]);
+const ProvenanceSchema = z.object({
+  base_token_fraction: z.number(),
+  frontier_token_fraction: z.number(),
+  user_token_fraction: z.number(),
+  exact_copied_byte_fraction: z.number(),
+  boundary_straddling_tokens: z.number().int(),
+  selected_spans: z.number().int(),
+  sample_utilization_rate: z.number().nullable(),
+});
 const RunEventSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('sampling'), call: z.number().int(), prompt: z.string(), n: z.number().int(), temperature: z.number(), max_tokens: z.number().int() }),
   z.object({ type: z.literal('samples'), call: z.number().int(), samples: z.array(z.object({ id: z.number().int(), text: z.string() })) }),
@@ -37,6 +46,7 @@ const RunEventSchema = z.discriminatedUnion('type', [
   z.object({
     type: z.literal('result'), text: z.string(), copy_rate: z.number(), copied_tokens: z.number().int(), total_tokens: z.number().int(),
     sample_calls: z.number().int(), segments: z.array(SegmentSchema),
+    provenance: ProvenanceSchema.optional(),
   }),
   z.object({ type: z.literal('error'), message: z.string() }),
 ]);
@@ -382,6 +392,17 @@ export default function App() {
               <div className="draft-footer"><button className="button button-outline" type="button" onClick={() => void copyDraft()}>{copied ? 'Copied' : 'Copy'}</button></div>
               <details className="provenance"><summary>Provenance</summary>
                 <div className="provenance-legend"><span><i className="legend-frontier" />Frontier-generated</span><span><i className="legend-base" />Local-model sample</span><span><i className="legend-user" />Your supplied text</span></div>
+                {result.provenance && <dl className="provenance-stats">
+                  <div><dt>Frontier share</dt><dd>{formatPercent(result.provenance.frontier_token_fraction)}</dd></div>
+                  <div><dt>Local model share</dt><dd>{formatPercent(result.provenance.base_token_fraction)}</dd></div>
+                  <div><dt>Supplied text share</dt><dd>{formatPercent(result.provenance.user_token_fraction)}</dd></div>
+                  <div><dt>Copied bytes</dt><dd>{formatPercent(result.provenance.exact_copied_byte_fraction)}</dd></div>
+                  <div><dt>Selected passages</dt><dd>{result.provenance.selected_spans}</dd></div>
+                  <div><dt>Tokens crossing passage boundaries</dt><dd>{result.provenance.boundary_straddling_tokens}</dd></div>
+                  {result.provenance.sample_utilization_rate !== null && (
+                    <div><dt>Samples used</dt><dd>{formatPercent(result.provenance.sample_utilization_rate)}</dd></div>
+                  )}
+                </dl>}
                 {result.segments.length ? (
                   <ol className="segment-list">
                     {result.segments.map((segment, index) => {

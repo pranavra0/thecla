@@ -72,21 +72,33 @@ Set environment variables before starting the backend.
 | `THECLA_BASE_URL` | `http://127.0.0.1:8001/v1` |
 | `THECLA_BASE_MODEL` | `Qwen/Qwen3-8B-Base`; must match the served model name |
 | `THECLA_BASE_API_KEY` | Optional bearer key for the base server |
+| `THECLA_BASE_TOP_P` | `0.95` |
+| `THECLA_FRONTIER_TOKEN_BUDGET` | `16384` estimated framing-free frontier input tokens per decision |
 | `THECLA_FRONTIER_PROVIDER` | `codex`; set `openai-compatible` to use a chat-completions endpoint with JSON Schema output |
 | `THECLA_FRONTIER_MODEL` | Codex default if unset; required for `openai-compatible` |
 | `THECLA_FRONTIER_URL` | `https://api.openai.com/v1`; only used for `openai-compatible` |
 | `THECLA_FRONTIER_API_KEY` | Bearer key for `openai-compatible`; separate from ChatGPT sign-in |
 | `THECLA_CODEX_BIN` | `codex` |
+| `THECLA_CODEX_EFFORT` | Model default if unset |
+| `THECLA_CODEX_TURN_TIMEOUT` | `180` seconds per generation turn |
 | `THECLA_CODEX_HOME` | `~/.local/share/thecla/codex` |
 
-The application core uses independent `BaseProvider` and `FrontierProvider` protocols. It assembles drafts in memory, accounts for UTF-8 byte overlap on the tokenization of the final document (`o200k_base`), and reports the achieved copy rate. Set the copy target to 0% for a frontier-only draft. A positive target requires copied passages. A draft that reaches the target using supplied text can skip local sampling. If a sampled draft falls short, the app asks for a revision and shows any remaining shortfall alongside the result. Each prefix can be sampled twice per run. Once the app has samples, it asks for a candidate after every two sampling calls and stops after repeated decisions that make no progress. The first tokenization may download the public tokenizer vocabulary. This app implements HALO generation, not the paper's benchmark harness or detector and watermark experiments.
+The default strategy presents stable passage IDs to the frontier. It preserves older samples for assembly and prioritizes sources from the latest checked draft and recent alternatives when building the next prompt. The in-memory run state is reconstructed into bounded messages for fresh Codex turns. The input budget uses `o200k_base` as an estimate. Leave headroom for provider instructions, schemas, and generated output when setting it for a smaller model.
+
+The copy rate counts final-document tokens that overlap at least one copied byte. The Provenance panel also shows per-source token shares weighted by overlap, exact copied bytes, boundary-straddling tokens, and sample utilization. Supplied text carries user-source attribution regardless of authorship. Set the copy target to 0% for frontier-only writing. The registry aims for a positive target using relevant passages. If the sampling budget runs out, it can return an original draft with the achieved rate. The brief guides generation and is excluded from the default copy pool. An API caller can opt in with `copy_from_brief`.
+
+The API and evaluation CLI support the registry, legacy, and paper-calibrated strategies. The API also accepts a `base_token_budget` that caps the total maximum generation tokens reserved by sampling calls. The first tokenization may download the public tokenizer vocabulary.
+
+The GGUF launcher defaults to a 2,048-token context and a 384 MiB KV cache with prefix caching. Override `THECLA_VLLM_CONTEXT_TOKENS`, `THECLA_VLLM_MAX_SEQS`, `THECLA_VLLM_BATCH_TOKENS`, `THECLA_VLLM_KV_CACHE_BYTES`, or `THECLA_VLLM_GPU_UTILIZATION` when tuning the deployment. Set `THECLA_VLLM_PREFIX_CACHE=0` for a cache ablation.
+
+See the [technical audit](docs/AUDIT.md), [generation evaluation guide](docs/EVALUATION.md), and [offline detector evaluation guide](docs/DETECTORS.md), and [local experiment results](docs/EXPERIMENTS.md).
 
 ## Checks
 
 ```sh
-uv run ruff check thecla tests
-uv run ty check thecla tests
-uv run pytest -q tests/test_halo.py tests/test_providers.py tests/test_server.py
+uv run ruff check thecla tests evaluation
+uv run ty check thecla tests evaluation
+uv run pytest -q
 npm --prefix frontend run typecheck
 npm --prefix frontend run build
 ```

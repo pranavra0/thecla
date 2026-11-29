@@ -54,7 +54,8 @@ async def test_multiround_sample_copy_check_and_submit() -> None:
     events = [
         event.model_dump(mode="json")
         async for event in run(
-            RunRequest(brief="Write a scene", context="extra context"), base, frontier
+            RunRequest(brief="Write a scene", context="extra context", copy_from_brief=True),
+            base, frontier,
         )
     ]
 
@@ -238,3 +239,165 @@ async def test_sampling_pauses_until_frontier_provides_a_candidate() -> None:
     assert "Sampling is paused" in frontier.prompts[2]
     assert "Check a candidate using existing sources" in frontier.prompts[3]
     assert events[-1].model_dump()["text"] == "A fishing boat."
+
+
+@pytest.mark.asyncio
+async def test_registry_resolves_cross_paragraph_unicode_range_and_reports_waste() -> None:
+    passage = "  Café.  東京。\n\n  🌿 grows.  "
+    base = FakeBase([[passage, passage, " ", "Another option."]])
+    frontier = FakeFrontier([
+        {"action": "sample", "prompt": "First words"},
+        {"action": "submit", "draft": "<copy span=g0.p0s0 through=u1.p0s0/>"},
+        {"action": "submit", "draft": "<copy span=g0.p0s0 through=g0.p1s0/>"},
+    ])
+
+    result = [
+        event.model_dump()
+        async for event in run(RunRequest(brief="A task.", context="A reference."), base, frontier)
+    ][-1]
+
+    assert "same source" in frontier.prompts[-1]
+    assert result["text"] == "Café.  東京。\n\n  🌿 grows."
+    assert result["segments"][0]["start"] == 2
+    provenance = result["provenance"]
+    assert provenance["base_token_fraction"] == provenance["exact_copied_byte_fraction"] == 1
+    assert provenance["selected_spans"] == 1
+    assert provenance["unused_samples"] == 1
+    assert provenance["rejected_samples"] == 2
+    assert provenance["sample_utilization_rate"] == 0.5
+
+
+@pytest.mark.asyncio
+async def test_overlapping_selections_count_output_bytes_and_mixed_token_shares() -> None:
+    base = FakeBase([["café!"]])
+    frontier = FakeFrontier([
+        {"action": "sample", "prompt": "A greeting"},
+        {
+            "action": "submit",
+            "draft": " caf<copy gen=0 c0=3 c1=4/><copy gen=0 start=3 end=5/>",
+        },
+    ])
+    result = [
+        event.model_dump() async for event in run(
+            RunRequest(brief="A greeting", copy_target=0.5), base, frontier
+        )
+    ][-1]
+
+    assert result["text"] == " caféé!"
+    provenance = result["provenance"]
+    assert result["copy_rate"] == 1.0
+    assert provenance["exact_copied_byte_fraction"] == pytest.approx(5 / 9)
+    token_share = provenance["base_token_fraction"] + provenance["frontier_token_fraction"]
+    assert token_share == pytest.approx(1)
+    assert provenance["boundary_straddling_tokens"] == 1
+    assert provenance["selected_spans"] == 2
+    assert provenance["mean_span_codepoints"] == provenance["median_span_codepoints"] == 1.5
+    assert provenance["selected_samples"] == 1
+
+
+@pytest.mark.asyncio
+async def test_registry_keeps_checked_sources_within_input_budget() -> None:
+    preferred = "Keep this passage with the checked draft."
+    alternative = " ".join(f"alternative{i}" for i in range(600))
+    base = FakeBase([[preferred], [alternative]])
+    frontier = FakeFrontier([
+        {"action": "sample", "prompt": "Opening", "max_tokens": 100},
+        {"action": "check_copy_rate", "draft": "<copy span=g0.all/>"},
+        {"action": "sample", "prompt": "Next section", "max_tokens": 100},
+        {"action": "submit", "draft": "<copy span=g0.all/>"},
+    ])
+    result = [
+        event.model_dump() async for event in run(
+            RunRequest(brief="A brief", frontier_token_budget=1024, base_token_budget=150),
+            base, frontier,
+        )
+    ][-1]
+
+    assert [item[1:] for item in base.calls] == [(1, 1.05, 100), (1, 1.05, 50)]
+    assert "GEN SOURCE 0" in frontier.prompts[-1]
+    assert "GEN SOURCE 1" not in frontier.prompts[-1]
+    assert "Sampling budget exhausted" in frontier.prompts[-1]
+    assert result["base_tokens_reserved"] == 150
+    assert result["max_frontier_prompt_tokens_estimated"] <= 1024
+
+
+@pytest.mark.asyncio
+async def test_oversized_required_material_fails_before_inference() -> None:
+    base = FakeBase([])
+    frontier = FakeFrontier([])
+    request = RunRequest(brief="Write a summary", context="abc " * 2000, frontier_token_budget=1024)
+    with pytest.raises(HaloError, match="above the 1,024-token input budget"):
+        async for _ in run(request, base, frontier):
+            pytest.fail("No event should precede the context error")
+    assert frontier.prompts == []
+    assert base.calls == []
+
+
+@pytest.mark.asyncio
+async def test_paper_strategy_uses_calibrated_defaults() -> None:
+    base = FakeBase([["A passage."]])
+    frontier = FakeFrontier([
+        {"action": "sample", "prompt": "An opening"},
+        {"action": "submit", "draft": "<copy gen=0 start=0 end=10/>"},
+    ])
+    _ = [
+        event async for event in run(RunRequest(brief="Write a draft", strategy="paper"),
+                                     base, frontier)
+    ]
+    assert base.calls == [("An opening", 1, 1.1, 200)]
+    assert "Defaults: n=1, temperature=1.1, max_tokens=200." in frontier.prompts[0]
+
+
+@pytest.mark.asyncio
+async def test_registry_does_not_copy_brief_and_allows_shortfall_after_sampling() -> None:
+    base = FakeBase([["An irrelevant continuation."]])
+    frontier = FakeFrontier([
+        {"action": "sample", "prompt": "The lighthouse"},
+        {"action": "submit", "draft": "<copy user=0 c0=0 c1=5/>"},
+        {"action": "submit", "draft": "The keeper brought the dog home."},
+        {"action": "submit", "draft": "The keeper carried the dog home."},
+    ])
+    request = RunRequest(brief="Write about a dog", sample_budget=1)
+    events = [event.model_dump() async for event in run(request, base, frontier)]
+
+    assert "USER SOURCE 0 (" not in frontier.prompts[0]
+    assert "Unknown user source ID 0" in frontier.prompts[2]
+    assert "Revise with relevant source passages" in frontier.prompts[3]
+    assert events[-1]["text"] == "The keeper carried the dog home."
+    assert events[-1]["copy_rate"] == 0
+    assert events[-1]["provenance"]["frontier_token_fraction"] == 1
+
+
+@pytest.mark.asyncio
+async def test_registry_retries_directly_after_repeated_bad_pointers_on_exhaustion() -> None:
+    base = FakeBase([["An irrelevant continuation."]])
+    frontier = FakeFrontier([
+        {"action": "sample", "prompt": "The lighthouse"},
+        {"action": "submit", "draft": "<copy span=u1.p0/>"},
+        {"action": "submit", "draft": "<copy user=1 c0=0 c1=3/>"},
+        {"action": "submit", "draft": "The lighthouse keeper found the dog."},
+    ])
+    request = RunRequest(brief="Write about a dog", sample_budget=1)
+    result = [event.model_dump() async for event in run(request, base, frontier)][-1]
+
+    assert "Use no copy pointers" in frontier.prompts[-1]
+    assert "COPY SOURCES" not in frontier.prompts[-1]
+    assert result["sample_calls"] == 1
+    assert result["copy_rate"] == 0
+
+
+@pytest.mark.asyncio
+async def test_zero_target_cannot_sample_or_submit_copy_pointers() -> None:
+    base = FakeBase([])
+    frontier = FakeFrontier([
+        {"action": "sample", "prompt": "A greeting"},
+        {"action": "submit", "draft": "<copy user=1 c0=0 c1=7/>"},
+        {"action": "submit", "draft": "Welcome"},
+    ])
+    request = RunRequest(brief="Write a greeting", context="Welcome", copy_target=0)
+    result = [event.model_dump() async for event in run(request, base, frontier)][-1]
+
+    assert not base.calls
+    assert all("Use no copy pointers" in prompt for prompt in frontier.prompts)
+    assert result["text"] == "Welcome"
+    assert result["copy_rate"] == 0

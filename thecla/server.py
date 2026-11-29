@@ -35,11 +35,15 @@ class Settings(BaseSettings):
     base_url: AnyHttpUrl = AnyHttpUrl("http://127.0.0.1:8001/v1")
     base_model: str = "Qwen/Qwen3-8B-Base"
     base_api_key: SecretStr | None = None
+    base_top_p: float = Field(default=0.95, gt=0, le=1)
     frontier_provider: FrontierKind = "codex"
     frontier_model: str | None = None
+    frontier_token_budget: int = Field(default=16_384, ge=1024, le=128_000)
     frontier_url: AnyHttpUrl = AnyHttpUrl("https://api.openai.com/v1")
     frontier_api_key: SecretStr | None = None
     codex_bin: str = "codex"
+    codex_effort: str | None = None
+    codex_turn_timeout: float = Field(default=180, gt=0)
     codex_home: Path = Path("~/.local/share/thecla/codex")
 
     @model_validator(mode="after")
@@ -119,12 +123,15 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 str(config.base_url),
                 config.base_model,
                 config.base_api_key.get_secret_value() if config.base_api_key else None,
+                top_p=config.base_top_p,
             )
             if config.frontier_provider == "codex":
                 codex = CodexProvider(
                     config.frontier_model,
                     config.codex_bin,
                     config.codex_home.expanduser().resolve(),
+                    effort=config.codex_effort,
+                    turn_timeout=config.codex_turn_timeout,
                 )
                 try:
                     yield {"providers": Providers(base, codex, codex)}
@@ -207,8 +214,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             if not any(model.id == payload.codex_model for model in models):
                 raise HTTPException(422, "The selected Codex model is no longer available.")
             frontier = CodexFrontier(codex, payload.codex_model)
+        token_budget = config.frontier_token_budget
+        if "frontier_token_budget" in payload.model_fields_set:
+            token_budget = min(payload.frontier_token_budget, token_budget)
+        bounded = payload.model_copy(update={"frontier_token_budget": token_budget})
         return StreamingResponse(
-            run_stream(payload, providers.base, frontier),
+            run_stream(bounded, providers.base, frontier),
             media_type="application/x-ndjson",
             headers={"Cache-Control": "no-store", "X-Accel-Buffering": "no"},
         )
