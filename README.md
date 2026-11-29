@@ -79,7 +79,7 @@ Set environment variables before starting the backend.
 | `THECLA_CODEX_BIN` | `codex` |
 | `THECLA_CODEX_HOME` | `~/.local/share/thecla/codex` |
 
-The application core uses independent `BaseProvider` and `FrontierProvider` protocols. It assembles drafts in memory, accounts for UTF-8 byte overlap on the tokenization of the final document (`o200k_base`), and reports the achieved copy rate without padding to hit a target. The first tokenization may download the public tokenizer vocabulary. This app implements HALO generation, not the paper's benchmark harness or detector and watermark experiments.
+The application core uses independent `BaseProvider` and `FrontierProvider` protocols. It assembles drafts in memory, accounts for UTF-8 byte overlap on the tokenization of the final document (`o200k_base`), and reports the achieved copy rate. Set the copy target to 0% for a frontier-only draft. A positive target requires copied passages. A draft that reaches the target using supplied text can skip local sampling. If a sampled draft falls short, the app asks for a revision and shows any remaining shortfall alongside the result. Each prefix can be sampled twice per run. Once the app has samples, it asks for a candidate after every two sampling calls and stops after repeated decisions that make no progress. The first tokenization may download the public tokenizer vocabulary. This app implements HALO generation, not the paper's benchmark harness or detector and watermark experiments.
 
 ## Checks
 

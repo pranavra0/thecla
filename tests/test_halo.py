@@ -4,7 +4,7 @@ import json
 
 import pytest
 
-from thecla.halo import CopySegment, FrontierSegment, RunRequest, _copy_counts, run
+from thecla.halo import CopySegment, FrontierSegment, HaloError, RunRequest, _copy_counts, run
 
 
 class FakeBase:
@@ -129,3 +129,90 @@ async def test_bad_pointer_feedback_and_sample_budget_exhaustion() -> None:
     assert "budget exhausted" in frontier.prompts[2]
     assert "Unknown gen source ID 9" in frontier.prompts[3]
     assert "checked" not in [event["type"] for event in events]
+
+
+@pytest.mark.asyncio
+async def test_positive_target_rejects_frontier_only_even_after_sampling() -> None:
+    base = FakeBase([["The jar rattled."]])
+    frontier = FakeFrontier([
+        {"action": "submit", "draft": "A story from the frontier."},
+        {"action": "sample", "prompt": "In the lunar dust,"},
+        {"action": "submit", "draft": "The jar rattled."},
+        {"action": "submit", "draft": "<copy gen=0 c0=0 c1=16/>"},
+    ])
+    events = [event async for event in run(RunRequest(brief="Write a moon story"), base, frontier)]
+
+    assert [event.type for event in events] == ["sampling", "samples", "result"]
+    assert events[-1].model_dump()["copy_rate"] == 1
+    assert "Draft copied 0.0%" in frontier.prompts[1]
+    assert "Draft copied 0.0%" in frontier.prompts[3]
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("target", "draft"), [(0.0, "Original"), (0.7, "<copy user=1 c0=0 c1=8/>")]
+)
+async def test_direct_submissions_that_meet_target(target: float, draft: str) -> None:
+    base = FakeBase([])
+    frontier = FakeFrontier([{"action": "submit", "draft": draft}])
+    request = RunRequest(brief="Write a title", context="Original", copy_target=target)
+    events = [event async for event in run(request, base, frontier)]
+
+    assert [event.type for event in events] == ["result"]
+    assert events[-1].model_dump()["text"] == "Original"
+    assert not base.calls
+
+
+@pytest.mark.asyncio
+async def test_below_target_sourced_draft_gets_a_revision_opportunity() -> None:
+    base = FakeBase([["Moon."]])
+    submit: dict[str, object] = {
+        "action": "submit", "draft": "<copy gen=0 c0=0 c1=5/> What a long way from home."
+    }
+    frontier = FakeFrontier([{"action": "sample", "prompt": "Look up."}, submit, submit.copy()])
+    events = [event async for event in run(RunRequest(brief="Write a story"), base, frontier)]
+
+    assert [event.type for event in events] == ["sampling", "samples", "result"]
+    assert 0 < events[-1].model_dump()["copy_rate"] < 0.7
+    assert "Revise with relevant source passages" in frontier.prompts[-1]
+
+
+@pytest.mark.asyncio
+async def test_repeat_prefixes_cannot_exhaust_the_sample_budget() -> None:
+    base = FakeBase([["A lighthouse.", " "], [" A lighthouse."]])
+    frontier = FakeFrontier([
+        {"action": "sample", "prompt": prompt}
+        for prompt in ["The coastline", "The  coastline", "The\ncoastline"] * 2
+    ])
+    events = []
+    with pytest.raises(HaloError, match="Generation stalled.*already been sampled twice"):
+        async for event in run(RunRequest(brief="Write about the coast"), base, frontier):
+            events.append(event)
+
+    assert len(base.calls) == 2
+    assert len(frontier.prompts) == 5
+    assert events[1].model_dump()["samples"] == [{"id": 0, "text": "A lighthouse."}]
+    assert events[3].model_dump()["samples"] == []
+    assert "no new nonempty continuations" in frontier.prompts[2]
+
+
+@pytest.mark.asyncio
+async def test_sampling_pauses_until_frontier_provides_a_candidate() -> None:
+    base = FakeBase([["A lighthouse."], ["The pier."], ["A fishing boat."]])
+    frontier = FakeFrontier([
+        {"action": "sample", "prompt": "Opening"},
+        {"action": "sample", "prompt": "Another opening"},
+        {"action": "sample", "prompt": "Ending"},
+        {"action": "check_copy_rate", "draft": "<copy gen=0 c0=0 c1=13/>"},
+        {"action": "sample", "prompt": "Ending"},
+        {"action": "submit", "draft": "<copy gen=2 c0=0 c1=15/>"},
+    ])
+    request = RunRequest(brief="Write about the coast")
+    events = [event async for event in run(request, base, frontier)]
+
+    assert [event.type for event in events] == [
+        "sampling", "samples", "sampling", "samples", "checked", "sampling", "samples", "result",
+    ]
+    assert "Sampling is paused" in frontier.prompts[2]
+    assert "Check a candidate using existing sources" in frontier.prompts[3]
+    assert events[-1].model_dump()["text"] == "A fishing boat."

@@ -44,7 +44,7 @@ type Status = z.infer<typeof StatusSchema>;
 type Login = z.infer<typeof LoginSchema>;
 type CodexModel = z.infer<typeof CodexModelsSchema>[number];
 type Event = z.infer<typeof RunEventSchema>;
-type Result = Extract<Event, { type: 'result' }>;
+type Result = Extract<Event, { type: 'result' }> & { copyTarget: number };
 
 const MODEL_STORAGE_KEY = 'thecla.codexModel';
 
@@ -97,6 +97,10 @@ export default function App() {
   const [loginError, setLoginError] = useState('');
   const [polling, setPolling] = useState(false);
   const [copied, setCopied] = useState(false);
+  const latestEvent = progress.at(-1);
+  const runningStatus = latestEvent?.type === 'sampling'
+    ? `Sampling local model · call ${latestEvent.call}…`
+    : latestEvent ? 'Reviewing draft sources…' : 'Preparing draft…';
   const controllerRef = useRef<AbortController | null>(null);
   const requestId = useRef(0);
   const loginControllerRef = useRef<AbortController | null>(null);
@@ -238,7 +242,7 @@ export default function App() {
         if (item.type === 'error') throw new Error(item.message);
         if (item.type === 'result') {
           receivedResult = true;
-          setResult(item);
+          setResult({ ...item, copyTarget });
         }
         setProgress((items) => [...items, item]);
       };
@@ -366,13 +370,14 @@ export default function App() {
           <section className="output" aria-labelledby="output-title">
             <h2 className="section-title" id="output-title">Draft</h2>
             {runError && <div className="run-error" role="alert"><strong>Couldn’t generate draft</strong><span>{runError}</span></div>}
-            <p className="draft-status" role="status">{running ? 'Generating…' : result ? 'Draft ready' : progress.length && !runError ? 'Generation stopped' : ''}</p>
+            <p className="draft-status" role="status">{running ? runningStatus : result ? 'Draft ready' : progress.length && !runError ? 'Generation stopped' : ''}</p>
             {!result && !running && !progress.length && !runError && <p className="empty-state">Your draft will appear here.</p>}
             {result && <>
               <div className="metrics" aria-label="Verified copy metrics">
                 <div className="metric-primary"><span>Copy rate</span><strong>{formatPercent(result.copy_rate)}</strong><small>{result.copied_tokens} / {result.total_tokens} tokens</small></div>
                 <div className="metric-secondary"><span>Sample calls</span><strong>{result.sample_calls}</strong></div>
               </div>
+              {result.copy_rate < result.copyTarget && <p className="draft-status">Copy rate fell short of the {formatPercent(result.copyTarget)} target.</p>}
               <article className="draft-text" aria-label="Generated draft">{result.text}</article>
               <div className="draft-footer"><button className="button button-outline" type="button" onClick={() => void copyDraft()}>{copied ? 'Copied' : 'Copy'}</button></div>
               <details className="provenance"><summary>Provenance</summary>
@@ -421,7 +426,7 @@ export default function App() {
                   return (
                     <div className="sample-group" key={`samples-${index}`}>
                       <p className="progress-line">
-                        Sample {item.call} · {item.samples.length} result{item.samples.length === 1 ? '' : 's'}
+                        Sample {item.call} · {item.samples.length ? `${item.samples.length} new` : 'No new'} continuation{item.samples.length === 1 ? '' : 's'}
                       </p>
                       {item.samples.length > 0 && (
                         <details>
