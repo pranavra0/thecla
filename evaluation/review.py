@@ -49,6 +49,9 @@ class Judgment(BaseModel):
 def blind_pairs(
     rows: list[dict[str, Any]], tasks: list[dict[str, Any]], seed: int,
     reference: str | None = None,
+    *,
+    compare_code_revisions: bool = False,
+    versus: set[str] | None = None,
 ) -> tuple[list[dict[str, Any]], dict[str, dict[str, str]]]:
     task_by_id = {task["id"]: task for task in tasks}
     groups: dict[tuple[str, str], dict[str, dict[str, Any]]] = defaultdict(dict)
@@ -56,8 +59,10 @@ def blind_pairs(
         task_id = row["task_id"]
         if row["status"] != "complete" or task_id not in task_by_id:
             continue
-        config = json.dumps(row["config"], sort_keys=True)
-        groups[(task_id, config)][row["strategy"]] = row
+        config = dict(row["config"])
+        if compare_code_revisions:
+            config.pop("implementation_sha256", None)
+        groups[(task_id, json.dumps(config, sort_keys=True))][row["strategy"]] = row
 
     rng = random.Random(seed)
     pairs = []
@@ -66,6 +71,8 @@ def blind_pairs(
         task = task_by_id[task_id]
         for first, second in combinations(sorted(versions), 2):
             if reference and reference not in (first, second):
+                continue
+            if versus and not ({first, second} - {reference}) & versus:
                 continue
             left, right = versions[first], versions[second]
             if rng.randrange(2):
@@ -132,12 +139,24 @@ def main() -> None:
     parser.add_argument("--pairs", type=Path, required=True)
     parser.add_argument("--key", type=Path, required=True)
     parser.add_argument("--reference", help="Include only pairs containing this strategy")
+    parser.add_argument(
+        "--versus", action="append", help="Only compare the reference with these strategies"
+    )
+    parser.add_argument(
+        "--compare-code-revisions", action="store_true",
+        help="Pair runs across code fingerprints when all other recorded settings match",
+    )
     parser.add_argument("--seed", type=int, default=41271)
     parser.add_argument("--judge-output", type=Path, help="Send pairs to the configured reviewer")
     args = parser.parse_args()
     rows = [json.loads(line) for line in args.results.read_text().splitlines() if line.strip()]
     tasks = load_tasks(args.tasks) if args.tasks else load_tasks()
-    pairs, key = blind_pairs(rows, tasks, args.seed, args.reference)
+    if args.versus and not args.reference:
+        parser.error("--versus requires --reference")
+    pairs, key = blind_pairs(
+        rows, tasks, args.seed, args.reference,
+        compare_code_revisions=args.compare_code_revisions, versus=set(args.versus or ()),
+    )
     paths = [args.results, args.pairs, args.key]
     if args.judge_output:
         paths.append(args.judge_output)
