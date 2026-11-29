@@ -43,3 +43,37 @@ Each `detector_scores` value must be a numeric AI probability in `[0, 1]`, where
 For example, inspect error rates at a low false-positive operating point as well as the conventional 0.5 threshold. Select the operating point on separate development data. Compare detectors on the same documents (paired evaluation), report confidence intervals via document/source-cluster bootstrap, and show per-generator and per-transformation results. This harness reports point estimates only and does not calculate confidence intervals. Human review of blinded examples is useful for diagnosing errors, but is not ground truth absent provenance.
 
 The test fixture `tests/test_detectors.py` covers the local calculations without external models, network access, or real documents.
+
+## Offline RAID study with Open Pangram
+
+The November 29 study uses the published labeled RAID `train_none.csv` file (801,662,741 bytes, ETag `a3b0661bddab1f7e63499e8f309c5eb4-8`). The script ranks source families with a fixed hash seed within abstracts, books, news, reviews, and Wikipedia. Each family contributes one human original and one AI generation. The generated side balances GPT-4, ChatGPT, Llama Chat, and Mistral Chat, using greedy responses with at least 100 whitespace-delimited words. Four families per domain go to development and twelve go to the held-out set. Held-out source families stay separate from development. The robustness comparison scores the same held-out texts as originals and as 80-word opening excerpts. The split is local to this study. Checkpoint training-set overlap with individual public sources is unknown. [RAID paper](https://aclanthology.org/2024.acl-long.674/) · [RAID data](https://github.com/liamdugan/raid#dataset).
+
+Three locally cached checkpoints score the texts on CPU. Each input is capped at 512 tokens using the checkpoint's tokenizer. The OpenAI GPT-2 and HC3 detectors use the softmax score of the AI class. Open Pangram RoBERTa-large uses the published expected bucket index divided by three. The binary operating point is fixed at 0.5 for all three before evaluation. An EditLens bucket score measures estimated AI contribution and carries a different interpretation from a binary classifier's output. Use the original and excerpt comparisons as separate, paired summaries. [OpenAI GPT-2 detector](https://huggingface.co/openai-community/roberta-base-openai-detector) · [HC3 detector](https://huggingface.co/Hello-SimpleAI/chatgpt-detector-roberta) · [Open Pangram weights](https://huggingface.co/pangram/editlens_roberta-large) · [EditLens inference](https://github.com/pangramlabs/EditLens/blob/main/scripts/inference.py).
+
+```sh
+HF_HUB_OFFLINE=1 .venv-vllm/bin/python -m evaluation.raid_study \
+  /path/to/train_none.csv /tmp/raid-scores.jsonl /tmp/raid-report.json --threads 4
+```
+
+Cache the three model revisions named in the script before running it. Open Pangram is distributed under CC BY-NC-SA 4.0 through authenticated Hugging Face access. The run used PyTorch 2.13.0 and Transformers 5.19.0 from the existing model-serving environment. The script saves source IDs, labels, generator and decoding metadata, input hashes, token lengths, and scores. RAID text stays out of the repository and no detector scores enter generation.
+
+### Held-out results
+
+Each condition has 60 human and 60 AI-generated texts. The excerpt condition uses the same source IDs as the originals. All three detectors scored all rows. Ten originals exceeded the 512-token inference cap for each tokenizer.
+
+| Detector | Condition | False positives | False negatives | Accuracy | AUROC |
+| --- | --- | ---: | ---: | ---: | ---: |
+| GPT-2 output detector | Original | 5/60 | 7/60 | 90.0% | 0.958 |
+| HC3 RoBERTa | Original | 13/60 | 11/60 | 80.0% | 0.910 |
+| Open Pangram RoBERTa-large | Original | 2/60 | 6/60 | 93.3% | 0.987 |
+| GPT-2 output detector | First 80 words | 11/60 | 10/60 | 82.5% | 0.940 |
+| HC3 RoBERTa | First 80 words | 8/60 | 16/60 | 80.0% | 0.863 |
+| Open Pangram RoBERTa-large | First 80 words | 3/60 | 24/60 | 77.5% | 0.912 |
+
+| Detector pair | Disagreements on originals | Disagreements on excerpts |
+| --- | ---: | ---: |
+| GPT-2 and HC3 | 26/120 | 31/120 |
+| GPT-2 and Open Pangram | 16/120 | 38/120 |
+| HC3 and Open Pangram | 26/120 | 37/120 |
+
+At the fixed threshold, Open Pangram missed six AI originals and 24 AI excerpts. HC3 had the same overall accuracy in both settings while its false positives decreased and its false negatives increased. The small, English-only sample covers the named generators and domains. It does not measure deployment error rates, assisted writing, or detection of Thecla outputs. [Per-document scores and provenance](../evaluation/experiments/2026-11-29/raid-scores.jsonl.gz) · [Full detector report](../evaluation/experiments/2026-11-29/raid-report.json.gz).
