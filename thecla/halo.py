@@ -4,6 +4,7 @@ import asyncio
 import json
 import re
 from collections.abc import AsyncGenerator, Callable
+from contextlib import aclosing
 from itertools import pairwise
 from typing import Annotated, Literal, Protocol, cast
 
@@ -13,7 +14,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 from thecla.provenance import Provenance, measure
 from thecla.spans import SpanRegistry
 
-type Strategy = Literal["legacy", "paper", "registry"]
+type Strategy = Literal["legacy", "paper", "registry", "planned", "staged"]
 
 
 class RunRequest(BaseModel):
@@ -27,6 +28,7 @@ class RunRequest(BaseModel):
     frontier_token_budget: int = Field(default=16_384, ge=1024, le=128_000)
     base_token_budget: int = Field(default=96_000, ge=1, le=129_600)
     copy_from_brief: bool | None = None
+    task_profile: Literal["creative", "grounded", "instruction", "general"] = "general"
 
 
 class BaseProvider(Protocol):
@@ -322,6 +324,7 @@ def _control_prompt(
     *,
     registered_sources: str | None = None,
     base_budget_exhausted: bool = False,
+    paper_sources: str | None = None,
 ) -> str:
     recent = observations[-_OBSERVATIONS_LIMIT:]
     next_step = "Choose the next action."
@@ -348,6 +351,15 @@ def _control_prompt(
         )
     elif not request.copy_from_brief:
         request_material = "WRITING BRIEF:\n" + json.dumps(request.brief, ensure_ascii=False)
+    paper_guidance = {
+        "creative": "Write a sustained narrative with a distinct voice, concrete action, "
+                    "consistent point of view, and an earned ending.",
+        "grounded": "Each factual claim must follow from the document. Answer the question "
+                    "directly and identify any requested information the source omits.",
+        "instruction": "Track every explicit requirement, especially exact counts, format, "
+                       "and forbidden strings. Check the expanded draft against each.",
+        "general": "Use a clear structure and concrete, task-specific details.",
+    }
     return "\n\n".join(
         [
             (
@@ -422,10 +434,11 @@ def _control_prompt(
                     else ""
                 )
             ),
+            *([paper_guidance[request.task_profile]] if request.strategy == "paper" else []),
             request_material,
             registered_sources
             if registered_sources is not None
-            else _render_sources(samples, user_sources),
+            else paper_sources or _render_sources(samples, user_sources),
             "RECENT OBSERVATIONS (earlier entries omitted to bound history):\n"
             + "\n".join(recent),
             "LAST FEEDBACK:\n" + (last_feedback or "None"),
@@ -439,6 +452,14 @@ async def run(
     *, trace: Trace | None = None,
 ) -> AsyncGenerator[RunEvent, None]:
     """Run a bounded, stateless-frontier HALO sampling and assembly session."""
+    if request.strategy in ("planned", "staged"):
+        from thecla.staged import run_staged
+
+        async with aclosing(run_staged(request, base, frontier, trace=trace)) as events:
+            async for event in events:
+                yield event
+        return
+
     samples: dict[int, str] = {}
     copy_from_brief = request.copy_from_brief
     if copy_from_brief is None:
@@ -487,7 +508,11 @@ async def run(
     fallback_attempted = False
     recovery_reason = None
 
-    max_decisions = 2 * request.sample_budget + (9 if registry is not None else 8)
+    max_decisions = 125 if paper else 2 * request.sample_budget + (
+        9 if registry is not None else 8
+    )
+    paper_header = _render_sources({}, user_sources) if paper else None
+    reviewed_frontier_only = False
     def reject(reason: str) -> None:
         if trace is not None:
             trace("decision_rejected", turn=frontier_calls, reason=reason)
@@ -508,9 +533,11 @@ async def run(
                 trace("fallback", reason=recovery_reason, detail=last_feedback)
         direct = registry is not None and (request.copy_target == 0 or fallback)
         stalled_decisions += 1
-        draft_required = bool(samples) and calls_since_draft >= _MAX_CALLS_BEFORE_DRAFT
+        draft_required = (
+            not paper and bool(samples) and calls_since_draft >= _MAX_CALLS_BEFORE_DRAFT
+        )
         feedback = last_feedback
-        if registry is not None and feedback and len(feedback) > 1200:
+        if (registry is not None or paper) and feedback and len(feedback) > 1200:
             feedback = feedback[:1200] + "…"
         if direct:
             control = _direct_prompt(request, feedback if not fallback else None)
@@ -518,14 +545,17 @@ async def run(
             control = _control_prompt(
                 request, samples, user_sources, observations, feedback, sample_calls,
                 draft_required, registered_sources=source_header if registry is not None else None,
-                base_budget_exhausted=budget_exhausted,
+                base_budget_exhausted=budget_exhausted, paper_sources=paper_header,
             )
         prompt_tokens = len(encoding.encode_ordinary(control))
-        if registry is not None and not direct:
+        visible_header = source_header if registry is not None else paper_header
+        if visible_header is not None and not direct:
             # Prefer validated draft sources and recent alternatives. Older IDs stay valid.
             remaining = request.frontier_token_budget - prompt_tokens
             visible: dict[int, str] = {}
-            recent_samples = list(reversed(sample_rows))[:_RECENT_SAMPLE_LIMIT]
+            recent_samples = list(reversed(sample_rows))
+            if not paper:
+                recent_samples = recent_samples[:_RECENT_SAMPLE_LIMIT]
             for sample_id in dict.fromkeys((*preferred_samples, *recent_samples)):
                 row, cost = sample_rows[sample_id]
                 if cost <= remaining:
@@ -533,8 +563,8 @@ async def run(
                     remaining -= cost
             if visible:
                 control = control.replace(
-                    source_header,
-                    source_header + "\n" + "\n".join(visible[i] for i in sorted(visible)),
+                    visible_header,
+                    visible_header + "\n" + "\n".join(visible[i] for i in sorted(visible)),
                     1,
                 )
                 prompt_tokens = len(encoding.encode_ordinary(control))
@@ -601,7 +631,7 @@ async def run(
                 continue
             prefix = " ".join(prompt.split())
             prefix_count = prefix_counts.get(prefix, 0)
-            if prefix_count >= _MAX_CALLS_PER_PREFIX:
+            if not paper and prefix_count >= _MAX_CALLS_PER_PREFIX:
                 last_feedback = (
                     "This base-model prefix has already been sampled twice. "
                     "Use existing samples to submit a draft, or try a different "
@@ -671,6 +701,11 @@ async def run(
                 samples[sample_id] = continuation
                 if registry is not None:
                     row = registry.add("gen", sample_id, continuation)
+                elif paper:
+                    row = _render_sources({sample_id: continuation}, {}).partition("\n")[2]
+                else:
+                    row = None
+                if row is not None:
                     sample_rows[sample_id] = (row, len(encoding.encode_ordinary(row)) + 2)
                 current.append(SampleItem(id=sample_id, text=continuation))
                 if trace is not None:
@@ -762,10 +797,29 @@ async def run(
             )
             continue
 
-        registry_can_fallback = registry is not None and sampling_exhausted
+        has_source = any(
+            segment.kind != "frontier" and segment.text.strip() for segment in segments
+        )
+        if registry is not None and request.copy_target > 0 and not has_source and sample_calls:
+            if not sampling_exhausted and not reviewed_frontier_only:
+                reviewed_frontier_only = True
+                calls_since_draft = 0
+                stalled_decisions = 0
+                last_feedback = (
+                    "The candidate has no usable copied passage. Sampling is open again. "
+                    "Try a different native prefix if a relevant passage could improve the "
+                    "draft, or submit the complete original draft if it is better."
+                )
+                observations.append(last_feedback)
+                reject(last_feedback)
+                continue
+            if reviewed_frontier_only:
+                reviewed_shortfall = True
+        registry_can_fallback = registry is not None and (
+            sampling_exhausted or (sample_calls > 0 and reviewed_frontier_only)
+        )
         if request.copy_target > 0 and not registry_can_fallback and (
-            not any(segment.kind != "frontier" and segment.text.strip() for segment in segments)
-            or (sample_calls == 0 and copy_rate < request.copy_target)
+            not has_source or (sample_calls == 0 and copy_rate < request.copy_target)
         ):
             last_feedback = (
                 f"Draft copied {copy_rate:.1%} of its tokens against a "
@@ -790,13 +844,13 @@ async def run(
             continue
 
         fallback_reason = None
-        if request.copy_target > 0 and not any(
-            segment.kind != "frontier" and segment.text.strip() for segment in segments
-        ):
+        if request.copy_target > 0 and not has_source:
             if fallback:
                 fallback_reason = recovery_reason
             else:
                 fallback_reason = "no_local_or_supplied_passage_selected"
+            if trace is not None and not fallback:
+                trace("fallback", reason=fallback_reason)
         yield ResultEvent(
             type="result",
             text=text,

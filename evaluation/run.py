@@ -93,7 +93,7 @@ def _key(task: dict[str, Any], strategy: str, config: dict[str, Any]) -> str:
     return hashlib.sha256(content.encode()).hexdigest()
 
 
-STRATEGIES = ("frontier", "base", "legacy", "paper", "registry")
+STRATEGIES = ("frontier", "base", "legacy", "paper", "registry", "planned", "staged")
 OUTPUT_SCHEMA: dict[str, object] = {
     "type": "object",
     "additionalProperties": False,
@@ -145,9 +145,11 @@ class CallLog:
 @dataclass
 class GenerationTrace:
     entries: list[dict[str, Any]]
+    enabled: bool = True
 
     def __call__(self, kind: str, **details: Any) -> None:
-        self.entries.append({"kind": kind, **details})
+        if self.enabled:
+            self.entries.append({"kind": kind, **details})
 
 
 @dataclass
@@ -246,12 +248,18 @@ async def _generate(
         request = RunRequest(
             brief=brief,
             context=context,
-            copy_target=args.copy_target if args.copy_target is not None else task["copy_target"],
+            copy_target=(0.0 if strategy == "planned" else args.copy_target
+                         if args.copy_target is not None else task["copy_target"]),
             sample_budget=args.sample_budget,
             strategy=cast(Strategy, strategy),
             frontier_token_budget=args.frontier_token_budget,
             base_token_budget=args.base_token_budget,
             copy_from_brief=False if strategy == "paper" and task["genre"] == "creative" else None,
+            task_profile=(
+                "creative" if task["genre"] == "creative" else
+                "grounded" if task["genre"] == "source-grounded" else
+                "instruction" if task["genre"] == "instruction-following" else "general"
+            ),
         )
         async with aclosing(run(request, base, frontier, trace=base.trace)) as iterator:
             async for event in iterator:
@@ -261,7 +269,15 @@ async def _generate(
                         "provenance": event.provenance.model_dump(),
                         "copy_rate": event.copy_rate,
                         "fallback_reason": event.fallback_reason,
-                        "segments": [segment.model_dump() for segment in event.segments],
+                        "generation_outcome": (
+                            "frontier_fallback" if event.fallback_reason
+                            else "local_assisted" if event.provenance.selected_samples
+                            else "source_only" if event.provenance.user_token_fraction
+                            else "frontier_only"
+                        ),
+                        "copy_target_met": event.copy_rate >= event.provenance.requested_copy_rate,
+                        **({"segments": [segment.model_dump() for segment in event.segments]}
+                           if base.trace.enabled else {}),
                         "base_tokens_reserved": event.base_tokens_reserved,
                         "frontier_prompt_tokens_estimated": event.frontier_prompt_tokens_estimated,
                         "events": events,
@@ -273,7 +289,7 @@ async def _generate(
         raise RuntimeError("Run completed without a result event")
     if not isinstance(text, str) or not text.strip():
         raise ValueError("Model returned an empty draft")
-    return {"text": text}
+    return {"text": text, "generation_outcome": f"{strategy}_only"}
 
 
 def _configuration(args: argparse.Namespace, settings: Settings) -> dict[str, Any]:
@@ -283,6 +299,7 @@ def _configuration(args: argparse.Namespace, settings: Settings) -> dict[str, An
     return {
         "schema_version": 2,
         "implementation_sha256": code.hexdigest(),
+        "full_trace": args.full_trace or Path(args.tasks).resolve() == DEFAULT_CORPUS.resolve(),
         "seed": args.seed,
         "top_p": args.top_p,
         "sample_budget": args.sample_budget,
@@ -365,7 +382,7 @@ async def evaluate(args: argparse.Namespace) -> list[dict[str, Any]]:
                             "status": "failed",
                             "started_at": datetime.now(UTC).isoformat(),
                         }
-                        trace = GenerationTrace([])
+                        trace = GenerationTrace([], config["full_trace"])
                         local = MeasuredBase(base, CallLog(), trace)
                         agent = MeasuredFrontier(frontier, CallLog(), trace)
                         memory: list[int] = []
@@ -387,7 +404,7 @@ async def evaluate(args: argparse.Namespace) -> list[dict[str, Any]]:
                             row["error"] = f"{type(exc).__name__}: {exc}"
                         finally:
                             row.update(
-                                trace=trace.entries,
+                                **({"trace": trace.entries} if trace.enabled else {}),
                                 latency_s=perf_counter() - started,
                                 finished_at=datetime.now(UTC).isoformat(),
                                 base_usage=local.log.summary(),
@@ -448,6 +465,23 @@ def write_report(rows: list[dict[str, Any]], destination: Path) -> None:
         ]
         or ["None."]
     )
+    lines += ["", "## Generation outcome", ""]
+    outcomes: dict[tuple[str, str], int] = {}
+    for row in latest.values():
+        outcome = row.get("generation_outcome")
+        if not outcome:
+            continue
+        reason = row.get("fallback_reason")
+        label = f"{outcome} ({reason})" if reason else outcome
+        key = row["strategy"], label
+        outcomes[key] = outcomes.get(key, 0) + 1
+    if outcomes:
+        lines.extend(
+            f"- {strategy} / {label}: {count}"
+            for (strategy, label), count in sorted(outcomes.items())
+        )
+    else:
+        lines.append("Outcome attribution unavailable in these records.")
     lines += [
         "",
         "## Human review",
@@ -539,15 +573,19 @@ def main() -> None:
     parser.add_argument("--strategies", default=",".join(STRATEGIES))
     parser.add_argument("--task", action="append", help="Run only this task ID (repeatable)")
     parser.add_argument("--provider-revision", default="", help="Label serving/model revisions")
+    parser.add_argument(
+        "--full-trace", action="store_true",
+        help="Retain raw prompts and continuations for a public or synthetic custom corpus",
+    )
     parser.add_argument("--gpu-memory", action="store_true", help="Poll GPU memory with nvidia-smi")
     parser.add_argument(
-        "--timeout", type=float, default=240, help="Per-generation deadline in seconds"
+        "--timeout", type=float, default=900, help="Per-generation deadline in seconds"
     )
     parser.add_argument("--seed", type=int, default=41271)
     parser.add_argument("--top-p", type=float, default=0.95)
-    parser.add_argument("--sample-budget", type=int, default=6)
-    parser.add_argument("--frontier-token-budget", type=int, default=4096)
-    parser.add_argument("--base-token-budget", type=int, default=600)
+    parser.add_argument("--sample-budget", type=int, default=12)
+    parser.add_argument("--frontier-token-budget", type=int, default=12000)
+    parser.add_argument("--base-token-budget", type=int, default=4800)
     parser.add_argument("--copy-target", type=float)
     args = parser.parse_args()
     if (

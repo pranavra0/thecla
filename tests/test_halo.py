@@ -401,3 +401,58 @@ async def test_zero_target_cannot_sample_or_submit_copy_pointers() -> None:
     assert all("Use no copy pointers" in prompt for prompt in frontier.prompts)
     assert result["text"] == "Welcome"
     assert result["copy_rate"] == 0
+
+
+@pytest.mark.asyncio
+async def test_frontier_only_candidate_reopens_registry_sampling() -> None:
+    base = FakeBase([["A lender."], ["A receipt."], ["Water rose over his boots."]])
+    frontier = FakeFrontier([
+        {"action": "sample", "prompt": "Rain at the flooded bank"},
+        {"action": "sample", "prompt": "He stood by the river"},
+        {"action": "submit", "draft": "Rain flooded the footpath."},
+        {"action": "sample", "prompt": "He followed the water down the footpath."},
+        {"action": "submit", "draft": "<copy span=g2.p0s0/>"},
+    ])
+    results = [event async for event in run(RunRequest(brief="Write a scene"), base, frontier)]
+
+    assert "Sampling is open again" in frontier.prompts[3]
+    assert len(base.calls) == 3
+    assert results[-1].model_dump()["text"] == "Water rose over his boots."
+    assert results[-1].model_dump()["fallback_reason"] is None
+
+
+@pytest.mark.asyncio
+async def test_staged_prefix_uses_prior_prose_and_invalid_revision_keeps_source() -> None:
+    class ScriptedFrontier:
+        def __init__(self) -> None:
+            self.replies = iter([
+                {
+                    "requirements": ["Two paragraphs"],
+                    "units": [
+                        {"objective": "Begin", "anchor": "At the ferry dock, Nessa"},
+                        {"objective": "End", "anchor": "Back on the ferry, Nessa"},
+                    ],
+                },
+                {"text": "<copy span=g0.p0s0/>"},
+                {"text": "Nessa tightened the latch."},
+                {"text": "<copy span=g53.p0s0/>"},
+                {"text": "<copy span=g53.p0s0/>"},
+            ])
+
+        async def decide(self, prompt: str, output_schema: dict[str, object]) -> str:
+            return json.dumps(next(self.replies))
+
+    base = FakeBase([["Nessa touched the rail.\n\nUnrelated text."], [""]])
+    events = [
+        event async for event in run(
+            RunRequest(brief="Write two paragraphs.", strategy="staged",
+                       base_token_budget=100),
+            base, ScriptedFrontier(),
+        )
+    ]
+
+    assert base.calls[1][0] == "Nessa touched the rail.\n\nBack on the ferry, Nessa"
+    result = events[-1].model_dump()
+    assert result["text"] == "Nessa touched the rail.\n\nNessa tightened the latch."
+    assert result["segments"][0]["kind"] == "base"
+    assert result["base_tokens_reserved"] == 100
