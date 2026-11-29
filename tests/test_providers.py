@@ -154,6 +154,20 @@ class _FakeCodexProcess:
                 }
             elif method == "account/read":
                 result = {"account": {"type": "chatgpt"}}
+            elif method == "model/list":
+                params = cast(dict[str, object], request["params"])
+                assert params["includeHidden"] is False
+                if params["cursor"] is None:
+                    result = {
+                        "data": [{"model": "default", "displayName": "Default", "isDefault": True}],
+                        "nextCursor": "second",
+                    }
+                else:
+                    assert params["cursor"] == "second"
+                    result = {
+                        "data": [{"model": "other", "displayName": "Other", "isDefault": False}],
+                        "nextCursor": None,
+                    }
             elif method == "thread/start":
                 result = {"thread": {"id": f"thread-{self.process.turn_number + 1}"}}
             elif method == "turn/start":
@@ -232,12 +246,17 @@ def test_codex_app_server_device_login_and_fresh_schema_constrained_turns(
     ]
 
     async def run() -> None:
-        provider = CodexProvider(executable="codex", home=tmp_path)
+        provider = CodexProvider(model="default", executable="codex", home=tmp_path)
         challenge = await provider.login()
         assert challenge.verification_url == "https://auth.openai.com/codex/device"
         assert challenge.user_code == "ABCD-EFGH"
         assert (await provider.auth_status()).state == "signed_in"
-        assert await provider.decide("one", schemas[0]) == "answer-1"
+        models = await provider.list_models()
+        assert [(model.id, model.display_name, model.is_default) for model in models] == [
+            ("default", "Default", True),
+            ("other", "Other", False),
+        ]
+        assert await provider.decide("one", schemas[0], model="other") == "answer-1"
         assert await provider.decide("two", schemas[1]) == "answer-2"
         await provider.aclose()
 
@@ -254,10 +273,12 @@ def test_codex_app_server_device_login_and_fresh_schema_constrained_turns(
     turns = [request for request in process.requests if request["method"] == "turn/start"]
     turn_params = [cast(dict[str, object], request["params"]) for request in turns]
     assert [params["outputSchema"] for params in turn_params] == schemas
+    assert [params["model"] for params in turn_params] == ["other", "default"]
     assert all("sandboxPolicy" not in params for params in turn_params)
     threads = [request for request in process.requests if request["method"] == "thread/start"]
     thread_params = [cast(dict[str, object], request["params"]) for request in threads]
     assert [params["ephemeral"] for params in thread_params] == [True, True]
+    assert [params["model"] for params in thread_params] == ["other", "default"]
     assert all(params["environments"] == [] for params in thread_params)
     assert all("sandbox" not in params for params in thread_params)
     unsubscribes = [

@@ -9,13 +9,14 @@ import httpx
 from fastapi import Depends, FastAPI, HTTPException, Request, Response
 from fastapi.responses import StreamingResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import AnyHttpUrl, BaseModel, SecretStr, model_validator
+from pydantic import AnyHttpUrl, BaseModel, Field, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from thecla.halo import BaseProvider, FrontierProvider, HaloError, RunRequest, run
 from thecla.providers import (
     AuthStatus,
+    CodexModel,
     CodexProvider,
     LoginChallenge,
     OpenAICompatibleProvider,
@@ -60,6 +61,19 @@ class StreamError(BaseModel):
     message: str
 
 
+class GenerateRequest(RunRequest):
+    codex_model: str | None = Field(default=None, min_length=1)
+
+
+@dataclass(frozen=True, slots=True)
+class CodexFrontier:
+    provider: CodexProvider
+    model: str
+
+    async def decide(self, prompt: str, output_schema: dict[str, object]) -> str:
+        return await self.provider.decide(prompt, output_schema, model=self.model)
+
+
 @dataclass(frozen=True, slots=True)
 class Providers:
     base: BaseProvider
@@ -78,9 +92,11 @@ def require_same_origin(request: Request) -> None:
         raise HTTPException(403, "This endpoint only accepts same-origin browser requests.")
 
 
-async def run_stream(payload: RunRequest, providers: Providers) -> AsyncIterator[str]:
+async def run_stream(
+    payload: RunRequest, base: BaseProvider, frontier: FrontierProvider
+) -> AsyncIterator[str]:
     try:
-        async with aclosing(run(payload, providers.base, providers.frontier)) as events:
+        async with aclosing(run(payload, base, frontier)) as events:
             async for event in events:
                 yield event.model_dump_json() + "\n"
     except (HaloError, ProviderError) as exc:
@@ -156,16 +172,43 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         except ProviderError as exc:
             raise HTTPException(502, str(exc)) from exc
 
+    @app.get("/api/codex/models")
+    async def codex_models(
+        response: Response, providers: Annotated[Providers, Depends(get_providers)]
+    ) -> list[CodexModel]:
+        response.headers["Cache-Control"] = "no-store"
+        if providers.codex is None:
+            raise HTTPException(404, "The configured provider does not use Codex.")
+        auth = await providers.codex.auth_status()
+        if auth.state != "signed_in":
+            raise HTTPException(503, auth.message or "Sign in with ChatGPT first.")
+        try:
+            return await providers.codex.list_models()
+        except ProviderError as exc:
+            raise HTTPException(502, str(exc)) from exc
+
     @app.post("/api/run", dependencies=[Depends(require_same_origin)])
     async def generate(
-        payload: RunRequest, providers: Annotated[Providers, Depends(get_providers)]
+        payload: GenerateRequest, providers: Annotated[Providers, Depends(get_providers)]
     ) -> StreamingResponse:
-        if providers.codex is not None:
-            auth = await providers.codex.auth_status()
+        frontier = providers.frontier
+        codex = providers.codex
+        if codex is not None:
+            auth = await codex.auth_status()
             if auth.state != "signed_in":
                 raise HTTPException(503, auth.message or "Sign in with ChatGPT first.")
+        if payload.codex_model is not None:
+            if codex is None:
+                raise HTTPException(422, "Model selection is only available for Codex.")
+            try:
+                models = await codex.list_models()
+            except ProviderError as exc:
+                raise HTTPException(502, str(exc)) from exc
+            if not any(model.id == payload.codex_model for model in models):
+                raise HTTPException(422, "The selected Codex model is no longer available.")
+            frontier = CodexFrontier(codex, payload.codex_model)
         return StreamingResponse(
-            run_stream(payload, providers),
+            run_stream(payload, providers.base, frontier),
             media_type="application/x-ndjson",
             headers={"Cache-Control": "no-store", "X-Accel-Buffering": "no"},
         )

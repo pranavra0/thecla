@@ -15,6 +15,11 @@ const LoginSchema = z.object({
   verification_url: z.url().refine((url) => new URL(url).protocol === 'https:'),
   user_code: z.string().min(1),
 });
+const CodexModelsSchema = z.array(z.object({
+  id: z.string().min(1),
+  display_name: z.string(),
+  is_default: z.boolean(),
+}));
 const SegmentSchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('frontier'), text: z.string() }),
   z.object({
@@ -37,8 +42,11 @@ const RunEventSchema = z.discriminatedUnion('type', [
 ]);
 type Status = z.infer<typeof StatusSchema>;
 type Login = z.infer<typeof LoginSchema>;
+type CodexModel = z.infer<typeof CodexModelsSchema>[number];
 type Event = z.infer<typeof RunEventSchema>;
 type Result = Extract<Event, { type: 'result' }>;
+
+const MODEL_STORAGE_KEY = 'thecla.codexModel';
 
 function errorMessage(error: unknown): string {
   return error instanceof Error ? error.message : 'An unexpected error occurred.';
@@ -70,6 +78,12 @@ function waitForPoll(signal: AbortSignal): Promise<void> {
 export default function App() {
   const [status, setStatus] = useState<Status | null>(null);
   const [statusError, setStatusError] = useState('');
+  const [models, setModels] = useState<CodexModel[] | null>(null);
+  const [modelsError, setModelsError] = useState('');
+  const [modelListAttempt, setModelListAttempt] = useState(0);
+  const [modelChoice, setModelChoice] = useState(() => {
+    try { return window.localStorage.getItem(MODEL_STORAGE_KEY) ?? ''; } catch { return ''; }
+  });
   const [brief, setBrief] = useState('');
   const [context, setContext] = useState('');
   const [copyTarget, setCopyTarget] = useState(0.7);
@@ -86,6 +100,14 @@ export default function App() {
   const controllerRef = useRef<AbortController | null>(null);
   const requestId = useRef(0);
   const loginControllerRef = useRef<AbortController | null>(null);
+  const codexReady = status?.frontier_provider === 'codex' && status.auth.state === 'signed_in';
+  const selectedModel = codexReady && models?.some((model) => model.id === modelChoice)
+    ? modelChoice : '';
+  const loadingModels = codexReady && models === null && !modelsError;
+  const configuredModel = status?.frontier_model;
+  const defaultModelName = configuredModel
+    ? models?.find((model) => model.id === configuredModel)?.display_name || configuredModel
+    : models?.find((model) => model.is_default)?.display_name;
 
   const refreshStatus = useCallback(async (signal?: AbortSignal) => {
     const response = await fetch('/api/status', { signal });
@@ -109,6 +131,31 @@ export default function App() {
     controllerRef.current?.abort();
     loginControllerRef.current?.abort();
   }, []);
+
+  useEffect(() => {
+    if (!codexReady) return;
+    const controller = new AbortController();
+    const loadModels = async () => {
+      try {
+        const response = await fetch('/api/codex/models', { signal: controller.signal });
+        if (!response.ok) throw new Error(await readError(response));
+        const catalog = CodexModelsSchema.parse(await response.json());
+        if (!controller.signal.aborted) setModels(catalog);
+      } catch (error) {
+        if (!controller.signal.aborted) setModelsError(errorMessage(error));
+      }
+    };
+    void loadModels();
+    return () => controller.abort();
+  }, [codexReady, modelListAttempt]);
+
+  const selectModel = (model: string) => {
+    setModelChoice(model);
+    try {
+      if (model) window.localStorage.setItem(MODEL_STORAGE_KEY, model);
+      else window.localStorage.removeItem(MODEL_STORAGE_KEY);
+    } catch { /* Keep the choice in this tab if storage is unavailable. */ }
+  };
 
   const beginLogin = async () => {
     loginControllerRef.current?.abort();
@@ -169,7 +216,10 @@ export default function App() {
       const response = await fetch('/api/run', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ brief, context, copy_target: copyTarget, sample_budget: sampleBudget }),
+        body: JSON.stringify({
+          brief, context, copy_target: copyTarget, sample_budget: sampleBudget,
+          codex_model: selectedModel || undefined,
+        }),
         signal: controller.signal,
       });
       if (!response.ok) throw new Error(await readError(response));
@@ -241,7 +291,20 @@ export default function App() {
           <h1 className="wordmark"><a href="#workspace">thecla</a></h1>
           <dl className="model-strip" aria-label="Model configuration">
             <div><dt>Local model</dt><dd>{status?.base_model ?? (statusError ? 'Unavailable' : 'Connecting…')}</dd></div>
-            <div><dt>Frontier</dt><dd>{status?.frontier_model ?? (status ? 'Codex default' : statusError ? 'Unavailable' : 'Connecting…')}</dd></div>
+            {codexReady ? (
+              <div>
+                <dt><label htmlFor="codex-model">Codex model</label></dt>
+                <dd>
+                  <select id="codex-model" className="model-select" value={selectedModel}
+                    disabled={running || !models?.length} onChange={(event) => selectModel(event.target.value)}>
+                    <option value="">{loadingModels ? 'Loading models…' : defaultModelName ? `Default (${defaultModelName})` : 'Codex default'}</option>
+                    {models?.map((model) => <option key={model.id} value={model.id}>{model.display_name || model.id}</option>)}
+                  </select>
+                </dd>
+              </div>
+            ) : (
+              <div><dt>Frontier</dt><dd>{status?.frontier_model ?? (status ? 'Codex default' : statusError ? 'Unavailable' : 'Connecting…')}</dd></div>
+            )}
           </dl>
         </div>
       </header>
@@ -249,6 +312,13 @@ export default function App() {
       <main className="shell" id="workspace">
         {(statusError || status?.auth.message) && <div className={`notice ${statusError ? 'notice-error' : ''}`} role={statusError ? 'alert' : 'status'}>
           {statusError ? <>Could not reach the service: {statusError} <button type="button" className="text-button" onClick={() => void refreshStatus().then(setStatus).then(() => setStatusError('')).catch((e: unknown) => setStatusError(errorMessage(e)))}>Retry</button></> : status?.auth.message}
+        </div>}
+
+        {codexReady && modelsError && <div className="notice notice-error" role="alert">
+          Could not load Codex models. {modelsError} <button type="button" className="text-button" onClick={() => {
+            setModelsError('');
+            setModelListAttempt((attempt) => attempt + 1);
+          }}>Retry</button>
         </div>}
 
         {canSignIn && <section className="signin-card" aria-labelledby="signin-title">
@@ -284,7 +354,7 @@ export default function App() {
                 <button type="button" className="text-button advanced-toggle" aria-expanded={advancedOpen} onClick={() => setAdvancedOpen((open) => !open)}>
                   <span aria-hidden="true">{advancedOpen ? '−' : '+'}</span> Advanced
                 </button>
-                {!running ? <button className="button button-primary run-button" type="submit" disabled={!brief.trim() || busy || (status !== null && !statusError && canSignIn)}>Generate</button> : <button className="button button-outline run-button" type="button" onClick={cancelRun}>Stop</button>}
+                {!running ? <button className="button button-primary run-button" type="submit" disabled={!brief.trim() || busy || loadingModels || (status !== null && !statusError && canSignIn)}>Generate</button> : <button className="button button-outline run-button" type="button" onClick={cancelRun}>Stop</button>}
               </div>
               {advancedOpen && <div className="settings-grid">
                 <div><label htmlFor="copy-target">Copy target <strong>{Math.round(copyTarget * 100)}%</strong></label><input id="copy-target" type="range" min="0" max="1" step="0.05" value={copyTarget} onChange={(event) => setCopyTarget(Number(event.target.value))} /></div>

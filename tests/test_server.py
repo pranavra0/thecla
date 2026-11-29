@@ -6,6 +6,7 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
+from thecla.providers import AuthStatus, CodexModel, CodexProvider
 from thecla.server import Providers, Settings, create_app, get_providers
 
 
@@ -60,3 +61,41 @@ def test_run_stream_resolves_references_and_reports_provenance(client: TestClien
 def test_cross_origin_writes_are_rejected(client: TestClient, path: str) -> None:
     response = client.post(path, headers={"Origin": "https://other.example"}, json={"brief": "Run"})
     assert response.status_code == 403
+
+
+def test_codex_catalog_and_model_selection_for_all_draft_turns(client: TestClient) -> None:
+    class FakeCodex(CodexProvider):
+        def __init__(self) -> None:
+            super().__init__()
+            self.frontier = WritingFrontier()
+            self.selected: list[str | None] = []
+
+        async def auth_status(self) -> AuthStatus:
+            return AuthStatus(state="signed_in")
+
+        async def list_models(self) -> list[CodexModel]:
+            return [CodexModel.model_validate({
+                "model": "picked", "displayName": "Picked", "isDefault": False,
+            })]
+
+        async def decide(
+            self, prompt: str, output_schema: dict[str, object], *, model: str | None = None
+        ) -> str:
+            self.selected.append(model)
+            return await self.frontier.decide(prompt, output_schema)
+
+    codex = FakeCodex()
+    app = cast(FastAPI, client.app)
+    app.dependency_overrides[get_providers] = lambda: Providers(WritingBase(), codex, codex)
+    catalog = client.get("/api/codex/models")
+    assert catalog.status_code == 200
+    assert catalog.json() == [{"id": "picked", "display_name": "Picked", "is_default": False}]
+
+    response = client.post("/api/run", json={"brief": "Draft", "codex_model": "missing"})
+    assert response.status_code == 422
+    assert codex.selected == []
+
+    response = client.post("/api/run", json={"brief": "Draft", "codex_model": "picked"})
+    assert response.status_code == 200
+    assert json.loads(response.text.splitlines()[-1])["type"] == "result"
+    assert codex.selected == ["picked"] * 3

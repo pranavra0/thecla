@@ -29,7 +29,7 @@
 
 * { box-sizing: border-box; }
 body { margin: 0; }
-button, textarea, input { font: inherit; }
+button, textarea, input, select { font: inherit; }
 button, summary { cursor: pointer; }
 :focus-visible {
   outline: 2px solid var(--focus);
@@ -67,9 +67,18 @@ a { color: inherit; text-underline-offset: .2em; }
   margin: 0;
   font-size: .8125rem;
 }
-.model-strip > div { display: flex; flex-wrap: wrap; gap: .25rem .5rem; }
+.model-strip > div { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .5rem; }
 .model-strip dt { color: var(--muted); }
 .model-strip dd { margin: 0; overflow-wrap: anywhere; }
+.model-select {
+  max-width: min(100%, 15rem);
+  padding: .3rem .4rem;
+  border: 1px solid var(--field-line);
+  border-radius: .25rem;
+  color: var(--ink);
+  background: var(--surface);
+}
+.model-select:enabled { cursor: pointer; }
 
 .workspace {
   display: grid;

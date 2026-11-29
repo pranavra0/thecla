@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Literal
 
 import httpx
-from pydantic import BaseModel
+from pydantic import BaseModel, Field, ValidationError
 
 
 class ProviderError(RuntimeError):
@@ -24,6 +24,12 @@ class AuthStatus(BaseModel):
 class LoginChallenge(BaseModel):
     verification_url: str
     user_code: str
+
+
+class CodexModel(BaseModel):
+    id: str = Field(validation_alias="model", min_length=1)
+    display_name: str = Field(validation_alias="displayName")
+    is_default: bool = Field(validation_alias="isDefault")
 
 
 def _versioned_url(base_url: str, suffix: str) -> str:
@@ -323,7 +329,35 @@ class CodexProvider:
             self._device_login_pending = True
             return LoginChallenge(verification_url=expected_url, user_code=code)
 
-    async def decide(self, prompt: str, output_schema: dict[str, object]) -> str:
+    async def list_models(self) -> list[CodexModel]:
+        async with self._lock:
+            await self._start()
+            models: dict[str, CodexModel] = {}
+            cursor: str | None = None
+            seen_cursors: set[str] = set()
+            while True:
+                page = await self._rpc("model/list", {"includeHidden": False, "cursor": cursor})
+                data = page.get("data")
+                if not isinstance(data, list):
+                    raise ProviderError("Codex returned an invalid model list")
+                try:
+                    for item in data:
+                        model = CodexModel.model_validate(item)
+                        models.setdefault(model.id, model)
+                except ValidationError as exc:
+                    raise ProviderError("Codex returned an invalid model entry") from exc
+                next_cursor = page.get("nextCursor")
+                if next_cursor is None:
+                    return list(models.values())
+                if not isinstance(next_cursor, str) or next_cursor in seen_cursors:
+                    raise ProviderError("Codex returned an invalid model list cursor")
+                cursor = next_cursor
+                seen_cursors.add(cursor)
+
+    async def decide(
+        self, prompt: str, output_schema: dict[str, object], *, model: str | None = None
+    ) -> str:
+        selected_model = model if model is not None else self.model
         async with self._lock:
             try:
                 await self._start()
@@ -344,8 +378,8 @@ class CodexProvider:
                         "execute commands, access files, or access the network."
                     ),
                 }
-                if self.model:
-                    params["model"] = self.model
+                if selected_model:
+                    params["model"] = selected_model
                 thread = await self._rpc("thread/start", params)
                 thread_obj = thread.get("thread")
                 if not isinstance(thread_obj, dict) or not isinstance(thread_obj.get("id"), str):
@@ -357,8 +391,8 @@ class CodexProvider:
                     "approvalPolicy": "never",
                     "outputSchema": output_schema,
                 }
-                if self.model:
-                    start["model"] = self.model
+                if selected_model:
+                    start["model"] = selected_model
                 started = await self._rpc("turn/start", start)
                 turn = started.get("turn")
                 if not isinstance(turn, dict) or not isinstance(turn.get("id"), str):
